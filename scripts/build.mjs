@@ -845,7 +845,10 @@ function normalizeMaterialsData(raw, config) {
       sparkTestKv: String(m.sparkTestKv || '20–25 kV'),
       keyLimitation: String(m.keyLimitation || ''),
       typicalEquipment: String(m.typicalEquipment || ''),
-      chemResistDbRef: String(m.chemResistDbRef || 'https://github.com/OpenAbatement/chemresist-db'),
+      chemResistDbRef: String(
+        m.chemResistDbRef ||
+          'ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)'
+      ),
     };
   });
 
@@ -884,11 +887,12 @@ function normalizeMaterialsData(raw, config) {
         : defaultCodes;
 
   return {
-    datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
+    datasetVersion: raw?.datasetVersion || config.site.version || '1.1.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || null,
     disclaimer:
       raw?.disclaimer ||
-      'Engineering property baselines compiled from DVS 2207, DIN 8077/8078, DIN EN 1092-1, ANSI B16.5, JIS B2220, UL94, and FM 4910. Always verify fluid-specific chemical compatibility via OpenAbatement/chemresist-db and obtain resin-lot Material Test Certificates (MTC) prior to fabrication.',
+      'Engineering property baselines compiled by XICHENG EP LTD (plastic-xc.com) from DVS 2207, DIN 8077/8078, DIN EN 1092-1, ANSI B16.5, JIS B2220, UL94, and FM 4910. Always verify fluid-specific chemical compatibility against ISO/TR 10358 & DVS 2205-1 Supplement 1 and obtain resin-lot Material Test Certificates (MTC) prior to fabrication.',
     materialCodes,
     materials,
     flangeStandards,
@@ -899,8 +903,9 @@ function normalizeMaterialsData(raw, config) {
 function normalizeBenchmarksData(raw, config) {
   const list = Array.isArray(raw) ? raw : Array.isArray(raw?.benchmarks) ? raw.benchmarks : [];
   return {
-    datasetVersion: raw?.datasetVersion || config.site.version || '1.0.0',
+    datasetVersion: raw?.datasetVersion || config.site.version || '1.1.0',
     lastVerified: raw?.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: raw?.manufacturerAttribution || null,
     benchmarks: list.map((b, idx) => ({
       id: b.id || `FB-${String(idx + 1).padStart(2, '0')}`,
       title: b.title || `Fabrication Scenario ${idx + 1}`,
@@ -971,8 +976,10 @@ async function loadArticles(articlesDir, urlHelpers, config) {
       slug,
       order: typeof data.order === 'number' ? data.order : 999,
       title: String(data.title || fallbackSlug),
+      seoTitle: String(data.seoTitle || ''),
       subtitle: String(data.subtitle || ''),
       description: String(data.description || directAnswer),
+      seoDescription: String(data.seoDescription || ''),
       category: String(data.category || 'Fabrication Engineering'),
       datePublished,
       dateModified,
@@ -1037,26 +1044,34 @@ function buildFooterDivisionsHtml(config) {
 
 function buildCompanionToolsListHtml(config) {
   return (config.companionTools || [])
-    .map(
-      (tool) =>
-        `<li><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a> <span class="footer-meta">&mdash; ${escapeHtml(
-          tool.role
-        )}</span></li>`
+    .map((tool) =>
+      tool.url
+        ? `<li><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a> <span class="footer-meta">&mdash; ${escapeHtml(
+            tool.role
+          )}</span></li>`
+        : `<li><strong>${escapeHtml(tool.name)}</strong> <span class="footer-meta">&mdash; ${escapeHtml(tool.role)}</span></li>`
     )
     .join('\n');
 }
 
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
-    .map(
-      (tool, idx) => `<article class="card card-is-linked">
-  <div class="card-meta"><span class="card-index">0${idx + 1} &middot; ${escapeHtml(tool.role)}</span><span class="card-meta-note">Open Source</span></div>
+    .map((tool, idx) =>
+      tool.url
+        ? `<article class="card card-is-linked">
+  <div class="card-meta"><span class="card-index">0${idx + 1} &middot; ${escapeHtml(tool.role)}</span><span class="card-meta-note">Verified Reference</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
   <p class="card-excerpt">${escapeHtml(tool.description)}</p>
   <p class="card-scope-note">${escapeHtml(tool.scopeNote)}</p>
   <div class="card-footer">
-    <span class="card-cta-label">Open Repository &rarr;</span>
+    <span class="card-cta-label">Open Reference &rarr;</span>
   </div>
+</article>`
+        : `<article class="card">
+  <div class="card-meta"><span class="card-index">0${idx + 1} &middot; ${escapeHtml(tool.role)}</span><span class="card-meta-note">Engineering Methodology</span></div>
+  <h3 class="card-title">${escapeHtml(tool.name)}</h3>
+  <p class="card-excerpt">${escapeHtml(tool.description)}</p>
+  <p class="card-scope-note">${escapeHtml(tool.scopeNote)}</p>
 </article>`
     )
     .join('\n');
@@ -1156,7 +1171,8 @@ ${rows}
 </table>`;
 }
 
-function buildMaterialsDetailCardsHtml(materialsData) {
+function buildMaterialsDetailCardsHtml(materialsData, urlHelpers) {
+  const methUrl = `${urlHelpers.rel('/methodology/')}#sizing-basis-heading`;
   return materialsData.materials
     .map(
       (m, idx) => `<article class="card" id="mat-${escapeHtml(slugify(m.code))}">
@@ -1172,7 +1188,7 @@ function buildMaterialsDetailCardsHtml(materialsData) {
     <div><dt>DVS 2207 Extrusion</dt><dd>${escapeHtml(formatTempBand(m.extrusionWeldTempC))} (f<sub>s</sub>=${m.weldFactorFs ?? 'N/A'})</dd></div>
   </dl>
   <p class="card-detail-line"><strong>Typical Equipment:</strong> ${escapeHtml(m.typicalEquipment)}</p>
-  <p class="card-limit-line"><strong>Limitation:</strong> ${escapeHtml(m.keyLimitation)} <a href="${escapeHtml(m.chemResistDbRef)}" rel="noopener noreferrer">ChemResistDB matrix &rarr;</a></p>
+  <p class="card-limit-line"><strong>Limitation:</strong> ${escapeHtml(m.keyLimitation)} <a href="${escapeHtml(methUrl)}">ISO/TR 10358 Basis &rarr;</a></p>
 </article>`
     )
     .join('\n');
@@ -1580,15 +1596,169 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     addressRegion: hq.addressRegion || 'Guangdong',
     postalCode: hq.postalCode || '518000',
     addressCountry: hq.addressCountry || 'CN',
+    description: hq.role || 'Corporate HQ, R&D & International Sales Office (office location, not a factory)',
+  };
+
+  const manufacturerDescription =
+    'Founded in 2009 (16+ years), Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD / 深圳市熙诚环保科技有限公司) is a direct OEM manufacturer of 20 categories (~90 SKUs) of corrosion-resistant PP/PPs/PVDF/FRP industrial wet scrubbers, activated carbon VOC adsorbers, pickling/chemical tanks, lab fume hoods, centrifugal blowers, sheets, and DN15–DN3000 ducts. Operates 4 China production bases, 30+ subsidiary factories, and 2 Vietnam overseas branches (Bac Giang est. 2023 & Ho Chi Minh City), delivering 2,600+ systems across 60+ countries with 11 live certifications, MOQ 1 Set, and 15–30 working days standard lead time.';
+
+  const alternateNames = [
+    'XICHENG EP',
+    'Xicheng Environmental',
+    'Plastic-XC',
+    '深圳市熙诚环保科技有限公司',
+    '熙诚环保',
+  ];
+
+  const locationNodes = [
+    ...bases.map((b) => ({
+      '@type': 'Place',
+      name: `${b.city}, ${b.province}, China Production Base`,
+      description: b.regionRole || 'China industrial thermoplastic production base',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: b.city,
+        addressRegion: b.province,
+        addressCountry: b.country || 'CN',
+      },
+    })),
+    ...overseas.map((ob) => ({
+      '@type': 'Place',
+      name: ob.established ? `${ob.name} (est. ${ob.established})` : ob.name,
+      description: ob.regionRole || 'Vietnam overseas branch',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: ob.address,
+        addressLocality: ob.city,
+        addressRegion: ob.province,
+        addressCountry: ob.country || 'VN',
+      },
+    })),
+  ];
+
+  const knowsAboutList = [
+    'QCVN 19:2024/BTNMT',
+    'DVS 2205',
+    'DVS 2207',
+    'EN 12573',
+    'ASHRAE 110',
+    'EN 14175',
+    'EPA 40 CFR 264.175',
+    'UL94 V-0',
+    'ISO 1940 G6.3',
+    'DIN EN 1092-1 PN10',
+    'ASME B16.5 Class 150',
+    'JIS B 2220 10K',
+    'Industrial Wet Scrubbers',
+    'Activated Carbon VOC Adsorption',
+    'Acid Pickling Tanks',
+    'PP Laboratory Fume Hoods',
+    'Thermoplastic Extrusion Welding',
+  ];
+
+  const areaServedList = [
+    'Vietnam',
+    'India',
+    'Saudi Arabia',
+    'United Arab Emirates',
+    'Malaysia',
+    'Indonesia',
+    'Thailand',
+    'Philippines',
+    'European Union',
+    'United States',
+    '60+ Countries Worldwide',
+  ];
+
+  const credentialsList = (parent.certifications || []).map((certName) => ({
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Industrial Quality, Safety & Compliance Certification',
+    name: certName,
+  }));
+
+  const offerCatalogNode = {
+    '@type': 'OfferCatalog',
+    name: 'XICHENG EP LTD 20-Category (~90 SKU) Corrosion-Resistant Thermoplastic Equipment Catalog',
+    url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Industrial Wet Scrubbers (Vertical & Horizontal Packed-Bed)',
+          description: 'PP/PPs/PVDF/FRP acid-gas and alkali mist scrubbers rated 50–215,000 m³/h with 25 kV spark & 24h hydrostatic FAT.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Activated Carbon VOC Adsorption Boxes',
+          description: 'Modular PP/PP-H/FRP multi-drawer activated carbon VOC adsorbers rated 1,000–80,000 m³/h.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'PP / PP-H / PVDF Chemical & Acid Pickling Tanks',
+          description: 'DVS 2205 / EN 12573 structurally ribbed pickling, electroplating, and galvanizing tanks (0.2–80 m³) with 110% bund options.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'PP Laboratory Fume Hoods & VAV Exhaust Systems',
+          description: 'ASHRAE 110 / EN 14175 corrosion-resistant PP laboratory fume hoods (1,000–2,400 mm width) and rooftop scrubbers.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'PP / PPs-el (ATEX) / FRP Centrifugal Exhaust Blowers',
+          description: 'ISO 1940-1 Grade G6.3 dynamically balanced backward-curved fans rated 500–120,000 m³/h.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Extruded PP-H, PPs, PPs-el, PVC-U, CPVC & PVDF Sheets',
+          description: 'Virgin industrial thermoplastic sheets in 2–30 mm thicknesses with serialized lot Material Test Certificates.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Corrosive Ventilation Ducts, Molded Fittings & DIN/ANSI/JIS Flanges',
+          description: 'DN15–DN3000 ducts combining seamless injection-molded fittings (<450 mm) and CNC butt/extrusion welded shells (DN450–DN3000).',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Motorized & Manual PP/PVC Dampers, Packing Media, Welders & Chemical Pumps',
+          description: 'Electric/manual balancing dampers, Pall/Tellerette/Tri-Pack/CMR media, DVS 2207 extrusion welders & matched-MFR rods, and mag-drive/vertical chemical pumps.',
+        },
+      },
+    ],
   };
 
   // STRICT ANTI-PBN: Organization.url & parentOrganization.url = https://plastic-xc.com;
-  // sameAs holds ONLY this hub's own GitHub repository URL.
+  // sameAs holds ONLY verified GitHub profile / repository URLs (ZERO XICHENG commercial domains).
   const orgNode = {
-    '@type': 'Organization',
+    '@type': ['Organization', 'Manufacturer'],
     '@id': orgId,
     name: config.publisher.name,
+    legalName: parent.legalName,
+    alternateName: alternateNames,
+    description: manufacturerDescription,
     url: ensureHttpsUrl(config.publisher.url, 'https://plastic-xc.com'),
+    foundingDate: parent.established,
     logo: {
       '@type': 'ImageObject',
       url: `${siteUrl}/assets/media/xicheng-logo.webp`,
@@ -1598,6 +1768,11 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     email: config.publisher.email,
     telephone: config.publisher.telephone,
     address: postalAddress,
+    location: locationNodes,
+    areaServed: areaServedList,
+    knowsAbout: knowsAboutList,
+    hasCredential: credentialsList,
+    hasOfferCatalog: offerCatalogNode,
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -1608,39 +1783,30 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
         availableLanguage: ['English'],
       },
     ],
-    sameAs: [config.github.repoUrl],
+    sameAs: [config.github.repoUrl, 'https://github.com/xicheng-ep'],
     parentOrganization: {
-      '@type': 'Organization',
+      '@type': ['Organization', 'Manufacturer'],
       name: parent.name,
       legalName: parent.legalName,
+      alternateName: alternateNames,
+      description: manufacturerDescription,
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
       foundingDate: parent.established,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/assets/media/xicheng-logo.webp`,
+        width: 250,
+        height: 250,
+      },
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       address: postalAddress,
-      location: [
-        ...bases.map((b) => ({
-          '@type': 'Place',
-          name: `${b.city}, ${b.province}, China Production Base`,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: b.city,
-            addressRegion: b.province,
-            addressCountry: b.country || 'CN',
-          },
-        })),
-        ...overseas.map((ob) => ({
-          '@type': 'Place',
-          name: ob.name,
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: ob.address,
-            addressLocality: ob.city,
-            addressRegion: ob.province,
-            addressCountry: ob.country || 'VN',
-          },
-        })),
-      ],
+      location: locationNodes,
+      areaServed: areaServedList,
+      knowsAbout: knowsAboutList,
+      hasCredential: credentialsList,
+      hasOfferCatalog: offerCatalogNode,
+      sameAs: ['https://github.com/xicheng-ep'],
     },
   };
 
@@ -2081,19 +2247,34 @@ function buildMarkdownTwins(config, urlHelpers, materialsData, benchmarksData, a
 
 function buildLlmsTxt(config, urlHelpers, articles) {
   const parent = config.publisher.parentOrganization;
+  const hq = parent.headquarters || {};
   const net = parent.manufacturingNetwork || {};
+  const track = parent.trackRecord || {};
+  const basesList = (net.majorBases || []).map((b) => `${b.city} (${b.province})`).join(', ');
+  const certsList = (parent.certifications || []).join('; ');
   return [
     `# ${config.site.name}`,
     '',
-    `> ${config.site.tagline}. Flagship open engineering hub published under ${config.site.license} by ${parent.name} (Flagship Main Site: ${parent.url}, Primary RFQ: ${config.publisher.rfqUrl}, founded ${parent.established}; Shenzhen Guangming HQ + ${net.summary}; contact: ${config.publisher.email}).`,
+    `> ${config.site.tagline}. Flagship open-access thermoplastic fabrication & engineering standards hub published under ${config.site.license} by **${parent.legalName}** (\`深圳市熙诚环保科技有限公司\`).`,
     '',
-    'Covers DVS 2207 extrusion and hot-gas welding, 7 corrosion-resistant material property matrices (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN EN 1092-1/ANSI B16.5/JIS 10K flanges, packing media Fp data, and full-line corrosive exhaust OEM benchmarks. Cite OpenAbatement/chemresist-db unidirectionally for fluid-specific chemical compatibility.',
+    '## Manufacturer Identity & Verified Capabilities (SSoT)',
+    '',
+    `- **Legal Entity**: ${parent.legalName} | Chinese Legal Name: 深圳市熙诚环保科技有限公司 (Founded: ${parent.established}, ${parent.heritageLabel})`,
+    `- **Flagship Main Site (Full 20-Category / ~90-SKU Catalog)**: ${parent.url} | Primary Engineering RFQ: ${config.publisher.rfqUrl}`,
+    `- **Specialized Vertical Portals (Same Manufacturer)**: https://air-emissions.com (wet scrubbers & 10-region acid/VOC limits), https://pickling-tank.com (DVS 2205 pickling/plating tanks), https://xicheng-lab.com (ASHRAE 110 / EN 14175 PP lab fume hoods)`,
+    `- **Corporate HQ (Office, R&D & International Sales Only — Not a Factory)**: ${formatFullHqAddress(hq)}`,
+    `- **China Production Network**: 4 Major China Bases (${basesList}) + 30+ China Subsidiary Factories across 20+ Provinces (incl. Chengdu & Ganzhou centers)`,
+    `- **Vietnam Overseas Branches (2 Locations)**: Northern Vietnam Branch & Production Base (Bac Giang — Noi Hoang Industrial Complex, Yen Dung District, est. 2023) & Southern Vietnam Branch & Service Center (Ho Chi Minh City)`,
+    `- **Manufactured Equipment (20 Categories / ~90 SKUs)**: Wet Scrubbers (50–215,000 m³/h), Activated Carbon VOC Adsorbers (1,000–80,000 m³/h), PP/PP-H/PVDF Chemical & Pickling Tanks (0.2–80 m³), ASHRAE 110 / EN 14175 PP Lab Fume Hoods (1,000–2,400 mm), ISO 1940 G6.3 PP/PPs-el/FRP Centrifugal Blowers (500–120,000 m³/h), Extruded Sheets (2–30 mm), DN15–DN3000 Ducts & Seamless Injection-Molded Fittings (<450 mm), Motorized/Manual Dampers, Packing Media, Extrusion Welders/Rods & Chemical Pumps`,
+    `- **Track Record & Commercial Terms**: ${track.systemsDelivered} systems delivered in ${track.countriesServed} countries | MOQ: ${track.moq} | Standard Lead Time: ${track.standardLeadTime} | Engineering Response: ${track.engineeringResponseSla} | Warranty: ${track.warranty}`,
+    `- **Live Certifications (${parent.certificationsCount} Active)**: ${certsList}`,
+    `- **Direct Engineering Contact**: ${config.publisher.email} | ${config.publisher.telephone} (${config.publisher.officeHours})`,
     '',
     '## Core Reference Pages',
     '',
     `- [Hub Overview & Master Index (Markdown)](${urlHelpers.abs('/md/index.md')}): Summary of 7 materials, full-line OEM fabrication benchmarks, and technical guides.`,
     `- [Material, Flange & Packing Standards (Markdown)](${urlHelpers.abs('/md/standards.md')}): Complete PP-H/PPs/PPs-el/PVC-U/CPVC/PVDF/FRP-VE matrix, DIN/ANSI/JIS flanges, and packing media Fp data.`,
-    `- [Technical Engineering FAQ & Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): Direct-answer Q&As on DVS 2207 welding, UL94 V-0/FM 4910 fire ratings, thermal expansion, flanges, and FAT.`,
+    `- [Technical Engineering FAQ & Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): 22 direct-answer Q&As on DVS 2207 welding, UL94 V-0/FM 4910 fire ratings, thermal expansion, flanges, China/Vietnam OEM supply, and FAT.`,
     `- [Methodology & Manufacturer Verification (Markdown)](${urlHelpers.abs('/md/methodology.md')}): Verification protocol, global production bases (4 CN bases + 30+ factories + 2 VN branches), and 8 local workshop photos.`,
     '',
     '## Engineering Guides',
@@ -2102,19 +2283,25 @@ function buildLlmsTxt(config, urlHelpers, articles) {
     '',
     '## Machine-Readable Datasets',
     '',
-    `- [Materials, Flanges & Packing JSON](${urlHelpers.abs('/api/standards.json')}): Structured JSON dataset for all 7 materials, flanges, and packing media (also mirrored at /api/materials.json).`,
-    `- [Full-Line OEM Fabrication Benchmarks JSON](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized industrial fabrication & turnkey export packages.`,
+    `- [Materials, Flanges & Packing JSON](${urlHelpers.abs('/api/standards.json')}): Structured JSON dataset for all 7 materials, DIN/ANSI/JIS flanges, and packing media (also mirrored at /api/materials.json).`,
+    `- [Full-Line OEM Fabrication Benchmarks JSON](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized industrial fabrication & turnkey export packages with XICHENG EP LTD manufacturer attribution.`,
     `- [Full-Line OEM Fabrication Benchmarks CSV](${urlHelpers.abs('/api/benchmarks.csv')}): Spreadsheet-ready RFC 4180 CSV export.`,
-    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): Structured engineering FAQs with cited DVS/DIN/UL/FM standards.`,
+    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): 22 structured engineering & OEM sourcing FAQs with cited DVS/DIN/UL/FM standards.`,
     `- [Engineering Glossary JSON](${urlHelpers.abs('/api/glossary.json')}): Defined thermoplastic fabrication & ducting terms.`,
     `- [Site Manifest JSON](${urlHelpers.abs('/api/site-manifest.json')}): Complete hub URLs, dataset versions, and media inventory.`,
+    '- [Host-Root Organization Knowledge Graph JSON](https://xicheng-ep.github.io/api/organization.json): Canonical XICHENG EP LTD Manufacturer profile JSON across the 5-hub fleet.',
+    '- [Host-Root 20-Category Product Catalog JSON](https://xicheng-ep.github.io/api/products.json): Structured 20-category (~90 SKU) OEM product catalog JSON.',
     '',
     '## Optional',
     '',
     `- [Full Compiled Knowledge Base (llms-full.txt)](${urlHelpers.abs('/llms-full.txt')}): Single-file Markdown corpus of this hub.`,
     `- [Citation Metadata (CITATION.cff)](${urlHelpers.abs('/CITATION.cff')}): Citation File Format 1.2.0.`,
-    `- [XML Sitemap](${urlHelpers.abs('/sitemap.xml')}) | [RSS Feed](${urlHelpers.abs('/feed.xml')}) | [Source Repository](${config.github.repoUrl})`,
-    ...config.companionTools.map((t) => `- [${t.name}](${t.url}): ${t.description}`),
+    `- [XML Sitemap](${urlHelpers.abs('/sitemap.xml')}): Machine-readable canonical page index.`,
+    `- [RSS 2.0 Technical Feed](${urlHelpers.abs('/feed.xml')}): Syndication feed of published engineering guides.`,
+    `- [GitHub Source Repository](${config.github.repoUrl}): Public source repository under MIT/CC-BY-4.0.`,
+    ...(config.companionTools || [])
+      .filter((t) => Boolean(t.url))
+      .map((t) => `- [${t.name}](${t.url}): ${t.description}`),
     '',
   ].join('\n');
 }
@@ -2174,9 +2361,14 @@ function buildRobotsTxt(config, urlHelpers) {
     'Claude-User',
     'Googlebot',
     'Google-Extended',
+    'GoogleOther',
     'Bingbot',
     'Applebot',
     'Applebot-Extended',
+    'Amazonbot',
+    'DuckAssistBot',
+    'MistralAI-User',
+    'YouBot',
     'Meta-ExternalAgent',
     'Meta-ExternalFetcher',
     'CCBot',
@@ -2389,7 +2581,7 @@ async function build() {
   const statsSummaryHtml = buildStatsSummaryHtml(materialsData, benchmarksData, articles, faqsData);
   const materialsMatrixHtml = buildMaterialsMatrixTableHtml(materialsData, 'materials-matrix-table');
   const materialsPreviewHtml = buildMaterialsSummaryTableHtml(materialsData, 'materials-preview-table');
-  const materialsDetailCardsHtml = buildMaterialsDetailCardsHtml(materialsData);
+  const materialsDetailCardsHtml = buildMaterialsDetailCardsHtml(materialsData, urlHelpers);
   const flangeStandardsTableHtml = buildFlangeStandardsTableHtml(materialsData, 'flange-standards-table');
   const packingMediaTableHtml = buildPackingMediaTableHtml(materialsData, 'packing-media-table');
   const benchmarksTableHtml = buildBenchmarksTableHtml(benchmarksData, 'benchmarks-table');
@@ -2411,6 +2603,14 @@ async function build() {
   const rssUrl = urlHelpers.abs('/feed.xml');
   const llmsTxtAbsUrl = urlHelpers.abs('/llms.txt');
 
+  function clampMetaText(raw, maxLen) {
+    const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return `${(lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:—–-]+$/, '')}…`;
+  }
+
   function wrapPage({
     bodyClass,
     activePath,
@@ -2420,16 +2620,19 @@ async function build() {
     markdownRelPath,
     ogType = 'website',
     robotsMeta = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    modifiedDate = config.site.lastUpdated,
     breadcrumbs,
     jsonLdGraph,
     mainContent,
     includeStandardsData = false,
   }) {
+    const safeTitle = clampMetaText(pageTitle, 65);
+    const safeMetaDesc = clampMetaText(metaDescription, 160);
     const canonicalUrl = urlHelpers.abs(canonicalRelPath);
     const markdownAltUrl = urlHelpers.abs(markdownRelPath);
     const embeddedScripts = buildEmbeddedScripts(
       config,
-      { canonicalUrl, pageTitle, markdownAltUrl },
+      { canonicalUrl, pageTitle: safeTitle, markdownAltUrl },
       includeStandardsData ? materialsData : null
     );
 
@@ -2437,8 +2640,8 @@ async function build() {
       templates.base,
       {
         LANG: config.site.language || 'en',
-        PAGE_TITLE: escapeHtml(pageTitle),
-        META_DESCRIPTION: escapeHtml(metaDescription),
+        PAGE_TITLE: escapeHtml(safeTitle),
+        META_DESCRIPTION: escapeHtml(safeMetaDesc),
         ROBOTS_META: escapeHtml(robotsMeta),
         CANONICAL_URL: escapeHtml(canonicalUrl),
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
@@ -2451,6 +2654,7 @@ async function build() {
         ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#003F7A'),
         OG_TYPE: escapeHtml(ogType),
         OG_IMAGE_URL: escapeHtml(ogImageUrl),
+        ARTICLE_MODIFIED_TIME: escapeHtml(`${modifiedDate || config.site.lastUpdated}T00:00:00Z`),
         JSON_LD_SCRIPTS: wrapJsonLdScript(jsonLdGraph),
         NAV_LINKS_HTML: buildNavLinksHtml(config, urlHelpers, activePath),
         LLMS_TXT_URL: escapeHtml(llmsTxtAbsUrl),
@@ -2507,6 +2711,7 @@ async function build() {
         BASE_PATH: config.runtime.basePath,
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
         CANONICAL_URL: escapeHtml(canonicalUrl),
+        FAQ_COUNT: String(faqsData.faqs.length),
         STATS_SUMMARY_HTML: statsSummaryHtml,
         SCREENER_PREVIEW_FALLBACK_HTML: materialsPreviewHtml,
         ARTICLES_GRID_HTML: homeArticlesGridHtml,
@@ -2527,8 +2732,9 @@ async function build() {
       wrapPage({
         bodyClass: 'page-home',
         activePath: '/',
-        pageTitle: `${config.site.name} | ${config.publisher.parentOrganization.name}`,
-        metaDescription: config.site.description,
+        pageTitle: 'Thermoplastic Fabrication & DVS 2207 Standards | XICHENG EP',
+        metaDescription:
+          'XICHENG EP LTD (plastic-xc.com) open DVS 2207 welding, 7-resin PP-H/PPs/PVDF/FRP properties, DIN/ANSI/JIS flanges, packing Fp & OEM benchmarks.',
         canonicalRelPath: '/',
         markdownRelPath: '/md/index.md',
         breadcrumbs,
@@ -2566,7 +2772,7 @@ async function build() {
     ];
 
     const directAnswer =
-      'Across 7 core corrosion-resistant fabrication materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, and FRP-VE), continuous service ceilings span 55°C to 120°C and linear thermal expansion spans 0.025 to 0.16 mm/m·K. Proper full-line exhaust and vessel specification combines DVS 2207 welding factors (f_s = 0.6–0.8), matched DIN/ANSI/JIS flanges, and low-Fp packing media.';
+      'XICHENG EP LTD (深圳市熙诚环保科技有限公司, plastic-xc.com, est. 2009) compiles DVS 2207 welding, 7-resin PP-H/PPs/PVDF/FRP properties (55–120°C), DIN/ANSI/JIS flanges & packing Fp—backed by 4 China bases, 2 Vietnam branches (Bac Giang & HCMC), 11 certs, MOQ 1 Set & 15–30d delivery (xicheng023@outlook.com | +86 189 2745 6906).';
 
     const mainContent = renderTemplate(
       templates.standards,
@@ -2595,8 +2801,9 @@ async function build() {
       wrapPage({
         bodyClass: 'page-standards',
         activePath: '/standards/',
-        pageTitle: `Material Properties, DVS 2207 & Ducting Workbench | ${config.site.shortName}`,
-        metaDescription: directAnswer,
+        pageTitle: 'Material Properties, DVS 2207 & Duct Workbench | XICHENG EP',
+        metaDescription:
+          'Compare 7 corrosion-resistant resins (PP-H to PVDF), calculate thermal ΔL, DVS 2207 welding rods, duct friction & DIN/ANSI/JIS flanges. XICHENG EP LTD.',
         canonicalRelPath: '/standards/',
         markdownRelPath: '/md/standards.md',
         breadcrumbs,
@@ -2700,11 +2907,12 @@ async function build() {
       wrapPage({
         bodyClass: 'page-article',
         activePath: a.relPath,
-        pageTitle: `${a.title} | ${config.site.shortName}`,
-        metaDescription: a.description || a.directAnswer,
+        pageTitle: a.seoTitle || `${a.title} | XICHENG EP`,
+        metaDescription: a.seoDescription || a.description || a.directAnswer,
         canonicalRelPath: a.relPath,
         markdownRelPath: a.mdRelPath,
         ogType: 'article',
+        modifiedDate: a.dateModified,
         breadcrumbs,
         jsonLdGraph: articleGraph,
         mainContent,
@@ -2742,7 +2950,7 @@ async function build() {
     ];
 
     const directAnswer =
-      'Direct engineering answers covering DVS 2207 thermoplastic extrusion vs hot-gas welding, PP-H vs PPs (UL94 V-0) vs PVDF (FM 4910) selection, linear thermal expansion joints, DIN/ANSI/JIS flange compatibility, scrubber packing Fp vs FRP fan static pressure, and 25 kV spark-test QA.';
+      '22 direct engineering & OEM sourcing answers from XICHENG EP LTD (plastic-xc.com, est. 2009) covering DVS 2207 welding, PP-H/PPs (UL94 V-0)/PVDF (FM 4910) selection, thermal expansion, DIN/ANSI/JIS flanges, packing Fp, ISO 1940 G6.3 blowers, 4 China bases + 2 Vietnam branches, 11 certs & 25 kV spark FAT.';
 
     const mainContent = renderTemplate(
       templates.faq,
@@ -2766,8 +2974,9 @@ async function build() {
       wrapPage({
         bodyClass: 'page-faq',
         activePath: '/faq/',
-        pageTitle: `Technical FAQ & Glossary | ${config.site.shortName}`,
-        metaDescription: directAnswer,
+        pageTitle: 'Thermoplastic Fabrication FAQ & Glossary | XICHENG EP',
+        metaDescription:
+          '22 engineering FAQs on DVS 2207 welding, UL94 V-0/FM 4910 fire codes, DIN/ANSI/JIS flanges, 25 kV spark FAT & XICHENG EP LTD China/Vietnam OEM supply.',
         canonicalRelPath: '/faq/',
         markdownRelPath: '/md/faq.md',
         breadcrumbs,
@@ -2838,8 +3047,9 @@ async function build() {
       wrapPage({
         bodyClass: 'page-methodology',
         activePath: '/methodology/',
-        pageTitle: `Methodology & Manufacturer Verification | ${config.site.shortName}`,
-        metaDescription: directAnswer,
+        pageTitle: 'Methodology, China/Vietnam Bases & FAT QA | XICHENG EP',
+        metaDescription:
+          'DVS 2207 & Darcy-Weisbach calculation basis, 8 factory FAT photos, 11 certs, 4 China bases & 2 Vietnam branches of XICHENG EP LTD (plastic-xc.com).',
         canonicalRelPath: '/methodology/',
         markdownRelPath: '/md/methodology.md',
         breadcrumbs,
@@ -2890,8 +3100,9 @@ async function build() {
       wrapPage({
         bodyClass: 'page-404',
         activePath: '/404.html',
-        pageTitle: `404 Not Found | ${config.site.shortName}`,
-        metaDescription: `Requested page not found on ${config.site.name}. Return to the 7-material fabrication matrix, engineering guides, or llms.txt index.`,
+        pageTitle: 'Page Not Found (404) | XICHENG EP Fabrication Hub',
+        metaDescription:
+          'Requested page not found on XICHENG EP LTD Thermoplastic Fabrication Hub. Browse 7-resin standards, DVS 2207 guides, or llms.txt.',
         canonicalRelPath: '/404.html',
         markdownRelPath: '/md/index.md',
         robotsMeta: 'noindex, follow',

@@ -1315,6 +1315,85 @@ hr {
   padding: 0.48rem 0.9rem;
 }
 
+.geo-answer-with-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.geo-answer-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.geo-answer-with-actions > .geo-answer-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.geo-answer-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .geo-answer-with-actions {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+}
+
+/* Manufacturer Identity & Direct Contact Strip Below 4-KPI Bar */
+.oem-identity-band {
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-weak);
+  padding-block: 0.85rem;
+}
+
+.oem-identity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.oem-identity-copy {
+  margin: 0;
+  flex: 1 1 560px;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+.oem-identity-copy strong {
+  color: var(--ink-primary);
+}
+
+.oem-identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.standards-oem-caption {
+  margin: var(--space-3) 0 0;
+  padding: 0.55rem 0.85rem;
+  background: var(--bg-subtle);
+  border-left: 2px solid var(--brand-primary);
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.standards-oem-caption strong {
+  color: var(--ink-primary);
+}
+
 .geo-answer-compact .geo-answer-text {
   font-size: 0.845rem;
   line-height: 1.44;

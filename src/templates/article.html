@@ -14,21 +14,6 @@
 
       <div class="subhero-actions no-print">
         <a class="btn btn-primary btn-sm" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Fabrication Calculator</a>
-        <details class="cite-popover">
-          <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
-          <div class="cite-popover-menu" role="group" aria-label="Copy article citation or export">
-            <span class="cite-menu-heading">Copy Article Citation</span>
-            <div class="cite-btn-row">
-              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-            </div>
-            <hr class="cite-menu-divider">
-            <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
-            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
-          </div>
-        </details>
       </div>
     </div>
   </div>
@@ -39,10 +24,29 @@
     <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
       <p class="article-subtitle">{{ARTICLE_SUBTITLE}}</p>
 
-      <section class="geo-answer-box" aria-label="Direct technical answer">
-        <p class="geo-answer-text"><strong>Direct Technical Answer:</strong> {{DIRECT_ANSWER_TEXT}}</p>
-        <div class="standards-inline-wrap">
-          {{STANDARDS_CITED_BADGES_HTML}}
+      <section class="geo-answer-box geo-answer-with-actions" aria-label="Direct technical answer">
+        <div class="geo-answer-content">
+          <p class="geo-answer-text"><strong>Direct Technical Answer:</strong> {{DIRECT_ANSWER_TEXT}}</p>
+          <div class="standards-inline-wrap">
+            {{STANDARDS_CITED_BADGES_HTML}}
+          </div>
+        </div>
+        <div class="geo-answer-actions no-print">
+          <details class="cite-popover">
+            <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+            <div class="cite-popover-menu" role="group" aria-label="Copy article citation or export">
+              <span class="cite-menu-heading">Copy Article Citation</span>
+              <div class="cite-btn-row">
+                <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+                <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+                <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+                <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+              </div>
+              <hr class="cite-menu-divider">
+              <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
+              <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
+            </div>
+          </details>
         </div>
       </section>
 

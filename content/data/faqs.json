@@ -53,7 +53,7 @@
       "category": "Thermoplastic Sheets & Fire Ratings",
       "question": "What is the practical engineering difference between PP-H, PPs, and PPs-el sheets in corrosive exhaust fabrication?",
       "directAnswer": "PP-H is standard homopolymer polypropylene (UL94 HB, ~0.91 g/cm³) for general acid scrubbers and tanks; PPs adds flame retardants (DIN 4102 B1 / UL94 V-0 or V-2 by thickness) for indoor cleanroom/fab ducts; PPs-el adds conductive carbon (surface resistivity <=10^6 ohm, UL94 V-0) for ATEX explosive solvent zones.",
-      "detail": "Choosing standard PP-H inside semiconductor cleanrooms or solvent-vapor exhaust risers violates fire-code propagation rules and static-dissipation requirements. Conversely, specifying PPs-el outdoors on non-flammable wet pickling lines adds unnecessary cost and raises sheet density from ~0.91 to ~1.10–1.25 g/cm³. Verify exact chemical resistance for all three polypropylene grades across 143 industrial chemicals and 20°C/60°C/80°C tiers in the companion ChemResistDB dataset.",
+      "detail": "Choosing standard PP-H inside semiconductor cleanrooms or solvent-vapor exhaust risers violates fire-code propagation rules and static-dissipation requirements. Conversely, specifying PPs-el outdoors on non-flammable wet pickling lines adds unnecessary cost and raises sheet density from ~0.91 to ~1.10–1.25 g/cm³. Verify exact chemical resistance for all three polypropylene grades across 20°C, 60°C, and 80°C tiers per ISO/TR 10358 and DVS 2205-1 Supplement 1.",
       "standardsCited": [
         "DIN 4102-1 (Class B1) & EN 13501-1",
         "UL 94 Flammability Standard",
@@ -88,11 +88,11 @@
       "category": "Thermoplastic Sheets & Fire Ratings",
       "question": "Why does PVC-U have double the stiffness of PP-H yet a lower continuous temperature ceiling?",
       "directAnswer": "PVC-U exhibits an elastic modulus of ~2,800–3,000 MPa (nearly 2× PP-H's ~1,500 MPa), making it stiffer with half the thermal expansion, but its Vicat softening behavior limits continuous unsupported structural ducting to ~50–55°C (122–131°F), whereas PP-H handles 60–80°C depending on mechanical load.",
-      "detail": "For rigid indoor ambient ventilation ducts (<45°C) requiring minimal hanger density and natural UL94 V-0 self-extinguishing performance, PVC-U excels. Above 55°C, engineers step up to CPVC (continuous up to ~80°C with ~2,800 MPa modulus), virgin PP-H (up to 60°C under vacuum suction / 80°C low-stress), PVDF (up to 120–140°C), or vinyl-ester FRP (up to 90–100°C where HF is absent). Cross-check chemical compatibility in ChemResistDB.",
+      "detail": "For rigid indoor ambient ventilation ducts (<45°C) requiring minimal hanger density and natural UL94 V-0 self-extinguishing performance, PVC-U excels. Above 55°C, engineers step up to CPVC (continuous up to ~80°C with ~2,800 MPa modulus), virgin PP-H (up to 60°C under vacuum suction / 80°C low-stress), PVDF (up to 120–140°C), or vinyl-ester FRP (up to 90–100°C where HF is absent). Cross-check reagent compatibility per ISO/TR 10358 and DVS 2205-1 Supplement 1.",
       "standardsCited": [
         "DIN EN ISO 527 (Tensile Properties)",
         "ISO 306 (Vicat Softening Temperature)",
-        "ChemResistDB Material Matrix"
+        "ISO/TR 10358 & DVS 2205-1 Supplement 1"
       ]
     },
     {
@@ -146,10 +146,10 @@
       "category": "Packing Media & FRP Blowers",
       "question": "How does Random Packing Factor (Fp) affect wet scrubber pressure drop, flooding velocity, and fan kW?",
       "directAnswer": "Packing Factor (Fp, in ft⁻¹ or m⁻¹) is an empirical hydraulic resistance constant: lower Fp means higher gas capacity and lower pressure drop. Switching from 50 mm Pall Rings (Fp ≈ 20–25 ft⁻¹) to Tellerette 2K (Fp ≈ 11 ft⁻¹) or 2\" Tri-Packs (Fp ≈ 16 ft⁻¹) cuts packed-bed pressure drop by 25–45%.",
-      "detail": "In the Eckert Generalized Pressure Drop Correlation (GPDC), flooding velocity scales inversely with the square root of Fp. Lower-Fp open-lattice packings like Tellerettes (95% void) and Tri-Packs (93.5% void) also resist particulate and salt fouling far better than small 25 mm rings, saving substantial blower electricity across 8,000 hr/yr continuous operation. Compute exact flooding margin and bed ΔP in the companion OpenAbatement Python library.",
+      "detail": "In the Eckert Generalized Pressure Drop Correlation (GPDC), flooding velocity scales inversely with the square root of Fp. Lower-Fp open-lattice packings like Tellerettes (95% void) and Tri-Packs (93.5% void) also resist particulate and salt fouling far better than small 25 mm rings, saving substantial blower electricity across 8,000 hr/yr continuous operation. Verify flooding margin and bed ΔP via Eckert GPDC mass-transfer methodology.",
       "standardsCited": [
         "Eckert GPDC Correlation (Perry's Chemical Engineers' Handbook)",
-        "OpenAbatement Hydraulic Sizing Library"
+        "ISO 1940-1 / AMCA 210 Blower Matching"
       ]
     },
     {
@@ -160,7 +160,7 @@
       "detail": "Always verify maximum resin operating temperature for the packing material itself: standard PP packing deforms under bed weight above 60–70°C, requiring CPVC (<=80°C) or PVDF (<=120°C) packing in high-temperature absorbers or downstream of partial-quench sections. Never install ceramic packing in HF service because hydrofluoric acid dissolves silica.",
       "standardsCited": [
         "Perry's Chemical Engineers' Handbook (Mass Transfer Packings)",
-        "ChemResistDB Packing Polymer Matrix"
+        "ISO/TR 10358 Thermoplastic Chemical Resistance"
       ]
     },
     {
@@ -206,6 +206,54 @@
         "DIN 8077 / 8078",
         "DVS 2206 & DVS 2207",
         "ISO 1940-1 (G6.3)"
+      ]
+    },
+    {
+      "id": "faq-19",
+      "category": "Manufacturer & OEM Sourcing",
+      "question": "Who is XICHENG EP LTD (深圳市熙诚环保科技有限公司) and how does flagship plastic-xc.com relate to its vertical portals?",
+      "directAnswer": "Founded in 2009 (16+ years), XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司) is a direct OEM manufacturer of corrosion-resistant thermoplastic abatement, tank, ducting, and laboratory exhaust equipment, anchored by its flagship full-line website plastic-xc.com (20 product categories, ~90 SKUs).",
+      "detail": "XICHENG EP LTD maintains its Corporate HQ, R&D, and International Sales Office in Guangming District, Shenzhen, Guangdong 518000, China (explicitly an office/R&D location, not a factory). Alongside flagship plastic-xc.com (primary RFQ: plastic-xc.com/contact-us/, email: xicheng023@outlook.com, phone: +86 189 2745 6906), the same manufacturer operates three specialized technical vertical portals: air-emissions.com (wet scrubbers & acid/VOC compliance), pickling-tank.com (DVS 2205 pickling/plating tanks), and xicheng-lab.com (ASHRAE 110 / EN 14175 lab fume hoods).",
+      "standardsCited": [
+        "ISO 9001 & ISO 14001",
+        "CE (4 Certificates)",
+        "DVS 2205 & DVS 2207"
+      ]
+    },
+    {
+      "id": "faq-20",
+      "category": "Manufacturer & OEM Sourcing",
+      "question": "What industrial thermoplastic equipment and capacities does XICHENG EP LTD manufacture across its 20-category catalog?",
+      "directAnswer": "Across 20 product categories (~90 SKUs) on plastic-xc.com, XICHENG EP LTD directly manufactures wet scrubbers (50–215,000 m³/h), activated carbon VOC adsorbers (1,000–80,000 m³/h), PP/PP-H/PVDF pickling & chemical tanks (0.2–80 m³), PP lab fume hoods (1,000–2,400 mm), PP/FRP centrifugal blowers (500–120,000 m³/h), sheets (2–30 mm), DN15–DN3000 ducts/fittings, motorized/manual dampers, packing media, extrusion welders/rods, and chemical pumps.",
+      "detail": "In-house manufacturing combines seamless high-tonnage injection molding for all round PP/PPs duct fittings under DN450 mm with CNC plate routing, automated butt-welding, and DVS 2205/2207 extrusion welding up to DN3000 mm. Engineering teams match flange drillings (DIN EN 1092-1 PN10, ASME B16.5 Class 150, JIS 10K) and ISO 1940 G6.3 blower curves across the complete train to eliminate multi-vendor commissioning disputes.",
+      "standardsCited": [
+        "DVS 2205 / DVS 2207",
+        "DIN EN 1092-1 / ASME B16.5 / JIS 10K",
+        "ISO 1940-1 Grade G6.3"
+      ]
+    },
+    {
+      "id": "faq-21",
+      "category": "Manufacturer & OEM Sourcing",
+      "question": "Where are XICHENG EP LTD's China production bases and Vietnam overseas branches located, and what are MOQ and lead times?",
+      "directAnswer": "XICHENG EP LTD operates 4 major China production bases (Shaoguan, Kunshan, Hai'an, Mingguang), 30+ China subsidiary factories across 20+ provinces (including Chengdu and Ganzhou centers), and 2 overseas branches in Vietnam (Bac Giang Noi Hoang Industrial Complex est. 2023 & Ho Chi Minh City), supplying 2,600+ systems across 60+ countries with MOQ 1 Set and 15–30 working days standard lead time.",
+      "detail": "The Northern Vietnam production base in Bac Giang and Southern Vietnam service center in Ho Chi Minh City accelerate QCVN 19:2024/BTNMT compliance delivery, spare-part fulfillment, and site commissioning across ASEAN, while China coastal bases consolidate nested 40HQ dry-container exports globally (24-hour engineering response SLA, 1-Year Mechanical warranty).",
+      "standardsCited": [
+        "ISO 668 (40HQ Containerized Export)",
+        "MONRE QCVN 19:2024/BTNMT (Vietnam)"
+      ]
+    },
+    {
+      "id": "faq-22",
+      "category": "Manufacturer & OEM Sourcing",
+      "question": "What certifications and FAT quality verification does XICHENG EP LTD provide compared to European or US thermoplastic brands?",
+      "directAnswer": "XICHENG EP LTD holds 11 live certifications (CE ×4, ISO 9001, ISO 14001, and 4 verified Material Test Reports, alongside RoHS, UL94 V-0 PPs, DVS 2205/2207 welding compliance, and ISO 1940 G6.3 balancing) and executes 5-point live video FAT before dispatch—delivering German-standard thermoplastic fabrication at direct-OEM CAPEX and 15–30 working day lead times.",
+      "detail": "Every export order undergoes: (1) incoming virgin PP/PPs/PVDF micrometer gauge & MFR MTC verification, (2) 100% DVS 2206 high-voltage spark testing (vacuum-box on conductive PPs-el), (3) 24-hour full hydrostatic water-fill leak testing, (4) spray-nozzle distribution & ISO 1940 G6.3 impeller dynamic balance sign-off, and (5) live remote video FAT witness prior to crating—giving EPC buyers transparent compliance documentation without 16–24 week Western distributor lead times.",
+      "standardsCited": [
+        "CE (4 Certificates)",
+        "ISO 9001 & ISO 14001",
+        "DVS 2205 / DVS 2206 / DVS 2207",
+        "UL 94 V-0 & ISO 1940 G6.3"
       ]
     }
   ]

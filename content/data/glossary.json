@@ -88,7 +88,7 @@
       "symbol": "a / ε",
       "unit": "m²/m³ (ft²/ft³) & %",
       "definition": "Wetted interfacial surface area per unit packed bed volume (a) and open free-space fraction (ε) governing mass-transfer efficiency and fouling resistance.",
-      "note": "Industrial scrubber packings typically provide 90–165 m²/m³ surface area with 92–96% void fraction (verify NTU/HTU in OpenAbatement)."
+      "note": "Industrial scrubber packings typically provide 90–165 m²/m³ surface area with 92–96% void fraction (verify NTU/HTU via Eckert GPDC methodology)."
     },
     {
       "id": "din-en-1092-1",

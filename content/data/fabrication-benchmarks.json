@@ -1,6 +1,14 @@
 {
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "founded": "2009",
+    "scope": "Representative anonymized engineering packages built within XICHENG EP LTD's 20-category (~90 SKU) OEM scope across 4 China bases, 30+ subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City).",
+    "commercialBasis": "MOQ 1 Set | Standard Lead Time 15–30 working days | 11 live certifications (CE x4, ISO 9001, ISO 14001, MTR x4, DVS 2205/2207, UL94 V-0, ISO 1940 G6.3) | xicheng023@outlook.com | +86 189 2745 6906"
+  },
   "benchmarks": [
     {
       "id": "FAB-01",
@@ -56,7 +64,7 @@
       "weldMethodAndQa": "CNC-routed 60° V-prep + PVDF extrusion weld (245–255°C melt) + 25 kV spark test + FM 4910 lot dossier",
       "flangeOrMediaSpec": "ASME B16.5 Class 150 PVDF stub flanges + ePTFE full-face gaskets + PTFE expansion bellow",
       "shippingClass": "Crated inside 40HQ dry container (cleanroom double-poly wrapped)",
-      "keyEngineeringNote": "Zero glass-fiber FRP permitted (HF silica etching); confirm PVDF compatibility against caustics >pH 12 in ChemResistDB."
+      "keyEngineeringNote": "Zero glass-fiber FRP permitted (HF silica etching); confirm PVDF compatibility against hot caustics >pH 12 per ISO/TR 10358 & DVS 2205-1 Supplement 1."
     },
     {
       "id": "FAB-05",
@@ -154,7 +162,7 @@
       "weldMethodAndQa": "100% virgin PP injection-molded media (MFR/density verified) + CNC-slotted PP-H support beams",
       "flangeOrMediaSpec": "Fp = 11 ft⁻¹ (36 m⁻¹), 95% void fraction, 92 m²/m³ — cuts bed ΔP ~38% vs. 50 mm Pall Rings (Fp 22 ft⁻¹)",
       "shippingClass": "Single 40HQ container (compressed jumbo bags + nested support plates)",
-      "keyEngineeringNote": "Validate exact bed height and NTU mass transfer for your gas stream in OpenAbatement before replacing existing media."
+      "keyEngineeringNote": "Validate exact bed height, L/G flooding margin, and NTU mass transfer via Eckert GPDC hydraulic methodology before replacing existing media."
     },
     {
       "id": "FAB-12",

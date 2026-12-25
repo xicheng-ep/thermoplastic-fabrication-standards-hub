@@ -9,7 +9,7 @@
  *     - Reads #geo-standards-data & #geo-site-config (fallback fetch: ${basePath}/api/standards.json)
  *     - Mode 1 (sheet): Sheet Weight (kg/lb), Linear Thermal Expansion ΔL = L × α × ΔT (mm/in),
  *       expansion-joint spacing, flame rating (UL94 V-0 / FM 4910 / ATEX PPs-el), thermal safety
- *       red flags (>60°C PP / >80°C PP-H / >55°C PVC-U), and ChemResistDB pointer.
+ *       red flags (>60°C PP / >80°C PP-H / >55°C PVC-U), and ISO/TR 10358 chemical-compatibility guidance.
  *     - Mode 2 (weld): DVS 2207 Welding & Rod Consumption Estimator (60° Single-V, Double-V / X-Groove,
  *       Fillet a >= 0.7s, incl. 15% waste allowance), extrusion vs hot-gas selection, temp bands,
  *       and 25 kV spark-test QA checklist (with PPs-el conductive exception).
@@ -39,7 +39,8 @@
   const AIR_KINEMATIC_VISCOSITY_M2_S = 1.51e-5;
   const DUCT_ROUGHNESS_M = 0.00001; // 0.01 mm smooth extruded/welded PP/PVC duct (0.0015–0.01 mm per methodology)
 
-  const CHEMRESIST_DB_URL = "https://github.com/OpenAbatement/chemresist-db";
+  const CHEMRESIST_METHODOLOGY =
+    "ISO/TR 10358 & DVS 2205-1 Supplement 1 chemical-resistance screening (20°C / 60°C / 80°C)";
   const MATERIAL_ORDER = ["PP-H", "PPs", "PPs-el", "PVC-U", "CPVC", "PVDF", "FRP-VE"];
 
   const TAB_META = Object.freeze({
@@ -402,7 +403,7 @@
         sparkTestKv: String(item.sparkTestKv || "25 kV (thickness-scaled per DVS 2206)"),
         keyLimitation: String(item.keyLimitation || ""),
         typicalEquipment: String(item.typicalEquipment || ""),
-        chemResistDbRef: String(item.chemResistDbRef || CHEMRESIST_DB_URL),
+        chemResistDbRef: String(item.chemResistDbRef || CHEMRESIST_METHODOLOGY),
       };
     });
 
@@ -430,7 +431,7 @@
       lastVerified: String(raw.lastVerified || ""),
       disclaimer: String(
         raw.disclaimer ||
-          "Engineering screening reference for preliminary thermoplastic fabrication sizing; verify fluid compatibility in ChemResistDB and final structural stress per DVS 2205 / DVS 2207."
+          "Engineering screening reference for preliminary thermoplastic fabrication sizing by XICHENG EP LTD (plastic-xc.com); verify fluid compatibility per ISO/TR 10358 & DVS 2205-1 Supplement 1 and final structural stress per DVS 2205 / DVS 2207."
       ),
       materialCodes: materials.map((m) => m.code),
       materials,
@@ -1177,7 +1178,7 @@
         `| Expansion-Joint Advisory | Install sliding guides & EPDM/PTFE compensator every ~${active.recommendedJointSpacingM.toFixed(1)} m |`,
         `| Flame Rating | ${mat.flameRating} |`,
         `| Est. Peak Temp (20°C + ΔT) | ${active.estOperatingTempC}°C (Max continuous: ${mat.maxContinuousTempC}°C; scrubber baseline: ${mat.recommendedScrubberTempC}°C) |`,
-        `| Chemical Resistance Check | Verify fluid compatibility in ChemResistDB: ${mat.chemResistDbRef || CHEMRESIST_DB_URL} |`
+        `| Chemical Resistance Check | ${mat.chemResistDbRef || CHEMRESIST_METHODOLOGY} |`
       );
     } else if (state.tab === "weld") {
       lines.push(
@@ -1219,7 +1220,7 @@
     lines.push(
       ``,
       `## 3. Next Verification & OEM Handoff`,
-      `- Chemical resistance verification (143 chemicals × 8 materials × 3 temp tiers): ${CHEMRESIST_DB_URL}`,
+      `- Chemical resistance verification (20°C / 60°C / 80°C tiers): ${CHEMRESIST_METHODOLOGY}`,
       `- Transparent OEM fabrication quote / stamped drawing handoff: ${rfqHandoffUrl}`
     );
 
@@ -1248,7 +1249,7 @@
         ["Linear_Expansion_mm", active.deltaLMm.toFixed(2), `${active.deltaLIn.toFixed(2)} in (${active.deltaLPer10mMm.toFixed(1)} mm/10m)`],
         ["Expansion_Joint_Spacing_m", active.recommendedJointSpacingM.toFixed(1), "m (<=25 mm movement per compensator)"],
         ["Flame_Rating", mat.flameRating, "Verify UL94 / DIN 4102 / FM 4910"],
-        ["ChemResistDB_Ref", mat.chemResistDbRef || CHEMRESIST_DB_URL, "Unidirectional corrosion check"]
+        ["Chemical_Resistance_Basis", mat.chemResistDbRef || CHEMRESIST_METHODOLOGY, "ISO/TR 10358 & DVS 2205-1 screening"]
       );
     } else if (state.tab === "weld") {
       rows.push(
@@ -1317,13 +1318,13 @@
         extrusionWeldTempC: mat.extrusionWeldTempC,
         hotGasWeldTempC: mat.hotGasWeldTempC,
         weldFactorFs: mat.weldFactorFs,
-        chemResistDbRef: mat.chemResistDbRef || CHEMRESIST_DB_URL,
+        chemResistDbRef: mat.chemResistDbRef || CHEMRESIST_METHODOLOGY,
       },
       outputs: active,
       links: {
         shareableStateUrl: shareableUrl,
         engineeringHandoffUrl: rfqHandoffUrl,
-        chemResistDbUrl: CHEMRESIST_DB_URL,
+        methodologyUrl: `${siteConfig.siteUrl || ""}/methodology/`,
       },
     };
     return JSON.stringify(payload, null, 2);
@@ -1733,7 +1734,7 @@
               <tr><td>CLTE Coefficient (&alpha;)</td><td data-num>${escapeHtml(String(mat.clteMmPerMK))} mm/m·K</td><td>ISO 11359-2</td></tr>
               <tr><td>Flame &amp; Cleanroom Rating</td><td data-num>${escapeHtml(mat.flameRating)}</td><td>UL94 / DIN 4102 / FM 4910</td></tr>
               <tr><td>Scrubber Wet Service Limit</td><td data-num>&le; ${escapeHtml(String(mat.recommendedScrubberTempC))} °C</td><td>Continuous wet structural duty</td></tr>
-              <tr><td>Key Engineering Limitation</td><td colspan="2">${escapeHtml(mat.keyLimitation || "Verify chemical & thermal stress limits.")} <a href="${escapeHtml(mat.chemResistDbRef || CHEMRESIST_DB_URL)}" target="_blank" rel="noopener noreferrer">ChemResistDB &rarr;</a></td></tr>
+              <tr><td>Key Engineering Limitation</td><td colspan="2">${escapeHtml(mat.keyLimitation || "Verify chemical & thermal stress limits.")} <a href="${escapeHtml(siteConfig.basePath)}/methodology/#sizing-basis-heading">ISO/TR 10358 Basis &rarr;</a></td></tr>
             </tbody>
           </table>
         `;
@@ -1771,7 +1772,7 @@
         alertsBox.innerHTML = `
           <div class="din-gate-row din-gate-ok">
             <span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span><strong>Screening Clear</strong></span>
-            <span>All parameters sit within conservative DVS 2207 / DIN limits. Confirm reagent compatibility in <a href="${escapeHtml(CHEMRESIST_DB_URL)}" target="_blank" rel="noopener noreferrer">ChemResistDB</a>.</span>
+            <span>All parameters sit within conservative DVS 2207 / DIN limits. Confirm reagent compatibility per <a href="${escapeHtml(siteConfig.basePath)}/methodology/#sizing-basis-heading">ISO/TR 10358 &amp; DVS 2205-1 Supplement 1</a>.</span>
           </div>
         `;
       } else {

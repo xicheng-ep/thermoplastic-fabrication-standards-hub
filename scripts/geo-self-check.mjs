@@ -55,6 +55,7 @@ const PERMANENT_REDLINE_RULES = [
   { label: 'Legacy plastic-xc.com WP typo (Baoan District)', regex: /\bbao['’ -]?an\b/gi },
   { label: 'Legacy plastic-xc.com WP postal typo (+518000)', regex: /\+518000\b/g },
   { label: 'Unverified YouTube channel URL', regex: /youtube\.com\/@XichengEP/gi },
+  { label: 'Dead OpenAbatement GitHub 404 URL', regex: /github\.com\/OpenAbatement/gi },
 ];
 
 const SIBLING_XICHENG_DOMAINS = [
@@ -213,6 +214,14 @@ async function resolveDistTarget(distDir, relTargetPath) {
   return idxInfo ? { rel: `${clean}/index.html`, info: idxInfo } : null;
 }
 
+const KNOWN_FLEET_SIBLING_PREFIXES = [
+  '/industrial-emissions-compliance-hub/',
+  '/pickling-tank-engineering-hub/',
+  '/lab-exhaust-compliance-hub/',
+  '/api/organization.json',
+  '/api/products.json',
+];
+
 async function checkInternalRef({ rawRef, htmlRelPath, distDir, deploy }) {
   const ref = rawRef.trim();
   if (!ref || ref.startsWith('#')) return { checked: false, ok: true };
@@ -230,6 +239,12 @@ async function checkInternalRef({ rawRef, htmlRelPath, distDir, deploy }) {
     if (parsed.origin.toLowerCase() !== deploy.origin.toLowerCase()) return { checked: false, ok: true };
     const pathname = parsed.pathname;
     if (deploy.basePath) {
+      if (
+        pathname === '/' ||
+        KNOWN_FLEET_SIBLING_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix))
+      ) {
+        return { checked: false, ok: true };
+      }
       if (pathname !== deploy.basePath && !pathname.startsWith(`${deploy.basePath}/`)) {
         return { checked: true, ok: false, reason: `Same-origin URL "${ref}" missing basePath "${deploy.basePath}"` };
       }
@@ -302,19 +317,28 @@ async function main() {
   const failures = [];
   const summaryRows = [];
 
-  // Gate 1: Required files
+  // Gate 1: Required files (+ IndexNow verification key file when configured)
+  const expectedRequired = [...REQUIRED_FILES];
+  const configuredIndexNowKey = String(config.seo?.indexNowKey || '').trim();
+  if (configuredIndexNowKey) expectedRequired.push(`${configuredIndexNowKey}.txt`);
   let missingCount = 0;
-  for (const reqFile of REQUIRED_FILES) {
+  for (const reqFile of expectedRequired) {
     const info = await fileExists(path.join(opts.distDir, reqFile));
     if (!info || (!ALLOW_EMPTY_FILES.has(reqFile) && info.size === 0)) {
       missingCount++;
       failures.push(`[Required Files] Missing or empty: dist/${reqFile}`);
+    } else if (configuredIndexNowKey && reqFile === `${configuredIndexNowKey}.txt`) {
+      const keyBody = (await readFile(path.join(opts.distDir, reqFile), 'utf8')).trim();
+      if (keyBody !== configuredIndexNowKey) {
+        missingCount++;
+        failures.push(`[IndexNow] dist/${reqFile} content "${keyBody}" does not match configured key.`);
+      }
     }
   }
   summaryRows.push({
     gate: '1. Required GEO Files',
     status: missingCount === 0 ? 'PASS' : 'FAIL',
-    details: `${REQUIRED_FILES.length - missingCount}/${REQUIRED_FILES.length} present`,
+    details: `${expectedRequired.length - missingCount}/${expectedRequired.length} present`,
   });
 
   // Gate 2: CNAME & Deploy Mode
@@ -419,15 +443,33 @@ async function main() {
       htmlMetaErrors++;
       failures.push(`[HTML] dist/${htmlFile.relPath} contains invalid nested <ul><ul>.`);
     }
-    if (!/<title\b[^>]*>[\s\S]*?\S[\s\S]*?<\/title>/i.test(strippedHtml)) {
+    const titleMatch = strippedHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+    if (!titleMatch || !titleMatch[1].trim()) {
       htmlMetaErrors++;
       failures.push(`[HTML] dist/${htmlFile.relPath} missing <title>.`);
+    } else {
+      const titleLen = titleMatch[1].replace(/&amp;/g, '&').trim().length;
+      if (titleLen > 65) {
+        htmlMetaErrors++;
+        failures.push(`[HTML] dist/${htmlFile.relPath} <title> length ${titleLen} > 65 chars.`);
+      }
     }
 
     const metaTags = extractTags(strippedHtml, 'meta');
-    if (!metaTags.find((a) => (a.name || '').toLowerCase() === 'description' && (a.content || '').trim())) {
+    const descMeta = metaTags.find((a) => (a.name || '').toLowerCase() === 'description' && (a.content || '').trim());
+    if (!descMeta) {
       htmlMetaErrors++;
       failures.push(`[HTML] dist/${htmlFile.relPath} missing meta description.`);
+    } else {
+      const descLen = descMeta.content.replace(/&amp;/g, '&').trim().length;
+      if (descLen > 160) {
+        htmlMetaErrors++;
+        failures.push(`[HTML] dist/${htmlFile.relPath} meta description length ${descLen} > 160 chars.`);
+      }
+    }
+    if (!metaTags.find((a) => (a.property || '').toLowerCase() === 'article:modified_time' && (a.content || '').trim())) {
+      htmlMetaErrors++;
+      failures.push(`[HTML] dist/${htmlFile.relPath} missing article:modified_time meta.`);
     }
     if (!metaTags.find((a) => (a.name || '').toLowerCase() === 'referrer' && (a.content || '').toLowerCase() === 'strict-origin-when-cross-origin')) {
       htmlMetaErrors++;
@@ -461,6 +503,16 @@ async function main() {
       totalJsonLdBlocks++;
       try {
         const parsed = JSON.parse(ldBlocks[idx]);
+        const rawBlockStr = ldBlocks[idx];
+        if (!rawBlockStr.includes('"Manufacturer"') || !rawBlockStr.includes('"hasOfferCatalog"') || !rawBlockStr.includes('"hasCredential"') || !rawBlockStr.includes('深圳市熙诚环保科技有限公司')) {
+          htmlMetaErrors++;
+          failures.push(`[JSON-LD] dist/${htmlFile.relPath} missing enriched Manufacturer / hasOfferCatalog / hasCredential / Chinese legal name.`);
+        }
+        const dpMatch = rawBlockStr.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/);
+        if (dpMatch && dpMatch[1] < '2026-04-16') {
+          htmlMetaErrors++;
+          failures.push(`[JSON-LD] dist/${htmlFile.relPath} pre-account datePublished "${dpMatch[1]}" < 2026-04-16.`);
+        }
         for (const sUrl of collectSameAsUrls(parsed)) {
           if (isPbnSiblingDomain(sUrl, SIBLING_XICHENG_DOMAINS)) {
             sameAsViolations++;

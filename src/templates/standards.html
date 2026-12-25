@@ -16,6 +16,17 @@
 
       <div class="subhero-actions no-print">
         <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section section-compact-top" aria-labelledby="screener-heading">
+  <div class="container">
+    <section class="geo-answer-box geo-answer-compact geo-answer-with-actions" aria-label="Direct fabrication standards summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+      <div class="geo-answer-actions no-print">
         <details class="cite-popover">
           <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy dataset citation or export">
@@ -32,16 +43,7 @@
             <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
-        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
-    </div>
-  </div>
-</header>
-
-<section class="section section-compact-top" aria-labelledby="screener-heading">
-  <div class="container">
-    <section class="geo-answer-box geo-answer-compact" aria-label="Direct fabrication standards summary">
-      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
     </section>
 
     <section id="geo-fabrication-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
@@ -68,6 +70,10 @@
           {{MATERIALS_MATRIX_TABLE_HTML}}
         </div>
 
+        <p class="standards-oem-caption">
+          <strong>Direct OEM Manufacturing Scope (XICHENG EP LTD / 深圳市熙诚环保科技有限公司 &middot; plastic-xc.com, est. 2009):</strong> 2&ndash;30 mm extruded sheets, &lt;DN450 injection-molded fittings, DN450&ndash;DN3000 CNC DVS 2205/2207 scrubbers, tanks &amp; ducts across 4 China bases, 30+ factories &amp; 2 Vietnam branches (Bac Giang &amp; HCMC); 11 live certs, MOQ 1 Set, 15&ndash;30 working days &middot; <a href="mailto:xicheng023@outlook.com">xicheng023@outlook.com</a> &middot; +86 189 2745 6906.
+        </p>
+
         <p class="standards-scope-note" role="note">
           <strong>Engineering Scope Basis:</strong> {{STANDARDS_DISCLAIMER}}
         </p>
@@ -85,7 +91,7 @@
       <div class="gate-card gate-danger">
         <span class="gate-title"><span class="status-dot" aria-hidden="true"></span>Gate 1 &middot; Resin MFR &amp; Chemical Compatibility</span>
         <p><strong>Same-Resin MFR Rule:</strong> Extrusion welding rod and parent sheet MUST share polymer family and melt flow rate class (<code>&Delta;MFR &le; 0.3 g/10 min</code>); never weld regrind/mixed scrap.</p>
-        <p><strong>HF &amp; Oxidizers:</strong> Glass-fiber FRP fails under HF attack; cross-check 143 chemicals &times; 8 materials in companion <code>OpenAbatement/chemresist-db</code>.</p>
+        <p><strong>HF &amp; Oxidizers:</strong> Glass-fiber FRP fails under HF attack; cross-check fluid compatibility across 20&deg;C / 60&deg;C / 80&deg;C tiers against <code>ISO/TR 10358</code> and <code>DVS 2205-1 Supplement 1</code>.</p>
       </div>
 
       <div class="gate-card gate-warn">

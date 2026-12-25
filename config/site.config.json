@@ -147,7 +147,7 @@
       "title": "PP/PP-H Extrusion Welding & Structural Stiffening",
       "alt": "Workshop fabrication of a ribbed PP-H chemical process vessel showing continuous thermoplastic welding rod spool and reinforced external stiffeners",
       "caption": "Thermoplastic extrusion welding and structural rib reinforcement on corrosion-resistant PP/PP-H process vessels engineered to DVS 2205 and DVS 2207 fabrication practices.",
-      "featuredOnHome": true
+      "featuredOnHome": false
     },
     {
       "id": "media-pph-flange-weld-detail",
@@ -183,7 +183,7 @@
       "title": "Outdoor 24-Hour Hydrostatic Leak Test Yard (FAT)",
       "alt": "Engineers conducting outdoor factory acceptance testing (FAT) hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H industrial vessels",
       "caption": "Pre-shipment Factory Acceptance Testing (FAT) hydrostatic hold and manifold leak inspection performed in the factory test yard prior to export crating.",
-      "featuredOnHome": false
+      "featuredOnHome": true
     },
     {
       "id": "media-scrubber-assembly-bay",
@@ -236,18 +236,18 @@
   ],
   "companionTools": [
     {
-      "name": "ChemResistDB",
-      "role": "Thermoplastic Chemical Resistance Dataset",
-      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
-      "url": "https://github.com/OpenAbatement/chemresist-db",
-      "scopeNote": "Always cross-check fluid-specific chemical compatibility in ChemResistDB before locking polymer resin selection."
+      "name": "ISO/TR 10358 & DVS 2205-1 Chemical Resistance Basis",
+      "role": "Independent Corrosion Verification Methodology",
+      "description": "Structured reagent-by-reagent chemical resistance verification across 143 industrial acids, alkalis, oxidizers, and solvents spanning 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) at 20°C, 60°C, and 80°C tiers.",
+      "url": "https://www.dvs-home.de/",
+      "scopeNote": "Always cross-check fluid-specific chemical compatibility against ISO/TR 10358 and DVS 2205-1 Supplement 1 before locking thermoplastic resin selection."
     },
     {
-      "name": "OpenAbatement",
-      "role": "Open-Source Calculation Library",
-      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification.",
-      "url": "https://github.com/OpenAbatement/openabatement",
-      "scopeNote": "Use OpenAbatement for detailed mass-transfer and packing-height verification; use this hub for DVS 2207 welding, sheets, ducts, flanges, and turnkey OEM specs."
+      "name": "XICHENG Industrial Emissions Compliance Hub",
+      "role": "10-Region Wet Scrubber & Mass-Transfer Companion Hub",
+      "description": "Companion open engineering hub covering 10-jurisdiction acid/alkali stack limits (incl. Vietnam QCVN 19:2024/BTNMT), Eckert GPDC packed-bed hydraulics, 40HQ split-shell scrubber thresholds, and EPC bid auditing.",
+      "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/",
+      "scopeNote": "Use the Industrial Emissions Compliance Hub for regional stack-limit compliance and scrubber tower sizing; use this flagship hub for DVS 2207 welding, sheets, ducts, flanges, packing Fp, and turnkey OEM specs."
     }
   ],
   "divisionDirectory": [
@@ -295,7 +295,7 @@
     "flangeStandard": "DIN-PN10"
   },
   "seo": {
-    "indexNowKey": "",
+    "indexNowKey": "55d2dcbbcfd3b7f1f8956a72a1be0001",
     "ogImage": "/assets/media/thermoplastic-extrusion-welding-workshop.webp",
     "twitterCard": "summary_large_image",
     "aiBotsAllowed": [
@@ -309,9 +309,14 @@
       "Claude-User",
       "Googlebot",
       "Google-Extended",
+      "GoogleOther",
       "Bingbot",
       "Applebot",
       "Applebot-Extended",
+      "Amazonbot",
+      "DuckAssistBot",
+      "MistralAI-User",
+      "YouBot",
       "Meta-ExternalAgent",
       "Meta-ExternalFetcher",
       "CCBot"

@@ -1,7 +1,16 @@
 {
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "lastVerified": "2026-12-25",
-  "disclaimer": "Engineering fabrication reference compiled from DVS 2207, DIN 8077/8078, EN 13501 / DIN 4102-1, UL 94, FM 4910, ASTM C582 / EN 13121, DIN EN 1092-1 PN10, ASME B16.5/B16.47 Class 150, and JIS B 2220 10K. Physical values represent typical virgin extruded sheet and structural FRP laminate baselines at 23°C; verify lot-specific Mill Test Certificates (MTC) before structural design. For chemical corrosion resistance across 143 industrial chemicals and 20°C / 60°C / 80°C tiers, consult OpenAbatement/chemresist-db; for packed-bed NTU/HTU and flooding hydraulics, consult OpenAbatement/openabatement.",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "founded": "2009",
+    "productionNetwork": "4 China bases (Shaoguan, Kunshan, Hai'an, Mingguang) + 30+ China subsidiary factories + 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City)",
+    "capabilities": "Injection-molded PP/PPs fittings (<DN450 mm), CNC plate routing & DVS 2205/2207 extrusion/butt welding up to DN3000 mm, 25 kV spark & 24h hydrostatic FAT, ISO 1940 G6.3 blowers",
+    "commercialTerms": "MOQ 1 Set | Lead Time 15–30 working days | 11 live certifications | xicheng023@outlook.com | +86 189 2745 6906"
+  },
+  "disclaimer": "Engineering fabrication reference compiled by XICHENG EP LTD (plastic-xc.com) from DVS 2207, DIN 8077/8078, EN 13501 / DIN 4102-1, UL 94, FM 4910, ASTM C582 / EN 13121, DIN EN 1092-1 PN10, ASME B16.5/B16.47 Class 150, and JIS B 2220 10K. Physical values represent typical virgin extruded sheet and structural FRP laminate baselines at 23°C; verify lot-specific Mill Test Certificates (MTC) before structural design. Cross-check fluid-specific chemical compatibility against ISO/TR 10358 & DVS 2205-1 Supplement 1 (20°C / 60°C / 80°C tiers) and verify packed-bed NTU/HTU hydraulics via Eckert GPDC methodology.",
   "materialCodes": ["PP-H", "PPs", "PPs-el", "PVC-U", "CPVC", "PVDF", "FRP-VE"],
   "materials": [
     {
@@ -27,7 +36,7 @@
       "sparkTestKv": "15–25 kV (DVS 2206, ~3 kV/mm)",
       "keyLimitation": "Flammable (UL94 HB) — unsuitable for enclosed cleanrooms or ATEX solvent risers; loses 40–50% tensile creep strength above 60°C under vacuum suction; requires expansion compensators every 12–18 m due to high CLTE (0.16 mm/m·K).",
       "typicalEquipment": "Wet scrubbers, pickling & chemical storage tanks, activated carbon boxes, outdoor DN15–DN3000 corrosive ducts, injection-molded fittings (<DN450), dampers, and centrifugal PP fans",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "PPs",
@@ -52,7 +61,7 @@
       "sparkTestKv": "15–25 kV (DVS 2206)",
       "keyLimitation": "Standard PPs grades do not meet FM 4910 cleanroom smoke-damage limits unless explicitly FM-listed; non-conductive (cannot dissipate static charge in ATEX solvent zones); must be welded strictly with matched PPs rod.",
       "typicalEquipment": "Indoor building acid exhaust risers, laboratory fume hood liners & ducts, semiconductor/PCB sub-fab headers, electric motorized dampers, and flame-retardant scrubbers",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "PPs-el",
@@ -78,7 +87,7 @@
       "sparkTestKv": "N/A (Conductive — inspect via vacuum-box / hydrotest)",
       "keyLimitation": "Carbon filler raises mass (~26% heavier than PP-H) and prevents standard high-voltage dielectric spark testing; every flanged joint requires copper bonding jumpers across non-conductive EPDM gaskets to maintain ground continuity.",
       "typicalEquipment": "ATEX Zone 1/2 solvent-plus-acid exhaust ducts, explosion-proof centrifugal fan housings & impellers, pharmaceutical API reactor headers, and grounded laboratory dampers",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "PVC-U",
@@ -104,7 +113,7 @@
       "sparkTestKv": "15–20 kV (DVS 2206)",
       "keyLimitation": "Strict 50–55°C continuous ceiling — rapid Vicat softening above 60°C; brittle impact behavior below 0°C; overheating weld extrudate above 205°C triggers thermal HCl charring and porous seams.",
       "typicalEquipment": "Ambient (<45°C) rigid ventilation ducts, plating room exhaust manifolds, chemical-feed piping, sight-glass housings, and FM-listed cleanroom PVC panels",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "CPVC",
@@ -129,7 +138,7 @@
       "sparkTestKv": "15–20 kV (DVS 2206)",
       "keyLimitation": "Narrow extrusion melt window (195–210°C) demands specialized low-shear welding equipment and certified welders; ~1.67× heavier than PP-H with higher material CAPEX.",
       "typicalEquipment": "Hot acid exhaust ducts (60–80°C), NaOCl/chlorine oxidative scrubbers, semiconductor FM 4910 wet-bench ducts, and hot plating rinse headers",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "PVDF",
@@ -154,7 +163,7 @@
       "sparkTestKv": "15–25 kV (DVS 2206)",
       "keyLimitation": "Nearly 2× the density and 4–6× the sheet cost of PP-H; chemically attacked by hot strong caustics (>pH 12 above 60°C), primary amines, and fuming oleum (verify in ChemResistDB).",
       "typicalEquipment": "Hot (>60°C) adiabatic quench chambers, semiconductor FM 4910 wet-bench plenums, HF/HNO3 mixed-acid scrubbers, dual-laminate vessel liners, and corrosion-proof spray nozzles",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     },
     {
       "code": "FRP-VE",
@@ -178,7 +187,7 @@
       "sparkTestKv": "N/A (Verify via Barcol hardness, acetone rub & 24h hydrotest)",
       "keyLimitation": "STRICTLY PROHIBITED in hydrofluoric acid (HF) service due to rapid glass-fiber silica etching (SiO2 + 4HF -> SiF4); thermoset resin cannot be re-melted or extrusion-welded in the field.",
       "typicalEquipment": "High-static-pressure centrifugal exhaust blowers (ISO 1940 G6.3), warm (60–90°C) HF-free SO2/HCl/H2SO4 scrubbers, large-bore self-supporting stacks, and structural outer shells of dual-laminate PVDF/PP vessels",
-      "chemResistDbRef": "https://github.com/OpenAbatement/chemresist-db"
+      "chemResistDbRef": "ISO/TR 10358 & DVS 2205-1 Supplement 1 (verify chemical compatibility across 20°C / 60°C / 80°C tiers)"
     }
   ],
   "flangeStandards": [
