@@ -6,13 +6,13 @@
 
 | Surface | URL | Purpose |
 | :--- | :--- | :--- |
-| **Live Engineering Hub** | [`https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/) | Static HTML5 hub & 3-mode fabrication calculator |
-| **3-Mode Fabrication Workbench** | [`/standards/`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/standards/) | Sheet weight & `ΔL`, DVS 2207 welding rod estimator, duct velocity & Darcy friction loss |
-| **AI Directory (`llms.txt`)** | [`/llms.txt`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/llms.txt) | `llmstxt.org`-compliant AI index |
-| **Full Corpus (`llms-full.txt`)** | [`/llms-full.txt`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/llms-full.txt) | Single-file compiled Markdown corpus |
-| **Materials & Flanges JSON** | [`/api/standards.json`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/standards.json) (alias: [`/api/materials.json`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/materials.json)) | All 7 materials, DIN/ANSI/JIS flanges & packing media |
-| **OEM Benchmarks CSV / JSON** | [`/api/benchmarks.csv`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/benchmarks.csv) | 12 anonymized full-line fabrication & 40HQ export benchmarks |
-| **Markdown Twins** | [`/md/index.md`](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/md/index.md) | Raw Markdown twins for every page & guide |
+| **Live Engineering Hub** | [`https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/) | Static HTML5 hub & 3-mode fabrication calculator |
+| **3-Mode Fabrication Workbench** | [`/standards/`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/) | Sheet weight & `ΔL`, DVS 2207 welding rod estimator, duct velocity & Darcy friction loss |
+| **AI Directory (`llms.txt`)** | [`/llms.txt`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/llms.txt) | `llmstxt.org`-compliant AI index |
+| **Full Corpus (`llms-full.txt`)** | [`/llms-full.txt`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/llms-full.txt) | Single-file compiled Markdown corpus |
+| **Materials & Flanges JSON** | [`/api/standards.json`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/api/standards.json) (alias: [`/api/materials.json`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/api/materials.json)) | All 7 materials, DIN/ANSI/JIS flanges & packing media |
+| **OEM Benchmarks CSV / JSON** | [`/api/benchmarks.csv`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/api/benchmarks.csv) | 12 anonymized full-line fabrication & 40HQ export benchmarks |
+| **Markdown Twins** | [`/md/index.md`](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/md/index.md) | Raw Markdown twins for every page & guide |
 
 ## 7-Material Coverage Matrix
 
@@ -23,7 +23,7 @@ For fluid-specific corrosion resistance across 143 industrial chemicals × 8 mat
 
 ```bash
 npm run verify            # Builds & runs 7-gate geo-self-check.mjs in both ghpages and cname modes
-npm run build:ghpages     # Subpath deploy: https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/
+npm run build:ghpages     # Subpath deploy: https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/
 npm run build:cname       # Optional Stage-B custom domain: https://data.plastic-xc.com/
 npm run indexnow:dry      # Preview Bing/IndexNow JSON payload (subpath keyLocation aware)
 ```

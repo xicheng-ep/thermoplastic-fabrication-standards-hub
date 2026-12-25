@@ -4,7 +4,7 @@
  * Flagship Full-Line Thermoplastic Fabrication & Corrosive Exhaust Standards Hub
  *
  * Pure Node.js >=18 (node:fs/promises, node:path, node:url — ZERO external dependencies).
- *   - node scripts/build.mjs --mode=ghpages  (https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/, no CNAME)
+ *   - node scripts/build.mjs --mode=ghpages  (https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/, no CNAME)
  *   - node scripts/build.mjs --mode=cname    (https://data.plastic-xc.com/, emits dist/CNAME)
  */
 
@@ -119,7 +119,7 @@ function resolveRuntimeConfig(rawConfig, cliArgs) {
     throw new Error(`Invalid deployMode "${deployMode}". Expected "ghpages" or "cname".`);
   }
 
-  const org = (rawConfig.github?.org || 'xicheng02310-wq').trim();
+  const org = (rawConfig.github?.org || 'xicheng-ep').trim();
   const repo = (rawConfig.github?.repo || 'thermoplastic-fabrication-standards-hub').trim();
   const branch = (rawConfig.github?.branch || 'main').trim();
   const repoUrl = (rawConfig.github?.repoUrl || `https://github.com/${org}/${repo}`).replace(/\/+$/, '');
