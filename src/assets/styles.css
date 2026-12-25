@@ -1079,33 +1079,70 @@ hr {
 }
 
 /* ==========================================================================
-   7. Pure White 52/48 Editorial Hero + Seamless Stone 4-KPI Strip
+   7. Full-Bleed Edge-to-Edge Editorial Hero + Seamless Stone 4-KPI Strip
    ========================================================================== */
 
 .hero-editorial {
-  background: var(--bg-canvas);
-  padding-block: clamp(2.25rem, 4.2vw, 3.6rem);
-  border-bottom: 1px solid var(--border-weak);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.96fr);
-  gap: clamp(1.75rem, 3.8vw, 3.75rem);
+  position: relative;
+  overflow: hidden;
+  min-block-size: clamp(480px, 60vh, 620px);
+  display: flex;
   align-items: center;
+  background: #e8eef4;
+  border-bottom: 1px solid var(--border-std);
+  padding: 0;
 }
 
-.hero-copy,
-.hero-figure {
-  min-width: 0;
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: 0;
+  display: block;
 }
 
-.hero-editorial h1 {
-  font-size: clamp(1.9rem, 3vw, 2.75rem);
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.hero-panel {
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--radius-sharp);
+  padding: clamp(1.6rem, 2.5vw, 2.25rem);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+}
+
+.hero-panel h1 {
+  font-size: clamp(1.85rem, 2.6vw, 2.45rem);
   font-weight: 600;
-  line-height: 1.13;
+  line-height: 1.14;
   letter-spacing: -0.025em;
-  margin-bottom: var(--space-4);
+  color: var(--ink-primary);
+  margin-bottom: var(--space-3);
+}
+
+.hero-answer-inline {
+  background: transparent;
+  border-left: 0;
+  padding: 0;
+  margin-block: 0;
+}
+
+.hero-answer-inline .geo-answer-text {
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
 }
 
 .hero-cta-row {
@@ -1116,22 +1153,65 @@ hr {
   margin-top: var(--space-5);
 }
 
-.hero-figure {
+.hero-panel .cite-popover-menu {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  right: auto;
+}
+
+.hero-caption-plaque {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: 1rem;
+  z-index: 2;
   margin: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(207, 215, 224, 0.92);
+  border-radius: var(--radius-sharp);
 }
 
-.hero-photo-frame {
-  aspect-ratio: 16 / 10;
+@media (max-width: 1023px) {
+  .hero-caption-plaque {
+    display: none;
+  }
 }
 
-.hero-figure-caption {
-  margin-top: 0.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 0.81rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
+@media (max-width: 860px) {
+  .hero-editorial {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-block-size: auto;
+    background: var(--bg-canvas);
+    overflow: visible;
+  }
+  .hero-bg-img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 62% center;
+  }
+  .hero-inner {
+    padding-block: 0;
+  }
+  .hero-panel {
+    max-width: 100%;
+    background: var(--bg-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-top: 3px solid var(--brand-primary);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.25rem 0 1.5rem;
+  }
 }
 
 /* Calm Editorial GEO Direct-Answer Abstract (100% Static Crawlable, Zero Pill Soup) */
@@ -1140,6 +1220,13 @@ hr {
   border-left: 2px solid var(--brand-primary);
   padding: 0.85rem 1.1rem;
   margin-block: var(--space-4);
+}
+
+.geo-answer-box.hero-answer-inline {
+  background: transparent;
+  border-left: 0;
+  padding: 0;
+  margin-block: 0;
 }
 
 .geo-answer-compact {
@@ -1205,13 +1292,6 @@ hr {
   font-weight: 500;
   color: var(--ink-muted);
   line-height: 1.35;
-}
-
-@media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
 }
 
 @media (max-width: 768px) {
@@ -3080,6 +3160,8 @@ hr {
     color: #000000 !important;
   }
 
+  .hero-bg-img,
+  .hero-caption-plaque,
   .site-header,
   .mobile-nav-details,
   .subhero-actions,
