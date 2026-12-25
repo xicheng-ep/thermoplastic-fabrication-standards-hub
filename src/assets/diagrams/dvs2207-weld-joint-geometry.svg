@@ -26,7 +26,7 @@
   <rect x="10" y="10" width="940" height="2.5" fill="#0056A3"/>
   <line x1="10" y1="72" x2="950" y2="72" stroke="#CFD7E0" stroke-width="1"/>
   <text x="26" y="36" font-family="'IBM Plex Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#111827">FIG. 1 — DVS 2207 THERMOPLASTIC WELD JOINT GEOMETRIES &amp; 25 kV SPARK-TEST QA</text>
-  <text x="26" y="57" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#5B6675">REF: DVS 2207-3 / DVS 2207-4  |  RESINS: PP-H · PPs · PVC-U · CPVC · PVDF  |  MATCHED ΔMFR ≤ 0.3 g/10 min</text>
+  <text x="26" y="57" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#5B6675">REF: DVS 2207-3 / DVS 2207-4  |  RESINS: PP-H · PPs · PVC-U · CPVC · PVDF  |  MATCHED ΔMFR &lt;= 0.3 g/10 min</text>
 
   <!-- PANEL 1: SINGLE-V 60 DEG BUTT WELD (s = 3-12 mm) -->
   <rect x="24" y="88" width="294" height="338" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1"/>
@@ -59,32 +59,32 @@
   <rect x="34" y="318" width="274" height="96" fill="#F8FAFC" stroke="#E5E9EF"/>
   <text x="44" y="339" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Cap reinforcement: +10% to +20% of s</text>
   <text x="44" y="359" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Scrape oxide layer &lt;30 min before weld</text>
-  <text x="44" y="379" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Short-term weld factor f_s ≥ 0.80 (PP-H)</text>
+  <text x="44" y="379" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Short-term weld factor f_s &gt;= 0.80 (PP-H)</text>
   <text x="44" y="401" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#0056A3">USE: Ducts, hoods, sumps (3–12 mm)</text>
 
   <!-- PANEL 2: DOUBLE-V / X-GROOVE (s >= 15 mm) -->
   <rect x="333" y="88" width="294" height="338" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1"/>
   <rect x="333" y="88" width="294" height="32" fill="#F4F6F8"/>
   <line x1="333" y1="120" x2="627" y2="120" stroke="#E5E9EF" stroke-width="1"/>
-  <text x="345" y="109" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#111827">02 · DOUBLE-V / X-GROOVE (s ≥ 15 mm)</text>
+  <text x="345" y="109" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#111827">02 · DOUBLE-V / X-GROOVE (s &gt;= 15 mm)</text>
 
   <!-- Left & Right Thick Plates with Dual Bevels -->
-  <polygon points="368,176 452,176 476,218 476,226 452,268 368,268" fill="url(#plate-hatch)" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="604,176 508,176 484,218 484,226 508,268 604,268" fill="url(#plate-hatch)" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="388,176 468,176 492,218 492,226 468,268 388,268" fill="url(#plate-hatch)" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="608,176 524,176 500,218 500,226 524,268 608,268" fill="url(#plate-hatch)" stroke="#111827" stroke-width="1.8"/>
   <!-- Upper & Lower Multi-Pass Extrusion Beads -->
-  <path d="M 448 176 Q 480 160 512 176 L 484 222 L 476 222 Z" fill="#EDF4FB" stroke="#0056A3" stroke-width="2"/>
-  <path d="M 448 268 Q 480 284 512 268 L 484 222 L 476 222 Z" fill="#F4F6F8" stroke="#111827" stroke-width="2"/>
+  <path d="M 464 176 Q 496 160 528 176 L 500 222 L 492 222 Z" fill="#EDF4FB" stroke="#0056A3" stroke-width="2"/>
+  <path d="M 464 268 Q 496 284 528 268 L 500 222 L 492 222 Z" fill="#F4F6F8" stroke="#111827" stroke-width="2"/>
   <!-- Multi-Pass Layer Lines -->
-  <line x1="464" y1="196" x2="496" y2="196" stroke="#0056A3" stroke-width="1" stroke-dasharray="3,2"/>
-  <line x1="464" y1="248" x2="496" y2="248" stroke="#374151" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="480" y1="196" x2="512" y2="196" stroke="#0056A3" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="480" y1="248" x2="512" y2="248" stroke="#374151" stroke-width="1" stroke-dasharray="3,2"/>
 
   <!-- Labels -->
-  <text x="480" y="148" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0056A3">Top 60° Multi-Pass Cap</text>
-  <text x="480" y="304" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#374151">Back-Gouged Bottom 60° Cap</text>
+  <text x="496" y="148" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0056A3">Top 60° Multi-Pass Cap</text>
+  <text x="496" y="304" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#374151">Back-Gouged Bottom 60° Cap</text>
 
   <!-- Thickness s >= 15 mm -->
-  <line x1="360" y1="176" x2="360" y2="268" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
-  <text x="355" y="226" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#111827">≥15</text>
+  <line x1="378" y1="176" x2="378" y2="268" stroke="#111827" stroke-width="1.2" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
+  <text x="371" y="226" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#111827">s&gt;=15</text>
 
   <!-- Panel 2 Specs -->
   <rect x="343" y="318" width="274" height="96" fill="#F8FAFC" stroke="#E5E9EF"/>
@@ -97,7 +97,7 @@
   <rect x="642" y="88" width="294" height="338" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1"/>
   <rect x="642" y="88" width="294" height="32" fill="#F4F6F8"/>
   <line x1="642" y1="120" x2="936" y2="120" stroke="#E5E9EF" stroke-width="1"/>
-  <text x="654" y="109" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B45309">03 · FILLET (a ≥ 0.7s) &amp; 25 kV QA</text>
+  <text x="654" y="109" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B45309">03 · FILLET (a &gt;= 0.7s) &amp; 25 kV QA</text>
 
   <!-- Vertical Wall + Horizontal Base Plate -->
   <rect x="768" y="142" width="38" height="106" fill="url(#plate-hatch)" stroke="#111827" stroke-width="1.8"/>
@@ -109,7 +109,7 @@
 
   <!-- Throat Thickness 'a' Callout Arrow -->
   <line x1="768" y1="248" x2="750" y2="230" stroke="#B91C1C" stroke-width="2" marker-end="url(#dim-arr)"/>
-  <text x="654" y="206" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#B91C1C">Throat a ≥ 0.7s</text>
+  <text x="650" y="206" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#B91C1C">Throat a &gt;= 0.7s</text>
   <line x1="722" y1="212" x2="754" y2="235" stroke="#B91C1C" stroke-width="1" stroke-dasharray="2,2"/>
 
   <!-- 25 kV Spark Test Wand & Conductive Backing Strip -->
@@ -123,7 +123,7 @@
 
   <!-- Panel 3 Specs -->
   <rect x="652" y="318" width="274" height="96" fill="#F8FAFC" stroke="#E5E9EF"/>
-  <text x="662" y="339" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Double fillet: leg z ≥ 1.0s, throat a ≥ 0.7s</text>
+  <text x="662" y="339" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Double fillet: leg z &gt;= 1.0s, throat a &gt;= 0.7s</text>
   <text x="662" y="359" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• Zero undercut notches at weld toe/root</text>
   <text x="662" y="379" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• 100% 25 kV spark test detects pinholes</text>
   <text x="662" y="401" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#B45309">USE: Flange necks, baffles, ribs</text>
@@ -144,5 +144,5 @@
   <text x="40" y="542" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B45309">PVDF (FM 4910):</text>
   <text x="220" y="542" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" fill="#111827">Melt 240–265°C  |  Preheat Air 290–320°C  |  Cleanroom exhaust extraction</text>
 
-  <text x="40" y="566" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B91C1C">MFR GATE: Parent sheet &amp; rod MUST match polymer &amp; MFR (ΔMFR ≤ 0.3 g/10 min) — NEVER weld mixed scrap.</text>
+  <text x="40" y="566" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B91C1C">MFR GATE: Parent sheet &amp; rod MUST match polymer &amp; MFR (ΔMFR &lt;= 0.3 g/10 min) — NEVER weld mixed scrap.</text>
 </svg>

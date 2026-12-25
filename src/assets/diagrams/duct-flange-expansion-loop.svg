@@ -141,7 +141,7 @@
   <text x="726" y="347" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• ANSI B16.5 Class 150 (US)</text>
   <text x="726" y="366" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">• JIS 10K (East/SE Asia)</text>
   <text x="726" y="386" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0056A3">&lt;450 mm: Injection-molded</text>
-  <text x="726" y="402" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#111827">≥450 mm: CNC + DVS 2207</text>
+  <text x="726" y="402" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#111827">&gt;=450 mm: CNC + DVS 2207</text>
 
   <!-- BOTTOM ENGINEERING VELOCITY & LOGISTICS STRIP (Light-Stone Architectural Style) -->
   <rect x="24" y="436" width="912" height="120" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1"/>
@@ -151,7 +151,7 @@
   <text x="40" y="457" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600" fill="#111827">DUCT TRANSPORT VELOCITY ENVELOPE &amp; 40HQ CONTAINER NESTING THRESHOLDS</text>
 
   <text x="40" y="490" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#15803D">OPTIMAL (8–12 m/s | 1,575–2,360 FPM):</text>
-  <text x="352" y="490" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">Balanced static pressure loss (≤1.5–2.5 Pa/m) &amp; low acoustic noise</text>
+  <text x="352" y="490" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#374151">Balanced static pressure loss (&lt;=1.5–2.5 Pa/m) &amp; low acoustic noise</text>
 
   <text x="40" y="515" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#B91C1C">RED FLAGS (&lt;7 m/s or &gt;16 m/s):</text>
   <text x="352" y="515" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" fill="#7F1D1D">&lt;7 m/s risks acid mist pooling; &gt;16 m/s spikes blower kW &amp; &gt;85 dBA</text>
