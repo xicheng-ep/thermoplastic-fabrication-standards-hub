@@ -1646,6 +1646,12 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     '@id': orgId,
     name: config.publisher.name,
     url: ensureHttpsUrl(config.publisher.url, 'https://plastic-xc.com'),
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/assets/media/xicheng-logo.webp`,
+      width: 250,
+      height: 250,
+    },
     email: config.publisher.email,
     telephone: config.publisher.telephone,
     address: postalAddress,
