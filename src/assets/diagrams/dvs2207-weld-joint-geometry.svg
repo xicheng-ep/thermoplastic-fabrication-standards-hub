@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="dvs2207-title dvs2207-desc">
+  <title id="dvs2207-title">DVS 2207 Thermoplastic Extrusion and Hot-Gas Weld Joint Geometry Profiles</title>
+  <desc id="dvs2207-desc">Engineering cross-section diagram of DVS 2207 thermoplastic welding joint geometries for PP-H, PPs, PVC-U, CPVC, and PVDF industrial fabrication: Panel 1 shows Single-V 60-degree bevel butt weld for 3 to 12 mm sheet with 0.5 to 1.0 mm root gap and full root penetration bead; Panel 2 shows Double-V (X-groove) 60-degree dual-bevel butt weld for thick plates 15 mm and above to balance thermal shrinkage; Panel 3 shows T-joint double fillet weld with minimum throat thickness a greater than or equal to 0.7 times plate thickness s and 25 kV high-voltage spark-test verification zone; bottom strip lists DVS 2207 extrusion melt/preheat temperatures and MFR rod-matching rules.</desc>
+
+  <defs>
+    <marker id="dim-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f1f26"/>
+    </marker>
+    <marker id="dim-arr-teal" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0e5a5f"/>
+    </marker>
+    <pattern id="plate-hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12 L12 0" stroke="#92aab0" stroke-width="0.9" opacity="0.5"/>
+    </pattern>
+    <pattern id="weld-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#0e5a5f" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="540" fill="none" stroke="#c7d6d8" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <rect x="10" y="10" width="940" height="44" fill="#edf2f2" stroke="#c7d6d8" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f1f26">FIG 1. DVS 2207 THERMOPLASTIC WELD JOINT GEOMETRIES &amp; 25 kV SPARK-TEST QA</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4f636c">REF: DVS 2207-3 / DVS 2207-4 | PP-H · PPs · PVC-U · CPVC · PVDF</text>
+
+  <!-- PANEL 1: SINGLE-V 60 DEG BUTT WELD (s = 3-12 mm) -->
+  <rect x="24" y="70" width="294" height="330" rx="3" fill="#fafcfc" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="24" y="70" width="294" height="30" fill="#eaf5f5" stroke="#abd3d6" stroke-width="1"/>
+  <text x="36" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0e5a5f">1. SINGLE-V BUTT (60° | s = 3–12 mm)</text>
+
+  <!-- Left & Right Beveled Sheets -->
+  <polygon points="48,186 144,186 168,246 48,246" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+  <polygon points="294,186 198,186 174,246 294,246" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+  <!-- Extrusion Weld Bead & Root Penetration -->
+  <path d="M 140 186 Q 171 170 202 186 L 174 246 Q 171 255 168 246 Z" fill="#eaf5f5" stroke="#0e5a5f" stroke-width="2.2"/>
+  <path d="M 144 186 L 198 186 L 174 246 L 168 246 Z" fill="url(#weld-dots)"/>
+
+  <!-- 60 deg Angle Indicator -->
+  <path d="M 152 156 A 36 36 0 0 1 190 156" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="171" y1="246" x2="146" y2="148" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="171" y1="246" x2="196" y2="148" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="171" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#b45309">60° Included Bevel</text>
+
+  <!-- Plate thickness s -->
+  <line x1="38" y1="186" x2="38" y2="246" stroke="#0f1f26" stroke-width="1.2" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
+  <text x="34" y="220" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f1f26">s</text>
+
+  <!-- Root Penetration Callout -->
+  <line x1="171" y1="254" x2="171" y2="282" stroke="#0e5a5f" stroke-width="1.3"/>
+  <text x="171" y="295" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0e5a5f">Root Gap 0.5–1.0 mm + Full Root Fusion</text>
+
+  <!-- Panel 1 Specs -->
+  <rect x="36" y="310" width="270" height="78" rx="2" fill="#ffffff" stroke="#dfe8e8"/>
+  <text x="46" y="328" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Cap reinforcement: +10% to +20% of s</text>
+  <text x="46" y="345" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Mechanically scrape oxide layer &lt;30 min</text>
+  <text x="46" y="362" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Short-term weld factor f_s ≥ 0.80 (PP-H)</text>
+  <text x="46" y="378" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0e5a5f">USE: Duct shells, light sumps, hoods (3–12 mm)</text>
+
+  <!-- PANEL 2: DOUBLE-V / X-GROOVE (s >= 15 mm) -->
+  <rect x="333" y="70" width="294" height="330" rx="3" fill="#fafcfc" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="333" y="70" width="294" height="30" fill="#edf3f9" stroke="#b6cde2" stroke-width="1"/>
+  <text x="345" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4b73">2. DOUBLE-V / X-GROOVE (s ≥ 15 mm)</text>
+
+  <!-- Left & Right Thick Plates with Dual Bevels -->
+  <polygon points="356,166 452,166 476,208 476,216 452,258 356,258" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+  <polygon points="604,166 508,166 484,208 484,216 508,258 604,258" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+  <!-- Upper & Lower Multi-Pass Extrusion Beads -->
+  <path d="M 448 166 Q 480 151 512 166 L 484 212 L 476 212 Z" fill="#edf3f9" stroke="#1d4b73" stroke-width="2.2"/>
+  <path d="M 448 258 Q 480 273 512 258 L 484 212 L 476 212 Z" fill="#eaf5f5" stroke="#0e5a5f" stroke-width="2.2"/>
+  <!-- Multi-Pass Layer Lines -->
+  <line x1="464" y1="186" x2="496" y2="186" stroke="#1d4b73" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="464" y1="238" x2="496" y2="238" stroke="#0e5a5f" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Labels -->
+  <text x="480" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1d4b73">Top 60° Multi-Pass Cap</text>
+  <text x="480" y="292" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0e5a5f">Back-Gouged Bottom 60° Cap</text>
+
+  <!-- Thickness s >= 15 mm -->
+  <line x1="347" y1="166" x2="347" y2="258" stroke="#0f1f26" stroke-width="1.2" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
+  <text x="342" y="216" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f1f26">≥15</text>
+
+  <!-- Panel 2 Specs -->
+  <rect x="345" y="310" width="270" height="78" rx="2" fill="#ffffff" stroke="#dfe8e8"/>
+  <text x="355" y="328" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Balanced X-bevel eliminates angular warp</text>
+  <text x="355" y="345" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Root land 0.5–1.5 mm; alternating passes</text>
+  <text x="355" y="362" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Cuts filler rod volume ~45% vs Single-V</text>
+  <text x="355" y="378" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4b73">USE: Heavy tanks, DN3000 towers (15–30 mm)</text>
+
+  <!-- PANEL 3: T-JOINT FILLET WELD (a >= 0.7s) + 25 kV SPARK TEST -->
+  <rect x="642" y="70" width="294" height="330" rx="3" fill="#fafcfc" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="642" y="70" width="294" height="30" fill="#fffbeb" stroke="#f3d28c" stroke-width="1"/>
+  <text x="654" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#78350f">3. FILLET (a ≥ 0.7s) &amp; 25 kV SPARK QA</text>
+
+  <!-- Vertical Wall + Horizontal Base Plate -->
+  <rect x="768" y="132" width="38" height="106" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+  <rect x="670" y="238" width="234" height="32" fill="url(#plate-hatch)" stroke="#0f1f26" stroke-width="2"/>
+
+  <!-- Left & Right Fillet Weld Triangles -->
+  <path d="M 768 202 L 732 238 L 768 238 Z" fill="#eaf5f5" stroke="#0e5a5f" stroke-width="2.2"/>
+  <path d="M 806 202 L 842 238 L 806 238 Z" fill="#eaf5f5" stroke="#0e5a5f" stroke-width="2.2"/>
+
+  <!-- Throat Thickness 'a' Callout Arrow -->
+  <line x1="768" y1="238" x2="750" y2="220" stroke="#b91c1c" stroke-width="2" marker-end="url(#dim-arr)"/>
+  <text x="676" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">Throat a ≥ 0.7s</text>
+  <line x1="726" y1="205" x2="754" y2="225" stroke="#b91c1c" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- 25 kV Spark Test Wand & Conductive Backing Strip -->
+  <rect x="752" y="270" width="70" height="5" fill="#b45309"/>
+  <text x="787" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#78350f">Conductive Copper Backing Tape</text>
+  <!-- Probe -->
+  <line x1="874" y1="158" x2="830" y2="214" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="826" cy="218" r="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="872" y="148" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">25 kV Spark</text>
+  <text x="872" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#7f1d1d">Test Probe</text>
+
+  <!-- Panel 3 Specs -->
+  <rect x="654" y="310" width="270" height="78" rx="2" fill="#ffffff" stroke="#dfe8e8"/>
+  <text x="664" y="328" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Symmetrical double fillet: z ≥ 1.0s, a ≥ 0.7s</text>
+  <text x="664" y="345" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• Zero undercut notches at weld toe/root</text>
+  <text x="664" y="362" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• 100% 25 kV spark test detects pinholes</text>
+  <text x="664" y="378" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b45309">USE: Flange necks, baffles, tank stiffeners</text>
+
+  <!-- BOTTOM ENGINEERING PARAMETER MATRIX STRIP -->
+  <rect x="24" y="416" width="912" height="118" rx="3" fill="#edf2f2" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="24" y="416" width="912" height="28" fill="#0f1f26"/>
+  <text x="40" y="435" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">DVS 2207 EXTRUSION WELDING THERMAL WINDOWS &amp; MANDATORY RESIN MATCHING GATES</text>
+
+  <!-- Column 1: Melt/Preheat Table -->
+  <text x="40" y="464" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0e5a5f">PP-H / PPs (DIN 8077):</text>
+  <text x="200" y="464" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f1f26">Melt 200–220°C | Preheat Air 250–270°C | Shoe Speed 0.25–0.45 m/min</text>
+
+  <text x="40" y="484" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1d4b73">PVC-U / CPVC:</text>
+  <text x="200" y="484" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f1f26">PVC-U Melt 190–205°C | CPVC Melt 210–225°C | Strict HCl decomposition cap</text>
+
+  <text x="40" y="504" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#78350f">PVDF (FM 4910):</text>
+  <text x="200" y="504" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f1f26">Melt 240–265°C | Preheat Air 290–320°C | Cleanroom fume control required</text>
+
+  <text x="40" y="524" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#b91c1c">MFR RULE: Rod &amp; sheet MUST share identical polymer &amp; MFR group (ΔMFR ≤ 0.3 g/10 min) — NEVER weld mixed/recycled PP scrap!</text>
+</svg>

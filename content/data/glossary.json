@@ -1,0 +1,166 @@
+{
+  "datasetVersion": "1.0.0",
+  "lastVerified": "2026-12-25",
+  "terms": [
+    {
+      "id": "dvs-2207",
+      "term": "DVS 2207 Thermoplastic Welding Code",
+      "symbol": "DVS 2207-3 / 4 / 11",
+      "unit": "German Welding Standard",
+      "definition": "German Welding Society (DVS) engineering standard governing hot-gas string-bead welding (Part 3), hot-gas extrusion welding (Part 4), and heated-element butt welding (Part 11) of PP, PE, PVC-U, CPVC, and PVDF.",
+      "note": "Specifies exact compound melt temperature, hot-gas preheat temperature, bevel angles (60° V / X-groove), and base plasticization depth (0.5–1.0 mm)."
+    },
+    {
+      "id": "weld-factor-fs",
+      "term": "Long-Term Tensile Creep Welding Factor",
+      "symbol": "f_s",
+      "unit": "Dimensionless (0.4–0.9)",
+      "definition": "Ratio of allowable long-term creep stress of a thermoplastic weld seam to that of the unwelded parent sheet under DVS 2205-1 and DVS 2203.",
+      "note": "Standard structural credit is f_s = 0.6 for qualified DVS 2207-4 extrusion welds and f_s = 0.8 for automated heated-element butt welds in PP-H/PVDF."
+    },
+    {
+      "id": "mfr-mfi",
+      "term": "Melt Flow Rate / Melt Flow Index",
+      "symbol": "MFR / MFI",
+      "unit": "g / 10 min (ISO 1133)",
+      "definition": "Mass of molten thermoplastic extruded through a standardized die in 10 minutes under specified temperature and load (e.g., 230°C / 2.16 kg for PP-H).",
+      "note": "Virgin industrial PP-H sheet/rod runs MFR 0.3–0.6 g/10 min; values >2.0 g/10 min indicate brittle recycled regrind or injection-grade mismatch."
+    },
+    {
+      "id": "clte-alpha",
+      "term": "Coefficient of Linear Thermal Expansion",
+      "symbol": "α (CLTE)",
+      "unit": "mm/(m·K) or 10⁻⁶ /K",
+      "definition": "Fractional change in linear dimension per degree Kelvin (or Celsius) of temperature change, governing ΔL = L × α × ΔT in thermoplastic ducts and headers.",
+      "note": "PP-H (~0.16 mm/m·K) expands >2× faster than PVC-U (~0.07 mm/m·K) and ~5× faster than FRP-VE (~0.03 mm/m·K), mandating expansion compensators."
+    },
+    {
+      "id": "ul94-v0",
+      "term": "UL 94 V-0 Vertical Flammability Rating",
+      "symbol": "UL94 V-0",
+      "unit": "Fire Classification",
+      "definition": "Underwriters Laboratories vertical burn standard requiring specimen self-extinguishment within 10 seconds with zero flaming drips that ignite cotton beneath.",
+      "note": "Achieved inherently by PVC-U, CPVC, and PVDF, and via flame-retardant compounding in PPs and PPs-el (standard PP-H is UL94 HB)."
+    },
+    {
+      "id": "din-4102-b1",
+      "term": "DIN 4102-1 Class B1 / EN 13501-1",
+      "symbol": "B1 / B-s1,d0",
+      "unit": "European Fire Class",
+      "definition": "German and harmonized European building-material fire classifications designating 'hardly flammable' (schwer entflammbar) flame-retardant duct and sheet materials.",
+      "note": "Standard specification for PPs and PVC-U exhaust ductwork inside European and international semiconductor, laboratory, and chemical buildings."
+    },
+    {
+      "id": "fm-4910",
+      "term": "FM Approvals Class 4910 Cleanroom Protocol",
+      "symbol": "FM 4910",
+      "unit": "FPI & SDI Criteria",
+      "definition": "Stringent cleanroom fire-and-smoke standard measuring both Fire Propagation Index (FPI) and Smoke Damage Index (SDI) to protect semiconductor tools from corrosive soot.",
+      "note": "Stricter than UL94 V-0; met by listed PVDF, FM-grade CPVC, and certified cleanroom PVC/PP-FR sheets."
+    },
+    {
+      "id": "pps-el",
+      "term": "Electrically Conductive Flame-Retardant Polypropylene",
+      "symbol": "PPs-el",
+      "unit": "≤ 10⁶ Ω Surface Resistivity",
+      "definition": "Carbon-compounded flame-retardant polypropylene sheet, duct, and fan material engineered to bleed static electricity safely to ground in explosive atmospheres.",
+      "note": "Compliant with ATEX Directive 2014/34/EU and UL94 V-0; mandatory when exhausting flammable solvent vapors alongside corrosive acid fumes."
+    },
+    {
+      "id": "spark-test-25kv",
+      "term": "High-Voltage Dielectric Spark Test",
+      "symbol": "DVS 2206 (15–25 kV)",
+      "unit": "kV (~3 kV/mm)",
+      "definition": "Non-destructive dielectric pinhole test sweeping a high-voltage wand across insulated thermoplastic weld seams backed by a grounded copper strip.",
+      "note": "Detects microscopic pinholes and lack of root fusion in PP-H, PPs, PVC-U, and PVDF welds before 24-hour hydrostatic testing (not applicable to conductive PPs-el)."
+    },
+    {
+      "id": "packing-factor-fp",
+      "term": "Random Packing Factor",
+      "symbol": "F_p",
+      "unit": "ft⁻¹ (or m⁻¹)",
+      "definition": "Empirical hydraulic parameter characterizing pressure-drop resistance and flooding capacity of dumped scrubber packing media in the Eckert GPDC correlation.",
+      "note": "Lower F_p enables higher gas velocity and lower blower kW: Tellerette 2K (~11 ft⁻¹) < Tri-Pack 2\" (~16 ft⁻¹) < Pall Ring 50 mm (~20–25 ft⁻¹)."
+    },
+    {
+      "id": "specific-surface-area",
+      "term": "Specific Packing Surface Area & Void Fraction",
+      "symbol": "a / ε",
+      "unit": "m²/m³ (ft²/ft³) & %",
+      "definition": "Wetted interfacial surface area per unit packed bed volume (a) and open free-space fraction (ε) governing mass-transfer efficiency and fouling resistance.",
+      "note": "Industrial scrubber packings typically provide 90–165 m²/m³ surface area with 92–96% void fraction (verify NTU/HTU in OpenAbatement)."
+    },
+    {
+      "id": "din-en-1092-1",
+      "term": "DIN EN 1092-1 PN10 Flange Standard",
+      "symbol": "EN 1092-1 PN10",
+      "unit": "Metric (DN / mm / M-bolt)",
+      "definition": "European metric circular flange standard specifying outside diameter (OD), pitch circle diameter (PCD), and metric bolt patterns across DN15–DN1200+.",
+      "note": "Not bolt-interchangeable with ASME Class 150 or JIS 10K without custom adapter spools."
+    },
+    {
+      "id": "asme-b16-5",
+      "term": "ASME B16.5 Class 150 / B16.47 Series A",
+      "symbol": "ANSI 150#",
+      "unit": "Imperial (NPS in. / UNC)",
+      "definition": "North American flange standard covering NPS 1/2\"–24\" (B16.5) and 26\"–60\" (B16.47 Series A / MSS SP-44), widely used across US, Saudi, and global EPC projects.",
+      "note": "Features larger OD and UNC inch bolting compared to DIN PN10 at equivalent nominal diameters."
+    },
+    {
+      "id": "jis-10k",
+      "term": "JIS B 2220 10K Flange Standard",
+      "symbol": "JIS 10K",
+      "unit": "Metric (A-size / mm)",
+      "definition": "Japanese Industrial Standard flange specification (50A–1200A) prevalent in East Asian, ASEAN, and semiconductor plant installations.",
+      "note": "Caution: JIS 10K DN300 shares a 400 mm PCD with DIN PN10 but uses 16× M22 bolts instead of 12× M20 bolts."
+    },
+    {
+      "id": "hydraulic-diameter",
+      "term": "Equivalent Rectangular Duct Diameter",
+      "symbol": "D_eq (Huebscher)",
+      "unit": "mm (or in.)",
+      "definition": "Round duct diameter exhibiting equal friction loss per unit length at identical volumetric airflow as a rectangular duct of sides a × b: D_eq = 1.30 × (a·b)^0.625 / (a + b)^0.25.",
+      "note": "Keep rectangular duct aspect ratio (a/b) <= 3:1 to avoid excessive sheet weight, wall oil-canning under negative pressure, and high friction loss."
+    },
+    {
+      "id": "iso-1940-g63",
+      "term": "ISO 1940-1 / ISO 21940-11 Balance Grade G6.3",
+      "symbol": "G6.3",
+      "unit": "mm/s (≤ 6.3 mm/s)",
+      "definition": "International dynamic rotor balance quality grade mandated for industrial centrifugal FRP and PP exhaust fans and blower impellers.",
+      "note": "Verified on a two-plane dynamic balancing machine before dispatch to keep field vibration <=2.8 mm/s RMS and prevent FRP scroll cracking."
+    },
+    {
+      "id": "bare-shaft-fan",
+      "term": "Bare-Shaft Belt-Driven vs. Direct-Drive Corrosion Fan",
+      "symbol": "Arr. 1 / 4 / 9",
+      "unit": "AMCA Fan Arrangement",
+      "definition": "Industrial exhaust fan drive architecture separating the electric motor from corrosive acid gas via an external pedestal/belt drive (Arr. 1/9) or shaft-sealed VFD direct drive (Arr. 4).",
+      "note": "Never mount standard motors inside corrosive airstreams; specify PTFE/Viton shaft seals and SS316L/Ti wetted hardware."
+    },
+    {
+      "id": "injection-molded-450",
+      "term": "Injection-Molded Fittings (< DN450 mm)",
+      "symbol": "< DN450 Seamless",
+      "unit": "mm",
+      "definition": "Seamless industrial PP/PPs elbows, tees, reducers, and stub flanges produced on high-tonnage injection presses for uniform wall thickness and zero hand-weld seams.",
+      "note": "Eliminates condensate-trapping internal miter welds on small-to-medium branch exhaust manifolds; >=DN450 transitions to CNC-rolled and butt-welded fabrication up to DN3000."
+    },
+    {
+      "id": "dn3000-cnc-fab",
+      "term": "Large-Bore CNC Thermoplastic Fabrication (Up to DN3000)",
+      "symbol": "DN450–DN3000",
+      "unit": "mm",
+      "definition": "Computer-controlled plate routing, thermal bending, automated butt-welding, and DVS 2207-4 extrusion reinforcement for oversized vessels, rectangular plenums, and bolted split-shell ducts.",
+      "note": "Maintains +/-1–2 mm bolt-hole pitch accuracy on split-shell 40HQ container modules and large-bore flanges."
+    },
+    {
+      "id": "virgin-resin-mtc",
+      "term": "Virgin Resin Mill Test Certificate (MTC)",
+      "symbol": "EN 10204 3.1 / MTC",
+      "unit": "QA Traceability",
+      "definition": "Batch-serialized raw material certificate confirming virgin polymer density, Melt Flow Rate (MFR), UV stabilizer, and flame rating (UL94 / FM 4910) for sheets and welding rods.",
+      "note": "Primary procurement defense against brittle recycled PP regrind in corrosive chemical tanks, ducts, and scrubbers."
+    }
+  ]
+}

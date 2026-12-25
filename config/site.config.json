@@ -1,0 +1,338 @@
+{
+  "deployMode": "ghpages",
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "thermoplastic-fabrication-standards-hub",
+    "branch": "main"
+  },
+  "customDomain": "data.plastic-xc.com",
+  "site": {
+    "id": "plastic-xc",
+    "name": "Thermoplastic Fabrication & Full-Line Engineering Standards Hub",
+    "shortName": "Plastic-XC Standards Hub",
+    "eyebrow": "XICHENG EP LTD Flagship Full-Line Engineering Registry",
+    "tagline": "DVS 2207 Thermoplastic Welding, PP-H/PPs/PVDF/FRP Material Properties, DN15–DN1500 Duct & Flange Standards, and Packing Media Reference",
+    "description": "Flagship open-access engineering reference maintained by XICHENG EP LTD (plastic-xc.com): DVS 2207 thermoplastic extrusion and hot-gas welding parameters, 7 corrosion-resistant material property matrices (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flange tables, scrubber packing Fp data, and full-line corrosive exhaust turnkey OEM sourcing.",
+    "directAnswer": "This flagship open engineering reference compiles DVS 2207 welding parameters, linear thermal expansion and UL94 V-0/FM 4910 flame ratings across 7 corrosion-resistant materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN EN 1092-1/ANSI B16.5/JIS 10K flange dimensions (DN50–DN1200), packing media Fp hydraulic data, and full-line corrosive exhaust fabrication standards.",
+    "language": "en",
+    "locale": "en_US",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "publishedDate": "2026-12-25",
+    "lastUpdated": "2026-12-25",
+    "theme": {
+      "accentColor": "#1e3a5f",
+      "accentSecondary": "#0f766e"
+    }
+  },
+  "publisher": {
+    "name": "XICHENG EP LTD — Flagship Engineering Division",
+    "url": "https://plastic-xc.com",
+    "divisionDomain": "plastic-xc.com",
+    "rfqUrl": "https://plastic-xc.com/contact-us/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
+    "parentOrganization": {
+      "name": "XICHENG EP LTD",
+      "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "url": "https://plastic-xc.com",
+      "location": "Shenzhen, Guangdong, China",
+      "established": "2009",
+      "heritageLabel": "16+ Years Direct OEM Manufacturer",
+      "headquarters": {
+        "role": "Corporate HQ, R&D & International Sales Office (office location, not a factory)",
+        "streetAddress": "7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "postalCode": "518000",
+        "addressCountry": "CN"
+      },
+      "manufacturingNetwork": {
+        "summary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
+        "baseCount": 4,
+        "overseasBranchesCount": 2,
+        "factoryCountLabel": "30+ subsidiary factories across 20+ provinces in China",
+        "majorBases": [
+          {
+            "city": "Shaoguan",
+            "province": "Guangdong",
+            "country": "CN",
+            "regionRole": "South China core fabrication base"
+          },
+          {
+            "city": "Kunshan (Suzhou)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Hai'an (Nantong)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Mingguang (Chuzhou)",
+            "province": "Anhui",
+            "country": "CN",
+            "regionRole": "East/Central China sheet & vessel fabrication base"
+          }
+        ],
+        "regionalCenters": [
+          "Chengdu (Sichuan)",
+          "Ganzhou (Jiangxi)"
+        ],
+        "overseasBranches": [
+          {
+            "name": "Northern Vietnam Branch & Production Base",
+            "city": "Bac Giang",
+            "province": "Bac Giang Province",
+            "country": "VN",
+            "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
+            "established": "2023",
+            "regionRole": "Northern Vietnam & ASEAN fabrication, assembly, and industrial-park rapid delivery (est. 2023)"
+          },
+          {
+            "name": "Southern Vietnam Branch & Service Center",
+            "city": "Ho Chi Minh City",
+            "province": "Ho Chi Minh City",
+            "country": "VN",
+            "address": "Ho Chi Minh City, Vietnam",
+            "regionRole": "Southern Vietnam & ASEAN technical service, spare parts, and site commissioning hub"
+          }
+        ]
+      },
+      "trackRecord": {
+        "systemsDelivered": "2,600+",
+        "countriesServed": "60+",
+        "standardLeadTime": "15–30 working days (confirmed by drawing)",
+        "engineeringResponseSla": "24 hours",
+        "moq": "1 Set",
+        "warranty": "1-Year Mechanical"
+      },
+      "capabilities": {
+        "injectionMolding": "All round PP/PPs duct fittings under 450 mm diameter injection-molded for uniform wall thickness and airtight fit",
+        "cncAndWelding": "CNC plate routing, butt-welding, and extrusion welding up to DN3000 mm per DVS 2205 / DVS 2207",
+        "fatCheckpoints": [
+          "Incoming 100% virgin PP / UL94 V-0 PPs micrometer thickness and batch material verification",
+          "High-voltage 25 kV spark and vacuum-box weld seam testing (DVS 2205 / DVS 2207)",
+          "24-hour full hydrostatic water-fill leak testing on every welded sump, vessel, and pickling tank",
+          "Spray nozzle distribution check and ISO 1940 G6.3 blower impeller dynamic balancing",
+          "Live remote video Factory Acceptance Testing (FAT) witness prior to export dispatch"
+        ]
+      },
+      "certificationsCount": 11,
+      "certifications": [
+        "CE (4 Certificates)",
+        "ISO 9001",
+        "ISO 14001",
+        "Material Test Reports (4 Verified Reports)",
+        "RoHS",
+        "UL94 V-0 Flame-Retardant PPs",
+        "DVS 2205 / DVS 2207 Thermoplastic Welding",
+        "ISO 1940 G6.3 Impeller Balancing"
+      ]
+    }
+  },
+  "verifiedMedia": [
+    {
+      "id": "media-extrusion-welding-workshop",
+      "filename": "thermoplastic-extrusion-welding-workshop.webp",
+      "width": 1200,
+      "height": 900,
+      "category": "fabrication",
+      "categoryLabel": "DVS 2207 Welding",
+      "title": "PP/PP-H Extrusion Welding & Structural Stiffening",
+      "alt": "Workshop fabrication of a ribbed PP-H chemical process vessel showing continuous thermoplastic welding rod spool and reinforced external stiffeners",
+      "caption": "Thermoplastic extrusion welding and structural rib reinforcement on corrosion-resistant PP/PP-H process vessels engineered to DVS 2205 and DVS 2207 fabrication practices.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-pph-flange-weld-detail",
+      "filename": "pph-flange-nozzle-weld-detail.webp",
+      "width": 1280,
+      "height": 855,
+      "category": "fabrication",
+      "categoryLabel": "Flange & Nozzle Weld",
+      "title": "Extruded PP-H Process Flange & Stiffener Weld Seam",
+      "alt": "Close-up inspection of a precision-welded PP-H flanged process nozzle and vertical structural stiffener gusset",
+      "caption": "Detail of a continuous extruded weld seam around a heavy-duty PP-H process flange nozzle and load-bearing stiffener wall.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-manufacturing-base-aerial",
+      "filename": "manufacturing-base-aerial.webp",
+      "width": 1280,
+      "height": 720,
+      "category": "facility",
+      "categoryLabel": "Production Base",
+      "title": "XICHENG EP Manufacturing Base & Export Yard",
+      "alt": "Aerial view of the XICHENG EP industrial air pollution control equipment manufacturing facility and outdoor dispatch yard",
+      "caption": "XICHENG EP manufacturing base housing thermoplastic fabrication bays, quality inspection yards, and export loading areas.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-fat-hydrostatic-yard",
+      "filename": "fat-hydrostatic-leak-test-yard.webp",
+      "width": 1280,
+      "height": 960,
+      "category": "quality-control",
+      "categoryLabel": "24h Hydrostatic FAT",
+      "title": "Outdoor 24-Hour Hydrostatic Leak Test Yard (FAT)",
+      "alt": "Engineers conducting outdoor factory acceptance testing (FAT) hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H industrial vessels",
+      "caption": "Pre-shipment Factory Acceptance Testing (FAT) hydrostatic hold and manifold leak inspection performed in the factory test yard prior to export crating.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-scrubber-assembly-bay",
+      "filename": "scrubber-assembly-bay-lineup.webp",
+      "width": 1600,
+      "height": 1200,
+      "category": "production",
+      "categoryLabel": "Full-Line Assembly",
+      "title": "Vertical PP Packed-Bed Scrubber Assembly Lineup",
+      "alt": "Five large vertical polypropylene packed-bed wet scrubbers aligned inside the assembly bay with side recirculation pumps, piping, and integrated sumps",
+      "caption": "Serial assembly lineup of vertical PP packed-bed wet scrubbers fitted with recirculation manifolds, transparent inspection ports, and integral chemical sumps prior to FAT.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-scrubber-gantry-rigging",
+      "filename": "scrubber-gantry-crane-rigging-bay.webp",
+      "width": 1920,
+      "height": 1083,
+      "category": "production",
+      "categoryLabel": "Heavy Fabrication",
+      "title": "Gantry Crane Rigging of Large-Diameter PP Vessel Shell",
+      "alt": "Heavy gantry crane and industrial forklift rigging a large-diameter polypropylene wet scrubber tower inside the XICHENG fabrication bay",
+      "caption": "Heavy-lift gantry crane and forklift rigging of large-diameter (>2.2 m class) PP process shells in the fabrication bay, supporting monolithic or bolted split-shell export configurations.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-scrubber-sight-glass-qa",
+      "filename": "scrubber-sight-glass-qa-assembly.webp",
+      "width": 1920,
+      "height": 1440,
+      "category": "quality-control",
+      "categoryLabel": "QA Assembly",
+      "title": "Inspection Sight-Glass Gasket & Torque Assembly",
+      "alt": "Fabrication technician torque-fastening a clear acrylic inspection sight-glass hatch onto a polypropylene packed-bed wet scrubber shell",
+      "caption": "Precision bolting and gasket sealing of clear acrylic inspection windows on a PP packed-bed tower for visual monitoring of internal operation.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-rooftop-multi-train-scrubber",
+      "filename": "rooftop-multi-train-scrubber-installation.webp",
+      "width": 1344,
+      "height": 756,
+      "category": "installation",
+      "categoryLabel": "Turnkey Field System",
+      "title": "Rooftop Multi-Train PP Exhaust & Blower Installation",
+      "alt": "Installed rooftop multi-train polypropylene packed-bed wet scrubber systems with centrifugal fans, riser stacks, and electrical control cabinets",
+      "caption": "Multi-train industrial rooftop corrosive-exhaust system integrating PP packed towers, centrifugal exhaust blowers, ductwork, and local control panels.",
+      "featuredOnHome": false
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "ChemResistDB",
+      "role": "Thermoplastic Chemical Resistance Dataset",
+      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
+      "url": "https://github.com/OpenAbatement/chemresist-db",
+      "scopeNote": "Always cross-check fluid-specific chemical compatibility in ChemResistDB before locking polymer resin selection."
+    },
+    {
+      "name": "OpenAbatement",
+      "role": "Open-Source Calculation Library",
+      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification.",
+      "url": "https://github.com/OpenAbatement/openabatement",
+      "scopeNote": "Use OpenAbatement for detailed mass-transfer and packing-height verification; use this hub for DVS 2207 welding, sheets, ducts, flanges, and turnkey OEM specs."
+    }
+  ],
+  "divisionDirectory": [
+    {
+      "label": "Plastic-XC (Flagship Main Site — Full Product Line)",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Air-Emissions (Vertical)",
+      "url": "https://air-emissions.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Pickling-Tank (Vertical)",
+      "url": "https://pickling-tank.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Xicheng-Lab (Vertical)",
+      "url": "https://xicheng-lab.com",
+      "rel": "nofollow noopener"
+    }
+  ],
+  "navigation": [
+    { "id": "home", "label": "Overview", "path": "/" },
+    { "id": "standards", "label": "Material & Fabrication Standards", "path": "/standards/" },
+    { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
+    { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
+  ],
+  "screenerDefaults": {
+    "material": "PP-H",
+    "lengthMm": 2440,
+    "widthMm": 1220,
+    "thicknessMm": 12,
+    "quantity": 10,
+    "deltaTC": 35,
+    "weldLengthM": 25,
+    "jointType": "single-v-60",
+    "airflow": 20000,
+    "airflowUnit": "m3h",
+    "ductShape": "round",
+    "ductDnMm": 700,
+    "ductRunM": 30,
+    "flangeStandard": "DIN-PN10"
+  },
+  "seo": {
+    "indexNowKey": "",
+    "ogImage": "/assets/media/thermoplastic-extrusion-welding-workshop.webp",
+    "twitterCard": "summary_large_image",
+    "aiBotsAllowed": [
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Googlebot",
+      "Google-Extended",
+      "Bingbot",
+      "Applebot",
+      "Applebot-Extended",
+      "Meta-ExternalAgent",
+      "Meta-ExternalFetcher",
+      "CCBot"
+    ]
+  },
+  "citation": {
+    "title": "XICHENG EP LTD Thermoplastic Fabrication, DVS 2207 Welding & Corrosive Ducting Standards Dataset",
+    "authors": [
+      {
+        "familyNames": "Engineering Group",
+        "givenNames": "XICHENG EP"
+      }
+    ],
+    "keywords": [
+      "DVS 2207 thermoplastic welding",
+      "PP-H thermal expansion",
+      "UL94 V-0 PPs flame retardant",
+      "FM 4910 PVDF exhaust duct",
+      "DIN EN 1092-1 ANSI B16.5 JIS 10K flanges",
+      "scrubber packing factor Fp",
+      "corrosive industrial ventilation"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "thermoplastic-fabrication-standards-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost, zero-dependency GitHub Pages GEO static-site hub for XICHENG EP LTD flagship full-line thermoplastic fabrication, DVS 2207 welding, ducting, flange, and packing media standards.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:ghpages": "node scripts/build.mjs --mode=ghpages",
+    "build:cname": "node scripts/build.mjs --mode=cname",
+    "check": "node scripts/geo-self-check.mjs",
+    "check:ghpages": "node scripts/geo-self-check.mjs --mode=ghpages",
+    "check:cname": "node scripts/geo-self-check.mjs --mode=cname",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "verify": "node scripts/build.mjs --mode=ghpages && node scripts/geo-self-check.mjs --mode=ghpages && node scripts/build.mjs --mode=cname && node scripts/geo-self-check.mjs --mode=cname"
+  },
+  "keywords": [
+    "thermoplastic-welding",
+    "dvs-2207",
+    "polypropylene",
+    "pvdf",
+    "industrial-engineering",
+    "air-pollution-control",
+    "llms-txt",
+    "github-pages"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

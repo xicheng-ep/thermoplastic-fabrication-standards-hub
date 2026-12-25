@@ -1,0 +1,212 @@
+{
+  "datasetVersion": "1.0.0",
+  "lastVerified": "2026-12-25",
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "DVS 2207 Welding",
+      "question": "What extrusion and hot-gas welding temperatures does DVS 2207-4 specify for PP-H, PPs, PVC-U, CPVC, and PVDF?",
+      "directAnswer": "Under DVS 2207-4 and DVS 2207-3 Supplement 1, extrusion melt/compound temperatures are 210–240°C for PP-H and PPs (preheat 250–300°C), 190–200°C for PVC-U (preheat 330–360°C), 195–210°C for CPVC (preheat 300–360°C), and 240–260°C for PVDF (preheat 280–350°C).",
+      "detail": "Compound temperature must be verified with an insertion thermometer directly at the extruder nozzle outlet, while hot-gas preheating air is measured ~5 mm inside the nozzle center. Uniform base-plate plasticization depth of 0.5–1.0 mm is mandatory across the prepared V-bevel; under-heating yields cold-lap lack of fusion, whereas overheating degrades polymer chains (especially thermal dehydrochlorination in PVC-U/CPVC above 210°C).",
+      "standardsCited": [
+        "DVS 2207-4 (Extrusion Welding of Thermoplastics)",
+        "DVS 2207-3 (Hot-Gas String-Bead Welding)",
+        "DVS 2212 (Plastic Welder Qualification)"
+      ]
+    },
+    {
+      "id": "faq-02",
+      "category": "DVS 2207 Welding",
+      "question": "When must fabricators use extrusion welding (DVS 2207-4) or heated-element butt welding instead of manual hot-gas rod welding?",
+      "directAnswer": "Manual hot-gas string-bead welding (DVS 2207-3) should be restricted to thin non-structural duct seams (<6 mm) and tacking. Structural sheets >=6 mm, chemical sumps, scrubber shells, and pressurized manifolds require CNC heated-element butt welding (f_s = 0.8) or single-pass DVS 2207-4 extrusion welding (f_s = 0.6).",
+      "detail": "Multi-pass manual hot-gas welds accumulate oxidation layers and air voids between passes and carry low long-term creep credit under DVS 2205-1. By contrast, automated heated-element butt welding produces full-cross-section fusion with a long-term weld factor f_s up to 0.8 for PP-H and PVDF, while DVS 2207-4 extrusion welding fills 60° single-V or double-V (X-groove for >=15 mm plate) seams in one homogeneous molten bead with verified f_s = 0.6.",
+      "standardsCited": [
+        "DVS 2207-4 & DVS 2207-11 (Heated-Element Butt Welding)",
+        "DVS 2205-1 (Thermoplastic Tank & Apparatus Calculation)"
+      ]
+    },
+    {
+      "id": "faq-03",
+      "category": "DVS 2207 Welding",
+      "question": "How is a 25 kV high-voltage spark test performed on thermoplastic PP-H and PVDF welds?",
+      "directAnswer": "A copper or stainless conductive backing tape (or embedded copper wire) is placed beneath the weld root, and a high-voltage spark tester (typically 15–25 kV, calibrated to ~3 kV/mm of seam thickness) sweeps the finished weld face at <=150 mm/s to expose pinhole voids and incomplete root fusion.",
+      "detail": "Because pure PP-H, PPs, PVC-U, and PVDF are electrical insulators, an intact homogeneous weld blocks dielectric breakdown completely. Any microscopic pinhole, slag inclusion, or root crack permits an audible/visible electric arc straight to the grounded backing strip—allowing immediate gouging and re-welding before hydrostatic testing and acid exposure. Note: conductive PPs-el cannot be tested with standard high-voltage spark testers and requires vacuum-box soap-bubble or hydrostatic inspection.",
+      "standardsCited": [
+        "DVS 2206 (Non-Destructive Testing of Thermoplastic Welds)",
+        "DVS 2207-4"
+      ]
+    },
+    {
+      "id": "faq-04",
+      "category": "DVS 2207 Welding",
+      "question": "Why must welding rods match the exact Melt Flow Rate (MFR) and virgin resin batch of the parent thermoplastic sheet?",
+      "directAnswer": "Mixing incompatible MFR grades—such as welding low-MFR virgin PP-H sheet (0.3–0.6 g/10 min) with high-MFR recycled rod (>2.0 g/10 min)—prevents proper molecular entanglement across the melt boundary, slashing long-term weld creep strength and triggering brittle stress-cracking in chemical service.",
+      "detail": "Under DIN 8077/8078 and DVS 2207, parent sheet and extrusion welding rod must belong to the same polymer subclass (PP-H with PP-H, PPs with PPs, PVDF with PVDF) and compatible MFR group (ISO 1133, 230°C/2.16 kg). Always store rods dry, remove surface oxide film from sheet bevels with a dedicated scraper immediately before welding (within 15–30 minutes), and log rod batch numbers on the FAT dossier.",
+      "standardsCited": [
+        "DIN 8077 / DIN 8078",
+        "ISO 1133 (Melt Flow Rate)",
+        "DVS 2207-4"
+      ]
+    },
+    {
+      "id": "faq-05",
+      "category": "Thermoplastic Sheets & Fire Ratings",
+      "question": "What is the practical engineering difference between PP-H, PPs, and PPs-el sheets in corrosive exhaust fabrication?",
+      "directAnswer": "PP-H is standard homopolymer polypropylene (UL94 HB, ~0.91 g/cm³) for general acid scrubbers and tanks; PPs adds flame retardants (DIN 4102 B1 / UL94 V-0 or V-2 by thickness) for indoor cleanroom/fab ducts; PPs-el adds conductive carbon (surface resistivity <=10^6 ohm, UL94 V-0) for ATEX explosive solvent zones.",
+      "detail": "Choosing standard PP-H inside semiconductor cleanrooms or solvent-vapor exhaust risers violates fire-code propagation rules and static-dissipation requirements. Conversely, specifying PPs-el outdoors on non-flammable wet pickling lines adds unnecessary cost and raises sheet density from ~0.91 to ~1.10–1.25 g/cm³. Verify exact chemical resistance for all three polypropylene grades across 143 industrial chemicals and 20°C/60°C/80°C tiers in the companion ChemResistDB dataset.",
+      "standardsCited": [
+        "DIN 4102-1 (Class B1) & EN 13501-1",
+        "UL 94 Flammability Standard",
+        "ATEX Directive 2014/34/EU & IEC 60079-0"
+      ]
+    },
+    {
+      "id": "faq-06",
+      "category": "Thermoplastic Sheets & Fire Ratings",
+      "question": "When is FM 4910 cleanroom certification required instead of standard UL94 V-0 thermoplastic sheet?",
+      "directAnswer": "FM 4910 (Cleanroom Materials Flammability Test Protocol) is required by semiconductor fabs, photovoltaic lines, and cleanroom insurers whenever fire propagation AND corrosive smoke damage to multi-million-dollar wafer tools must be prevented. Standard UL94 V-0 materials can still fail FM 4910's Smoke Damage Index (SDI) limit.",
+      "detail": "FM 4910 evaluates both Fire Propagation Index (FPI) and Smoke Damage Index (SDI) under radiant heat flux. While standard PVC-U and PPs pass UL94 V-0, only specialized FM 4910-listed grades—most notably PVDF, FM-listed CPVC, and certified cleanroom PVC/PP-FR sheets—qualify for wet benches, cleanroom sub-fab exhaust plenums, and sprinklerless duct runs where insurer sign-off is mandatory.",
+      "standardsCited": [
+        "FM Approvals Class 4910",
+        "NFPA 318 (Semiconductor Fabrication Facilities)",
+        "UL 94 V-0"
+      ]
+    },
+    {
+      "id": "faq-07",
+      "category": "Thermoplastic Sheets & Fire Ratings",
+      "question": "How much does a 20-meter PP-H exhaust duct expand across a 40°C temperature swing, and how do you absorb ΔL?",
+      "directAnswer": "With a linear thermal expansion coefficient α ≈ 0.16 mm/(m·K), a 20-meter (65.6 ft) PP-H duct expands by ΔL = 20 × 0.16 × 40 = 128 mm (5.04 in.) across a 40°C swing—more than double PVC-U (~56 mm) and five times vinyl-ester FRP (~24 mm).",
+      "detail": "Failing to accommodate 128 mm of axial movement shears flange bolts, buckles thin duct walls, and fractures fan inlet collars. Engineers control thermoplastic thermal growth by installing fixed anchor points alternating with sliding saddle guides, placing EPDM/PTFE bellow expansion compensators or flexible sleeves every 12–20 meters (and directly at fan/scrubber nozzles), and sizing expansion loops on long straight headers.",
+      "standardsCited": [
+        "DVS 2205-1 (Thermal Expansion Calculations)",
+        "SMACNA Thermoplastic Duct Construction Manual"
+      ]
+    },
+    {
+      "id": "faq-08",
+      "category": "Thermoplastic Sheets & Fire Ratings",
+      "question": "Why does PVC-U have double the stiffness of PP-H yet a lower continuous temperature ceiling?",
+      "directAnswer": "PVC-U exhibits an elastic modulus of ~2,800–3,000 MPa (nearly 2× PP-H's ~1,500 MPa), making it stiffer with half the thermal expansion, but its Vicat softening behavior limits continuous unsupported structural ducting to ~50–55°C (122–131°F), whereas PP-H handles 60–80°C depending on mechanical load.",
+      "detail": "For rigid indoor ambient ventilation ducts (<45°C) requiring minimal hanger density and natural UL94 V-0 self-extinguishing performance, PVC-U excels. Above 55°C, engineers step up to CPVC (continuous up to ~80°C with ~2,800 MPa modulus), virgin PP-H (up to 60°C under vacuum suction / 80°C low-stress), PVDF (up to 120–140°C), or vinyl-ester FRP (up to 90–100°C where HF is absent). Cross-check chemical compatibility in ChemResistDB.",
+      "standardsCited": [
+        "DIN EN ISO 527 (Tensile Properties)",
+        "ISO 306 (Vicat Softening Temperature)",
+        "ChemResistDB Material Matrix"
+      ]
+    },
+    {
+      "id": "faq-09",
+      "category": "Ducting, Flanges & Dampers",
+      "question": "Are DIN EN 1092-1 PN10, ASME B16.5 Class 150, and JIS 10K thermoplastic flanges interchangeable?",
+      "directAnswer": "No. DIN EN 1092-1 PN10, ASME B16.5/B16.47 Class 150, and JIS B 2220 10K have different outside diameters (OD), pitch circle diameters (PCD), bolt hole counts, and bolt diameters. Attempting to bolt mismatched standards forces ovalized holes and causes immediate acid-fume flange leakage.",
+      "detail": "For example, at DN300 (12-inch), DIN PN10 uses 445 mm OD / 400 mm PCD / 12× M20 bolts; ASME Class 150 uses 482.6 mm OD / 431.8 mm PCD / 12× 7/8\" bolts; JIS 10K uses 445 mm OD / 400 mm PCD / 16× M22 bolts (same PCD as DIN, but 16 bolts instead of 12!). Always lock one global flange standard on the Project Spec Sheet or specify custom CNC-drilled spool adapters between imported equipment and local site headers.",
+      "standardsCited": [
+        "DIN EN 1092-1 PN10",
+        "ASME B16.5 Class 150 & B16.47 Series A",
+        "JIS B 2220 10K"
+      ]
+    },
+    {
+      "id": "faq-10",
+      "category": "Ducting, Flanges & Dampers",
+      "question": "What airflow velocity window should be targeted when sizing DN15–DN1500 PP/PPs corrosive exhaust ducts?",
+      "directAnswer": "Target 8–12 m/s (1,575–2,360 FPM) in branch ducts and 10–15 m/s (1,970–2,950 FPM) in main trunk headers. Velocities below 7 m/s allow acid mist and moisture to settle in horizontal runs, while velocities above 16–18 m/s drive steep quadratic pressure drop and noise.",
+      "detail": "Friction loss scales with velocity squared (ΔP ∝ v²): increasing velocity from 12 m/s to 18 m/s raises duct friction loss by 2.25× and fan shaft power by roughly 3.4× at constant flow. For moisture-laden scrubber inlets, slope horizontal PP ducts >=1% toward low-point condensate drains and use long-radius bends (R >= 1.5D) to minimize local dynamic loss coefficients.",
+      "standardsCited": [
+        "ACGIH Industrial Ventilation Manual",
+        "SMACNA Thermoplastic Duct Construction Manual",
+        "ASHRAE Fundamentals (Duct Design)"
+      ]
+    },
+    {
+      "id": "faq-11",
+      "category": "Ducting, Flanges & Dampers",
+      "question": "Why are injection-molded PP/PPs fittings below DN450 superior to hand-fabricated mitered elbows?",
+      "directAnswer": "Injection-molded elbows, tees, reducers, and flanges up to DN450 mm deliver seamless, uniform wall thickness, smooth swept internal radii (lower pressure drop), and zero hand-weld stress concentrations—reducing installation leak rates and fan static pressure compared to segmented hand-welded fittings.",
+      "detail": "Mitered hand-welded elbows below DN450 introduce 3–4 internal weld beads per bend that trap acidic condensate, increase local turbulence (higher K-factor), and depend heavily on individual welder skill. Above DN450 up to DN3000 mm, where injection molds are uneconomical, CNC-routed thick-plate rolling combined with automated butt welding and DVS 2207-4 extrusion reinforcement provides exact circularity and predictable vacuum buckling resistance.",
+      "standardsCited": [
+        "DIN 8077 / 8078",
+        "DVS 2207-4 & DVS 2207-11"
+      ]
+    },
+    {
+      "id": "faq-12",
+      "category": "Ducting, Flanges & Dampers",
+      "question": "When should you specify electric motorized PP/PPs dampers versus manual quadrant balancing dampers?",
+      "directAnswer": "Use manual lockable PP/PPs dampers for fixed-balance branch commissioning on constant-volume headers; specify electric motorized (24V/220V modulating or on/off) or pneumatic dampers for multi-line intermittent processes, automated standby-fan isolation, high-temperature quench bypass protection, and VAV pressure-controlled headers.",
+      "detail": "Ensure all corrosive-service dampers use encapsulated PP/PVDF shafts with EPDM/Viton perimeter blade seals (for low-leakage shutoff) and keep metallic actuators mounted outside the gas stream on insulated standoff brackets so acid vapor cannot migrate up the shaft and corrode actuator gears.",
+      "standardsCited": [
+        "AMCA 500-D (Damper Testing)",
+        "SMACNA Thermoplastic Duct Manual"
+      ]
+    },
+    {
+      "id": "faq-13",
+      "category": "Packing Media & FRP Blowers",
+      "question": "How does Random Packing Factor (Fp) affect wet scrubber pressure drop, flooding velocity, and fan kW?",
+      "directAnswer": "Packing Factor (Fp, in ft⁻¹ or m⁻¹) is an empirical hydraulic resistance constant: lower Fp means higher gas capacity and lower pressure drop. Switching from 50 mm Pall Rings (Fp ≈ 20–25 ft⁻¹) to Tellerette 2K (Fp ≈ 11 ft⁻¹) or 2\" Tri-Packs (Fp ≈ 16 ft⁻¹) cuts packed-bed pressure drop by 25–45%.",
+      "detail": "In the Eckert Generalized Pressure Drop Correlation (GPDC), flooding velocity scales inversely with the square root of Fp. Lower-Fp open-lattice packings like Tellerettes (95% void) and Tri-Packs (93.5% void) also resist particulate and salt fouling far better than small 25 mm rings, saving substantial blower electricity across 8,000 hr/yr continuous operation. Compute exact flooding margin and bed ΔP in the companion OpenAbatement Python library.",
+      "standardsCited": [
+        "Eckert GPDC Correlation (Perry's Chemical Engineers' Handbook)",
+        "OpenAbatement Hydraulic Sizing Library"
+      ]
+    },
+    {
+      "id": "faq-14",
+      "category": "Packing Media & FRP Blowers",
+      "question": "How do you compare 50 mm Pall Rings, Tellerette 2K, 2-inch Tri-Packs, and Cascade Mini-Rings for acid scrubbing?",
+      "directAnswer": "Select Tellerette 2K (Fp ~11 ft⁻¹, 95% void, ~92 m²/m³) for lowest pressure drop and dusty/fouling streams; 2\" Tri-Packs (Fp ~16 ft⁻¹, ~157 m²/m³) for balanced high-efficiency acid scrubbing without nesting; 50 mm Pall Rings (Fp ~20–25 ft⁻¹, ~105 m²/m³) for economical bulk HCl/NH3 duty; and Cascade Mini-Rings (Fp ~22 ft⁻¹, ~158 m²/m³) for high-capacity mass transfer.",
+      "detail": "Always verify maximum resin operating temperature for the packing material itself: standard PP packing deforms under bed weight above 60–70°C, requiring CPVC (<=80°C) or PVDF (<=120°C) packing in high-temperature absorbers or downstream of partial-quench sections. Never install ceramic packing in HF service because hydrofluoric acid dissolves silica.",
+      "standardsCited": [
+        "Perry's Chemical Engineers' Handbook (Mass Transfer Packings)",
+        "ChemResistDB Packing Polymer Matrix"
+      ]
+    },
+    {
+      "id": "faq-15",
+      "category": "Packing Media & FRP Blowers",
+      "question": "What does ISO 1940 G6.3 dynamic balance mean for FRP and PP centrifugal exhaust fans, and should you choose direct-drive or belt-drive?",
+      "directAnswer": "ISO 1940-1 (ISO 21940-11) Grade G6.3 restricts maximum rotor unbalance velocity to 6.3 mm/s, preventing premature bearing fatigue and FRP casing cracking. Choose VFD direct-drive fans for lower belt maintenance and tight efficiency, or belt-drive bare-shaft fans when speed adjustments or shaft-seal isolation from hot/corrosive gas are required.",
+      "detail": "For corrosive acid-mist exhausts, never mount the electric motor inside the gas stream. Specify backward-curved PP, PPs-el (ATEX), or vinyl-ester FRP impellers with PTFE/Viton shaft lip seals, stainless steel 316L or titanium fasteners (zero carbon steel exposed inside the scroll), casing drain plugs, and 15–20% static pressure reserve above clean-bed scrubber ΔP to absorb packing fouling.",
+      "standardsCited": [
+        "ISO 1940-1 / ISO 21940-11 (Rotor Balance Grade G6.3)",
+        "AMCA 210 (Fan Aerodynamic Testing)",
+        "ISO 5801 (Industrial Fans)"
+      ]
+    },
+    {
+      "id": "faq-16",
+      "category": "OEM Quality & Full-Line Export",
+      "question": "Why does single-source full-line sourcing (scrubber + carbon box + ducting + dampers + FRP fan + pumps) reduce EPC commissioning risk?",
+      "directAnswer": "Sourcing scrubbers, activated carbon boxes, PP ducts, flanges, dampers, fans, and dosing pumps from separate vendors routinely causes mismatched flange PCDs (DIN vs. ANSI vs. JIS), undersized fan static pressure, and finger-pointing during stack tests. Single-source OEM integration guarantees matched hydraulics, uniform resin grade, and consolidated 40HQ shipping.",
+      "detail": "In turnkey export packages, the manufacturer matches fan curves against the exact calculated pressure drop of the complete ductwork, damper, scrubber, demister, and carbon-bed train, pre-assembles flanged transitions on the factory floor, and nests bagged packing media, molded fittings, dampers, and pump skids inside container void spaces—cutting landed CIF freight by 12–20%.",
+      "standardsCited": [
+        "ISO 668 (40HQ Container Envelope)",
+        "IMO/ILO/UNECE CTU Code"
+      ]
+    },
+    {
+      "id": "faq-17",
+      "category": "OEM Quality & Full-Line Export",
+      "question": "What is the 40HQ container diameter cutoff for export thermoplastic ducts, tanks, and carbon boxes?",
+      "directAnswer": "Because a standard ISO 40ft High Cube (40HQ) container has a 2,340 mm clear door width and 2,585 mm door height, single-piece cylindrical ducts or vessels cap at 2,200 mm internal diameter. Larger ducts (DN2400–DN3000) ship as CNC-drilled bolted flanged split shells or nested half-sections inside standard 40HQ dry containers.",
+      "detail": "Telescopic nesting of smaller round ducts inside larger round ducts (e.g., DN400 inside DN600 inside DN1000 inside DN1500, separated by foam strips) triples cubic utilization per 40HQ container. Always verify flange outer diameter (OD) rather than nominal pipe bore (DN) when planning container clearance.",
+      "standardsCited": [
+        "ISO 668 Series 1 Freight Containers (1AAA 40HQ)"
+      ]
+    },
+    {
+      "id": "faq-18",
+      "category": "OEM Quality & Full-Line Export",
+      "question": "Which incoming resin and Factory Acceptance Test (FAT) records prove virgin thermoplastic OEM quality?",
+      "directAnswer": "Require 5 verifiable FAT records prior to shipment: (1) virgin resin Mill Test Certificates (MFR, density, UL94/FM 4910 lot code), (2) ultrasonic sheet thickness maps, (3) 100% DVS 2206 high-voltage spark-test logs, (4) 24-hour hydrostatic sump leak test video, and (5) ISO 1940 G6.3 fan balance & amp-draw certificates.",
+      "detail": "Reject generic brochures lacking lot-traceable resin certificates—recycled PP regrind exhibits high MFR (>2.0 g/10 min), dark streaking, and rapid stress-cracking under alkaline hypochlorite or warm acid vapors. Full-line OEM fabrication networks operating CNC plate lines and regional export hubs provide serialized FAT dossiers linked directly to each vessel and blower nameplate.",
+      "standardsCited": [
+        "DIN 8077 / 8078",
+        "DVS 2206 & DVS 2207",
+        "ISO 1940-1 (G6.3)"
+      ]
+    }
+  ]
+}

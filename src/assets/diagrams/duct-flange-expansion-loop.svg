@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="duct-title duct-desc">
+  <title id="duct-title">PP and PPs Industrial Exhaust Duct Assembly, Flange Joint, and Thermal Expansion Loop</title>
+  <desc id="duct-desc">Mechanical engineering elevation and cross-section of a corrosion-resistant PP/PPs industrial ventilation duct system spanning DN15 to DN1500, showing a rectangular-to-round concentric transition, bolted flange connection conforming to DIN EN 1092-1 PN10 / ANSI B16.5 Class 150 / JIS 10K with full-face EPDM or PTFE gasket, flexible axial expansion joint absorbing linear thermal growth delta-L equals L times alpha times delta-T between fixed anchor and sliding guide hangers, motorized volume balancing damper, and bottom transport velocity and 40HQ export nesting guidelines.</desc>
+
+  <defs>
+    <marker id="flow-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0e5a5f"/>
+    </marker>
+    <marker id="exp-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="dim-arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f1f26"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="520" fill="none" stroke="#c7d6d8" stroke-width="1.5"/>
+
+  <!-- Header Strip -->
+  <rect x="10" y="10" width="940" height="44" fill="#edf2f2" stroke="#c7d6d8" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f1f26">FIG 2. PP/PPs EXHAUST DUCT ASSEMBLY (DN15–DN1500) — FLANGES, EXPANSION &amp; HANGERS</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4f636c">DIN PN10 · ANSI 150 · JIS 10K | Vs = 8–12 m/s</text>
+
+  <!-- Ceiling Support Beam -->
+  <rect x="28" y="84" width="664" height="12" fill="#cfdadd" stroke="#0f1f26" stroke-width="1.5"/>
+  <text x="40" y="78" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#4f636c">STRUCTURAL PIPE RACK / CEILING BEAM</text>
+
+  <!-- Fixed Anchor Hanger (Left) -->
+  <line x1="210" y1="96" x2="210" y2="178" stroke="#b91c1c" stroke-width="3"/>
+  <polygon points="200,96 220,96 210,110" fill="#b91c1c"/>
+  <rect x="200" y="176" width="20" height="96" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="210" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#ffffff" stroke-width="3">FIXED ANCHOR</text>
+
+  <!-- Sliding Guide Hanger 1 -->
+  <line x1="452" y1="96" x2="452" y2="178" stroke="#1d4b73" stroke-width="2" stroke-dasharray="4,2"/>
+  <rect x="444" y="178" width="16" height="92" fill="none" stroke="#1d4b73" stroke-width="2"/>
+  <circle cx="448" cy="274" r="3" fill="#1d4b73"/>
+  <circle cx="456" cy="274" r="3" fill="#1d4b73"/>
+  <text x="452" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4b73" paint-order="stroke" stroke="#ffffff" stroke-width="3">SLIDING GUIDE</text>
+
+  <!-- Sliding Guide Hanger 2 -->
+  <line x1="636" y1="96" x2="636" y2="178" stroke="#1d4b73" stroke-width="2" stroke-dasharray="4,2"/>
+  <rect x="628" y="178" width="16" height="92" fill="none" stroke="#1d4b73" stroke-width="2"/>
+  <circle cx="632" cy="274" r="3" fill="#1d4b73"/>
+  <circle cx="640" cy="274" r="3" fill="#1d4b73"/>
+  <text x="636" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4b73" paint-order="stroke" stroke="#ffffff" stroke-width="3">SLIDING GUIDE</text>
+
+  <!-- Hanger Spacing Dimension Line -->
+  <line x1="452" y1="118" x2="636" y2="118" stroke="#0f1f26" stroke-width="1.2" marker-start="url(#dim-arr2)" marker-end="url(#dim-arr2)"/>
+  <text x="544" y="113" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f1f26">Hanger Spacing: 1.5–2.5 m</text>
+
+  <!-- 1. Rectangular Header + Concentric Transition (<15 deg) -->
+  <rect x="34" y="166" width="62" height="116" fill="#edf2f2" stroke="#0f1f26" stroke-width="2"/>
+  <polygon points="96,166 154,182 154,266 96,282" fill="#eaf5f5" stroke="#0f1f26" stroke-width="2"/>
+  <text x="65" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f1f26">RECT</text>
+  <text x="65" y="233" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#4f636c">W × H</text>
+
+  <!-- 2. Main Round PP/PPs Duct Segment A -->
+  <rect x="154" y="182" width="128" height="84" fill="#fafcfc" stroke="#0f1f26" stroke-width="2"/>
+  <!-- Bolted Flange Pair 1 -->
+  <rect x="278" y="168" width="9" height="112" fill="#0f1f26"/>
+  <rect x="287" y="172" width="4" height="104" fill="#b45309"/>
+  <rect x="291" y="168" width="9" height="112" fill="#0f1f26"/>
+
+  <!-- 3. EPDM / PTFE Axial Expansion Joint (Bellows) -->
+  <path d="M 300 182 L 314 170 L 328 182 L 342 170 L 356 182 L 370 170 L 384 182 L 384 266 L 370 278 L 356 266 L 342 278 L 328 266 L 314 278 L 300 266 Z" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <!-- Thermal Growth Arrows -->
+  <line x1="312" y1="224" x2="372" y2="224" stroke="#b45309" stroke-width="2" marker-start="url(#exp-arr)" marker-end="url(#exp-arr)"/>
+  <text x="342" y="216" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#78350f">ΔL</text>
+
+  <!-- Bolted Flange Pair 2 -->
+  <rect x="384" y="168" width="9" height="112" fill="#0f1f26"/>
+  <rect x="393" y="172" width="4" height="104" fill="#b45309"/>
+  <rect x="397" y="168" width="9" height="112" fill="#0f1f26"/>
+
+  <!-- 4. Main Round PP/PPs Duct Segment B -->
+  <rect x="406" y="182" width="118" height="84" fill="#fafcfc" stroke="#0f1f26" stroke-width="2"/>
+
+  <!-- 5. Motorized Volume Damper Assembly -->
+  <rect x="524" y="174" width="52" height="100" fill="#edf3f9" stroke="#1d4b73" stroke-width="2"/>
+  <!-- Modulating Damper Blade -->
+  <line x1="534" y1="254" x2="566" y2="194" stroke="#1d4b73" stroke-width="3.5"/>
+  <circle cx="550" cy="224" r="5" fill="#1d4b73"/>
+  <!-- Electric Actuator Box on Top -->
+  <rect x="536" y="140" width="28" height="24" rx="2" fill="#1d4b73"/>
+  <line x1="550" y1="164" x2="550" y2="174" stroke="#0f1f26" stroke-width="3"/>
+  <text x="550" y="156" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#ffffff">M</text>
+
+  <!-- 6. Downstream Duct Segment C to Fan/Scrubber -->
+  <rect x="576" y="182" width="106" height="84" fill="#fafcfc" stroke="#0f1f26" stroke-width="2"/>
+  <line x1="164" y1="224" x2="262" y2="224" stroke="#0e5a5f" stroke-width="2.2" marker-end="url(#flow-arr)"/>
+  <line x1="590" y1="224" x2="672" y2="224" stroke="#0e5a5f" stroke-width="2.2" marker-end="url(#flow-arr)"/>
+
+  <!-- Component Callouts Below Duct -->
+  <g font-family="system-ui, sans-serif">
+    <text x="115" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f1f26">TRANSITION</text>
+    <text x="115" y="322" text-anchor="middle" font-size="10" fill="#4f636c">&lt;15° half-angle taper</text>
+    <text x="115" y="335" text-anchor="middle" font-size="10" fill="#4f636c">minimizes ΔP eddy loss</text>
+
+    <rect x="234" y="294" width="218" height="72" rx="2" fill="#fffbeb" stroke="#f3d28c"/>
+    <text x="244" y="312" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b45309">EXPANSION JOINT: ΔL = L × α × ΔT</text>
+    <text x="244" y="328" font-size="10.5" fill="#78350f">PP-H α ≈ 0.15 mm/m·K (12× steel!)</text>
+    <text x="244" y="343" font-size="10.5" fill="#78350f">10 m run @ ΔT 40°C grows 60 mm →</text>
+    <text x="244" y="357" font-size="10.5" font-weight="600" fill="#78350f">EPDM/PTFE bellows prevents flange crack</text>
+
+    <text x="550" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1d4b73">MOTORIZED DAMPER</text>
+    <text x="550" y="322" text-anchor="middle" font-size="10" fill="#4f636c">0–90° PP blade + 24V/220V</text>
+    <text x="550" y="335" text-anchor="middle" font-size="10" fill="#4f636c">branch flow balancing</text>
+  </g>
+
+  <!-- RIGHT INSET: BOLT-CIRCLE FLANGE CROSS-SECTION DETAIL -->
+  <rect x="708" y="70" width="226" height="330" rx="3" fill="#fafcfc" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="708" y="70" width="226" height="30" fill="#0f1f26"/>
+  <text x="720" y="90" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">FLANGE BOLT-CIRCLE DETAIL</text>
+
+  <!-- Concentric Flange Rings -->
+  <circle cx="821" cy="196" r="72" fill="#eaf5f5" stroke="#0f1f26" stroke-width="2"/>
+  <circle cx="821" cy="196" r="58" fill="none" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <circle cx="821" cy="196" r="44" fill="#ffffff" stroke="#0e5a5f" stroke-width="2.5"/>
+  <!-- 8 Bolt Holes on BCD -->
+  <g fill="#ffffff" stroke="#0f1f26" stroke-width="1.5">
+    <circle cx="821" cy="138" r="5"/>
+    <circle cx="862" cy="155" r="5"/>
+    <circle cx="879" cy="196" r="5"/>
+    <circle cx="862" cy="237" r="5"/>
+    <circle cx="821" cy="254" r="5"/>
+    <circle cx="780" cy="237" r="5"/>
+    <circle cx="763" cy="196" r="5"/>
+    <circle cx="780" cy="155" r="5"/>
+  </g>
+  <text x="821" y="193" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0e5a5f">DN15–1500</text>
+  <text x="821" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#4f636c">BCD Circle</text>
+
+  <!-- Standards Compatibility List -->
+  <rect x="720" y="284" width="202" height="104" rx="2" fill="#ffffff" stroke="#dfe8e8"/>
+  <text x="730" y="302" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f1f26">DRILLING STANDARDS:</text>
+  <text x="730" y="319" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• DIN EN 1092-1 PN10 (EU/Export)</text>
+  <text x="730" y="335" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• ANSI B16.5 Class 150 (US/MENA)</text>
+  <text x="730" y="351" font-family="system-ui, sans-serif" font-size="10.5" fill="#2c4049">• JIS 10K (East/SE Asia plants)</text>
+  <text x="730" y="368" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#0e5a5f">&lt;450 mm: Injection-molded fittings</text>
+  <text x="730" y="381" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#1d4b73">≥450 mm: CNC + DVS 2207 welded</text>
+
+  <!-- BOTTOM ENGINEERING VELOCITY & LOGISTICS STRIP -->
+  <rect x="24" y="416" width="910" height="98" rx="3" fill="#edf2f2" stroke="#c7d6d8" stroke-width="1.2"/>
+  <rect x="24" y="416" width="910" height="28" fill="#0e5a5f"/>
+  <text x="40" y="435" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">DUCT TRANSPORT VELOCITY ENVELOPE &amp; 40HQ CONTAINER NESTING THRESHOLDS</text>
+
+  <text x="40" y="464" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#14532d">OPTIMAL VELOCITY (8–12 m/s | 1,575–2,360 FPM):</text>
+  <text x="392" y="464" font-family="system-ui, sans-serif" font-size="11" fill="#2c4049">Balanced static pressure loss (≤1.5–2.5 Pa/m) &amp; low acoustic noise</text>
+
+  <text x="40" y="484" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">VELOCITY RED FLAGS (&lt;7 m/s or &gt;16 m/s):</text>
+  <text x="392" y="484" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">&lt;7 m/s risks acid mist pooling; &gt;16 m/s spikes fan kW &amp; noise (&gt;85 dBA)</text>
+
+  <text x="40" y="504" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1d4b73">40HQ CONTAINER NESTING:</text>
+  <text x="235" y="504" font-family="system-ui, sans-serif" font-size="11" fill="#2c4049">Nest smaller DN ducts inside DN1000–DN2200 trunks; &gt;DN2200 ships as CNC-flanged split panels</text>
+</svg>
