@@ -1510,7 +1510,7 @@
                 <button type="button" class="export-menu-item" data-fc-export="markdown">Copy Markdown Brief</button>
                 <button type="button" class="export-menu-item" data-fc-export="csv">Download CSV Spec</button>
                 <button type="button" class="export-menu-item" data-fc-export="json">Download JSON Spec</button>
-                <button type="button" class="export-menu-item" data-fc-export="hash">Copy Shareable #hash URL</button>
+                <button type="button" class="export-menu-item" data-fc-export="hash">Copy Shareable Spec Link</button>
               </div>
             </details>
             <div class="screener-handoff" id="fc-handoff"></div>
@@ -1788,7 +1788,7 @@
       handoffBox.innerHTML = `
         <div class="screener-handoff-copy">
           <strong>Need stamped DVS 2207 drawings or container-bundled BOQ?</strong>
-          <span>Prefills parameters via clean <code>#hash</code> state to <code>${escapeHtml(domainLabel)}</code> (zero query cookies).</span>
+          <span>Transfers your calculated duty parameters directly into the XICHENG engineering RFQ form on <code>${escapeHtml(domainLabel)}</code>.</span>
         </div>
         <div class="screener-handoff-cta">
           ${compactFullLink}
@@ -2044,8 +2044,8 @@
           }
           const ok = await copyToClipboard(currentResult.shareableUrl);
           if (ok) {
-            flashButtonFeedback(btn, "Copied #hash URL!");
-            announceStatus("Copied shareable #hash link to clipboard.");
+            flashButtonFeedback(btn, "Copied Spec Link!");
+            announceStatus("Copied shareable specification link to clipboard.");
           }
         }
       });
