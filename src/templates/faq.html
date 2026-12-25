@@ -2,19 +2,18 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">Thermoplastic Fabrication Q&amp;A &amp; Terminology</span>
+        <span class="section-eyebrow">Thermoplastic Fabrication Q&amp;A &amp; Terminology</span>
         <h1>{{PAGE_HEADING}}</h1>
-        <p class="subhero-answer">{{DIRECT_ANSWER_TEXT}}</p>
         <div class="doc-meta-strip">
-          <span>Indexed Answers: <strong>{{FAQ_COUNT}} Entries</strong></span>
-          <span>Citations: <strong>DVS 2207 &middot; DIN &middot; ANSI &middot; UL94 V-0 &middot; FM 4910</strong></span>
+          <span><strong>{{FAQ_COUNT}} Verified Entries</strong></span>
+          <span class="mono">DVS 2207 &middot; DIN &middot; ANSI &middot; UL94 V-0 &middot; FM 4910</span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-hero-primary" href="#glossary">Jump to Glossary &darr;</a>
-        <details class="cite-popover cite-popover-dark">
-          <summary class="btn btn-sm btn-hero-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+        <a class="btn btn-sm" href="#glossary">Jump to Glossary &darr;</a>
+        <details class="cite-popover">
+          <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy FAQ citation or export">
             <span class="cite-menu-heading">Copy FAQ Citation</span>
             <div class="cite-btn-row">
@@ -27,7 +26,7 @@
             <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
             <a class="cite-menu-link" href="{{BASE_PATH}}/api/faqs.json">Raw faqs.json API &rarr;</a>
             <a class="cite-menu-link" href="{{BASE_PATH}}/api/glossary.json">Raw glossary.json API &rarr;</a>
-            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
@@ -38,9 +37,13 @@
 
 <section class="section section-compact-top" aria-labelledby="faq-registry-heading">
   <div class="container">
+    <section class="geo-answer-box geo-answer-compact" aria-label="Direct FAQ registry summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </section>
+
     <div class="section-header">
       <div>
-        <span class="section-kicker">Searchable Engineering Q&amp;A</span>
+        <span class="section-eyebrow">Searchable Engineering Q&amp;A</span>
         <h2 id="faq-registry-heading">Frequently Asked Thermoplastic Fabrication &amp; Duct Questions</h2>
       </div>
       <span class="mono table-count-label" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
@@ -60,14 +63,14 @@
   </div>
 </section>
 
-<section id="glossary" class="section section-surface" aria-labelledby="glossary-heading">
+<section id="glossary" class="section section-stone" aria-labelledby="glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Standards, Symbols &amp; Units</span>
+        <span class="section-eyebrow">Standards, Symbols &amp; Units</span>
         <h2 id="glossary-heading">Thermoplastic Fabrication &amp; Ducting Glossary</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json API</a>
+      <a class="section-link" href="{{BASE_PATH}}/api/glossary.json">glossary.json API &rarr;</a>
     </div>
 
     <div class="glossary-wrap">

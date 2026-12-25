@@ -1049,8 +1049,8 @@ function buildCompanionToolsListHtml(config) {
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
     .map(
-      (tool) => `<article class="card card-is-linked">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(tool.role)}</span><span>Open Source</span></div>
+      (tool, idx) => `<article class="card card-is-linked">
+  <div class="card-meta"><span class="card-index">0${idx + 1} &middot; ${escapeHtml(tool.role)}</span><span class="card-meta-note">Open Source</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
   <p class="card-excerpt">${escapeHtml(tool.description)}</p>
   <p class="card-scope-note">${escapeHtml(tool.scopeNote)}</p>
@@ -1083,18 +1083,18 @@ function buildMaterialsSummaryTableHtml(materialsData, tableId = 'materials-prev
   const rows = materialsData.materials
     .map((m) => {
       const isFlameRated = /V-0|B1|4910/i.test(m.flameRating);
-      const flameBadge = isFlameRated
-        ? `<span class="badge badge-ok">${escapeHtml(m.flameRating)}</span>`
+      const flameCell = isFlameRated
+        ? `<span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(m.flameRating)}</span>`
         : escapeHtml(m.flameRating);
       return `<tr data-material="${escapeHtml(m.code)}">
   <th scope="row">
-    <strong>${escapeHtml(m.code)}</strong>
+    <strong class="code-strong">${escapeHtml(m.code)}</strong>
     <div class="cell-sub">${escapeHtml(m.name)}</div>
   </th>
   <td data-num>${escapeHtml(m.densityGcm3)} g/cm³</td>
   <td data-num>${escapeHtml(m.maxContinuousTempC)} °C<div class="cell-sub">Wet: ${escapeHtml(m.recommendedScrubberTempC)} °C</div></td>
   <td data-num>${escapeHtml(m.clteMmPerMK)} mm/m·K</td>
-  <td>${flameBadge}</td>
+  <td>${flameCell}</td>
   <td data-num>${escapeHtml(formatTempBand(m.extrusionWeldTempC))}<div class="cell-sub">f<sub>s</sub>: ${m.weldFactorFs !== null ? escapeHtml(m.weldFactorFs) : 'Layup'}</div></td>
 </tr>`;
     })
@@ -1103,12 +1103,12 @@ function buildMaterialsSummaryTableHtml(materialsData, tableId = 'materials-prev
   return `<table id="${escapeHtml(tableId)}" class="spec-table materials-table materials-summary-table">
   <thead>
     <tr>
-      <th scope="col">Material Code &amp; Resin</th>
-      <th scope="col">Density</th>
-      <th scope="col">Max Temp</th>
-      <th scope="col">CLTE (&alpha;)</th>
+      <th scope="col">Material &amp; Resin</th>
+      <th scope="col" class="col-num">Density</th>
+      <th scope="col" class="col-num">Max / Wet Temp</th>
+      <th scope="col" class="col-num">CLTE (&alpha;)</th>
       <th scope="col">Flame Rating</th>
-      <th scope="col">DVS 2207 Weld</th>
+      <th scope="col" class="col-num">DVS 2207 Weld</th>
     </tr>
   </thead>
   <tbody>
@@ -1121,23 +1121,20 @@ function buildMaterialsMatrixTableHtml(materialsData, tableId = 'materials-matri
   const rows = materialsData.materials
     .map((m) => {
       const isFlameRated = /V-0|B1|4910/i.test(m.flameRating);
-      const flameBadge = isFlameRated
-        ? `<span class="badge badge-ok">${escapeHtml(m.flameRating)}</span>`
+      const flameCell = isFlameRated
+        ? `<span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(m.flameRating)}</span>`
         : escapeHtml(m.flameRating);
-      return `<tr data-material="${escapeHtml(m.code)}">
+      const searchCorpus = `${m.code} ${m.name} ${m.flameRating} ${m.extrusionWeldTempC} ${m.hotGasWeldTempC} ${m.typicalSheetThicknessMm} ${m.sparkTestKv} ${m.keyLimitation}`;
+      return `<tr data-material="${escapeHtml(m.code)}" data-search="${escapeHtml(searchCorpus)}">
   <th scope="row">
-    <strong>${escapeHtml(m.code)}</strong>
-    <div style="font-weight:400;font-size:0.78rem;color:var(--ink-muted);margin-top:0.2rem;">${escapeHtml(m.name)}</div>
+    <strong class="code-strong">${escapeHtml(m.code)}</strong>
+    <div class="cell-sub">${escapeHtml(m.name)}</div>
   </th>
-  <td data-num>${escapeHtml(m.densityGcm3)} g/cm³</td>
-  <td data-num>${escapeHtml(m.maxContinuousTempC)} °C<div style="font-size:0.76rem;color:var(--ink-muted);">Wet design: ${escapeHtml(m.recommendedScrubberTempC)} °C</div></td>
-  <td data-num>${escapeHtml(m.clteMmPerMK)} mm/m·K</td>
-  <td data-num>${m.tensileYieldMpa !== null ? `${escapeHtml(m.tensileYieldMpa)} MPa` : '—'}<div style="font-size:0.76rem;color:var(--ink-muted);">${m.eModulusMpa !== null ? `E = ${formatNumberDisplay(m.eModulusMpa)} MPa` : ''}</div></td>
-  <td>${flameBadge}</td>
-  <td data-num>${escapeHtml(formatTempBand(m.extrusionWeldTempC))}<div style="font-size:0.76rem;color:var(--ink-muted);">Hot gas: ${escapeHtml(formatTempBand(m.hotGasWeldTempC))}</div></td>
-  <td data-num>${m.weldFactorFs !== null ? escapeHtml(m.weldFactorFs) : 'Layup'}</td>
-  <td>${escapeHtml(m.typicalSheetThicknessMm)}<div style="font-size:0.76rem;color:var(--ink-muted);">QA: ${escapeHtml(m.sparkTestKv)}</div></td>
-  <td>${escapeHtml(m.keyLimitation)}</td>
+  <td data-num>${escapeHtml(m.densityGcm3)} g/cm³<div class="cell-sub">&alpha; = ${escapeHtml(m.clteMmPerMK)} mm/m·K</div></td>
+  <td data-num>${escapeHtml(m.maxContinuousTempC)} °C<div class="cell-sub">Wet: ${escapeHtml(m.recommendedScrubberTempC)} °C</div></td>
+  <td>${flameCell}</td>
+  <td data-num>${escapeHtml(formatTempBand(m.extrusionWeldTempC))}<div class="cell-sub">f<sub>s</sub> = ${m.weldFactorFs !== null ? escapeHtml(m.weldFactorFs) : 'Layup'} &middot; WF ${escapeHtml(formatTempBand(m.hotGasWeldTempC))}</div></td>
+  <td>${escapeHtml(m.typicalSheetThicknessMm)}<div class="cell-sub">${escapeHtml(m.sparkTestKv)}</div></td>
 </tr>`;
     })
     .join('\n');
@@ -1145,16 +1142,12 @@ function buildMaterialsMatrixTableHtml(materialsData, tableId = 'materials-matri
   return `<table id="${escapeHtml(tableId)}" class="spec-table materials-table">
   <thead>
     <tr>
-      <th scope="col">Material Code &amp; Resin</th>
-      <th scope="col">Density</th>
-      <th scope="col">Max Cont. Temp</th>
-      <th scope="col">CLTE (&alpha;)</th>
-      <th scope="col">Yield / E-Mod</th>
+      <th scope="col">Material &amp; Resin</th>
+      <th scope="col" class="col-num">Density / CLTE</th>
+      <th scope="col" class="col-num">Max / Wet Temp</th>
       <th scope="col">Flame Rating</th>
-      <th scope="col">DVS 2207 Weld</th>
-      <th scope="col">f<sub>s</sub></th>
-      <th scope="col">Thickness / QA</th>
-      <th scope="col">Key Engineering Limitation</th>
+      <th scope="col" class="col-num">DVS 2207 Weld &amp; f<sub>s</sub></th>
+      <th scope="col">Sheet &amp; Spark QA</th>
     </tr>
   </thead>
   <tbody>
@@ -1166,20 +1159,20 @@ ${rows}
 function buildMaterialsDetailCardsHtml(materialsData) {
   return materialsData.materials
     .map(
-      (m) => `<article class="card" id="mat-${escapeHtml(slugify(m.code))}">
+      (m, idx) => `<article class="card" id="mat-${escapeHtml(slugify(m.code))}">
   <div class="card-meta">
-    <span class="badge badge-info">${escapeHtml(m.code)}</span>
-    <span>${escapeHtml(m.governingStandards.join(' · '))}</span>
+    <span class="card-index">0${idx + 1} &middot; <span class="mono">${escapeHtml(m.code)}</span></span>
+    <span class="card-meta-note">${escapeHtml(m.governingStandards.join(' · '))}</span>
   </div>
   <h3 class="card-title">${escapeHtml(m.name)}</h3>
-  <dl class="geo-meta-dl" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0.4rem;">
-    <div><dt>Density / CLTE</dt><dd>${escapeHtml(m.densityGcm3)} g/cm³ · ${escapeHtml(m.clteMmPerMK)} mm/m·K</dd></div>
+  <dl class="geo-meta-dl">
+    <div><dt>Density / CLTE</dt><dd>${escapeHtml(m.densityGcm3)} g/cm³ &middot; ${escapeHtml(m.clteMmPerMK)} mm/m·K</dd></div>
     <div><dt>Temp Ceiling</dt><dd>${escapeHtml(m.maxContinuousTempC)} °C (wet ${escapeHtml(m.recommendedScrubberTempC)} °C)</dd></div>
     <div><dt>Flame Rating</dt><dd>${escapeHtml(m.flameRating)}</dd></div>
     <div><dt>DVS 2207 Extrusion</dt><dd>${escapeHtml(formatTempBand(m.extrusionWeldTempC))} (f<sub>s</sub>=${m.weldFactorFs ?? 'N/A'})</dd></div>
   </dl>
-  <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0.5rem 0 0;"><strong>Typical Full-Line Equipment:</strong> ${escapeHtml(m.typicalEquipment)}</p>
-  <p style="font-size:0.84rem;color:var(--ink-muted);margin:0.35rem 0 0;padding-top:0.45rem;border-top:1px solid var(--border-subtle);"><strong>Limitation:</strong> ${escapeHtml(m.keyLimitation)} · <a href="${escapeHtml(m.chemResistDbRef)}" rel="noopener noreferrer">Verify chemical matrix in ChemResistDB &rarr;</a></p>
+  <p class="card-detail-line"><strong>Typical Equipment:</strong> ${escapeHtml(m.typicalEquipment)}</p>
+  <p class="card-limit-line"><strong>Limitation:</strong> ${escapeHtml(m.keyLimitation)} <a href="${escapeHtml(m.chemResistDbRef)}" rel="noopener noreferrer">ChemResistDB matrix &rarr;</a></p>
 </article>`
     )
     .join('\n');
@@ -1189,13 +1182,10 @@ function buildFlangeStandardsTableHtml(materialsData, tableId = 'flange-standard
   const rows = materialsData.flangeStandards
     .map(
       (f) => `<tr>
-  <th scope="row"><strong>${escapeHtml(formatDnLabel(f.dn))}</strong> <span class="badge badge-neutral">${escapeHtml(f.nominalInch)}</span></th>
-  <td data-num>${escapeHtml(f.dinPn10OdMm)} / ${escapeHtml(f.dinPn10BcdMm)} mm</td>
-  <td>${escapeHtml(f.dinPn10Bolts)}</td>
-  <td data-num>${escapeHtml(f.ansi150OdMm)} / ${escapeHtml(f.ansi150BcdMm)} mm</td>
-  <td>${escapeHtml(f.ansi150Bolts)}</td>
-  <td data-num>${escapeHtml(f.jis10kOdMm)} / ${escapeHtml(f.jis10kBcdMm)} mm</td>
-  <td>${escapeHtml(f.jis10kBolts)}</td>
+  <th scope="row"><strong class="code-strong">${escapeHtml(formatDnLabel(f.dn))}</strong><div class="cell-sub">${escapeHtml(f.nominalInch)}</div></th>
+  <td data-num>${escapeHtml(f.dinPn10OdMm)} / ${escapeHtml(f.dinPn10BcdMm)} mm<div class="cell-sub">${escapeHtml(f.dinPn10Bolts)}</div></td>
+  <td data-num>${escapeHtml(f.ansi150OdMm)} / ${escapeHtml(f.ansi150BcdMm)} mm<div class="cell-sub">${escapeHtml(f.ansi150Bolts)}</div></td>
+  <td data-num>${escapeHtml(f.jis10kOdMm)} / ${escapeHtml(f.jis10kBcdMm)} mm<div class="cell-sub">${escapeHtml(f.jis10kBolts)}</div></td>
   <td>${escapeHtml(f.recommendedGasket)}</td>
 </tr>`
     )
@@ -1204,13 +1194,10 @@ function buildFlangeStandardsTableHtml(materialsData, tableId = 'flange-standard
   return `<table id="${escapeHtml(tableId)}" class="spec-table flange-table">
   <thead>
     <tr>
-      <th scope="col">Nominal Size</th>
-      <th scope="col">DIN PN10 OD / BCD</th>
-      <th scope="col">DIN Bolts</th>
-      <th scope="col">ANSI 150 OD / BCD</th>
-      <th scope="col">ANSI Bolts</th>
-      <th scope="col">JIS 10K OD / BCD</th>
-      <th scope="col">JIS Bolts</th>
+      <th scope="col">Nominal DN</th>
+      <th scope="col" class="col-num">DIN EN 1092-1 PN10 (OD/BCD)</th>
+      <th scope="col" class="col-num">ANSI B16.5 150 (OD/BCD)</th>
+      <th scope="col" class="col-num">JIS 10K (OD/BCD)</th>
       <th scope="col">Recommended Gasket</th>
     </tr>
   </thead>
@@ -1229,8 +1216,7 @@ function buildPackingMediaTableHtml(materialsData, tableId = 'packing-media-tabl
   <td data-num>${formatPackingFpHtml(p.packingFactorFp)}</td>
   <td data-num>${escapeHtml(p.specificAreaM2M3)} m²/m³</td>
   <td data-num>${escapeHtml(p.voidFractionPct)}%</td>
-  <td>${escapeHtml(p.typicalMaterial)}</td>
-  <td>${escapeHtml(p.bestUse)}</td>
+  <td>${escapeHtml(p.typicalMaterial)}<div class="cell-sub">${escapeHtml(p.bestUse)}</div></td>
 </tr>`
     )
     .join('\n');
@@ -1239,12 +1225,11 @@ function buildPackingMediaTableHtml(materialsData, tableId = 'packing-media-tabl
   <thead>
     <tr>
       <th scope="col">Packing Media Type</th>
-      <th scope="col">Nominal Size</th>
-      <th scope="col">Packing Factor (F<sub>p</sub>)</th>
-      <th scope="col">Specific Surface Area</th>
-      <th scope="col">Void Fraction</th>
-      <th scope="col">Polymer Options</th>
-      <th scope="col">Primary Engineering Application</th>
+      <th scope="col" class="col-num">Size</th>
+      <th scope="col" class="col-num">Factor F<sub>p</sub></th>
+      <th scope="col" class="col-num">Surface Area</th>
+      <th scope="col" class="col-num">Void %</th>
+      <th scope="col">Polymers &amp; Primary Application</th>
     </tr>
   </thead>
   <tbody>
@@ -1254,50 +1239,7 @@ ${rows}
 }
 
 function buildBenchmarksTableHtml(benchmarksData, tableId = 'benchmarks-table') {
-  const rows = benchmarksData.benchmarks
-    .map((b) => {
-      const massNum = parseNumericSafe(b.estimatedMassKg);
-      const massDisplay =
-        massNum !== null
-          ? `${massNum.toLocaleString('en-US')} kg (${Math.round(massNum * 2.20462).toLocaleString('en-US')} lb)`
-          : String(b.estimatedMassKg || '');
-      return `<tr id="${escapeHtml(b.id)}">
-  <th scope="row">
-    <strong>${escapeHtml(b.title)}</strong>
-    <div style="font-weight:400;font-size:0.78rem;color:var(--ink-muted);margin-top:0.2rem;">${escapeHtml(b.category)} · ${escapeHtml(b.id)}</div>
-  </th>
-  <td><span class="badge badge-info">${escapeHtml(b.materialCode)}</span></td>
-  <td>${escapeHtml(b.governingStandard)}</td>
-  <td>${escapeHtml(b.dimensionsSpec)}</td>
-  <td data-num>${escapeHtml(b.operatingTempC !== '' ? `${b.operatingTempC} °C` : '')}</td>
-  <td data-num>${escapeHtml(massDisplay)}</td>
-  <td>${escapeHtml(b.weldMethodAndQa)}</td>
-  <td>${escapeHtml(b.flangeOrMediaSpec)}</td>
-  <td>${escapeHtml(b.shippingClass)}</td>
-  <td>${escapeHtml(b.keyEngineeringNote)}</td>
-</tr>`;
-    })
-    .join('\n');
-
-  return `<table id="${escapeHtml(tableId)}" class="spec-table benchmarks-table">
-  <thead>
-    <tr>
-      <th scope="col">OEM / Turnkey Package</th>
-      <th scope="col">Material</th>
-      <th scope="col">Standard</th>
-      <th scope="col">Envelope &amp; Scope</th>
-      <th scope="col">Temp</th>
-      <th scope="col">Est. Mass</th>
-      <th scope="col">Weld &amp; QA Gate</th>
-      <th scope="col">Flange / Media Spec</th>
-      <th scope="col">40HQ Logistics</th>
-      <th scope="col">Key Engineering Note</th>
-    </tr>
-  </thead>
-  <tbody>
-${rows}
-  </tbody>
-</table>`;
+  return buildBenchmarksCompactTableHtml(benchmarksData, tableId);
 }
 
 function buildBenchmarksCompactTableHtml(benchmarksData, tableId = 'benchmarks-table') {
@@ -1311,9 +1253,9 @@ function buildBenchmarksCompactTableHtml(benchmarksData, tableId = 'benchmarks-t
       return `<tr id="${escapeHtml(b.id)}" data-search="${escapeHtml(searchCorpus)}">
   <th scope="row">
     <strong>${escapeHtml(b.title)}</strong>
-    <div class="cell-sub">${escapeHtml(b.category)} · ${escapeHtml(b.governingStandard)}</div>
+    <div class="cell-sub">${escapeHtml(b.category)} &middot; ${escapeHtml(b.governingStandard)}</div>
   </th>
-  <td><span class="badge badge-info">${escapeHtml(b.materialCode)}</span></td>
+  <td><span class="code-inline">${escapeHtml(b.materialCode)}</span></td>
   <td>${escapeHtml(b.dimensionsSpec)}</td>
   <td data-num>${escapeHtml(tempDisplay)}${tempDisplay && massDisplay ? `<div class="cell-sub">${escapeHtml(massDisplay)}</div>` : escapeHtml(massDisplay)}</td>
   <td>${escapeHtml(b.weldMethodAndQa)}</td>
@@ -1328,7 +1270,7 @@ function buildBenchmarksCompactTableHtml(benchmarksData, tableId = 'benchmarks-t
       <th scope="col">OEM / Turnkey Package</th>
       <th scope="col">Material</th>
       <th scope="col">Envelope &amp; Scope</th>
-      <th scope="col">Temp / Mass</th>
+      <th scope="col" class="col-num">Temp / Mass</th>
       <th scope="col">Weld &amp; QA Gate</th>
       <th scope="col">40HQ Logistics</th>
     </tr>
@@ -1341,10 +1283,8 @@ ${rows}
 
 function buildArticlesGridHtml(articles, urlHelpers, { includeFaqCompanion = false, faqCount = 18 } = {}) {
   const cards = articles.map(
-    (a) => `<article class="card card-is-linked">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span><span><time datetime="${escapeHtml(
-      a.dateModified
-    )}">${escapeHtml(a.dateModified)}</time> · ${escapeHtml(a.readingTime)}</span></div>
+    (a, idx) => `<article class="card card-is-linked">
+  <div class="card-meta"><span class="card-index">0${idx + 1} &middot; ${escapeHtml(a.category)}</span><span class="card-meta-note">${escapeHtml(a.readingTime)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
   <p class="card-excerpt">${escapeHtml(a.description || a.directAnswer)}</p>
   <div class="card-footer">
@@ -1354,8 +1294,8 @@ function buildArticlesGridHtml(articles, urlHelpers, { includeFaqCompanion = fal
   );
 
   if (includeFaqCompanion) {
-    cards.push(`<article class="card card-is-linked card-companion-faq">
-  <div class="card-meta"><span class="badge badge-teal">FAQ &amp; GLOSSARY</span><span>${escapeHtml(String(faqCount))} Verified Q&amp;As</span></div>
+    cards.push(`<article class="card card-is-linked">
+  <div class="card-meta"><span class="card-index">06 &middot; FAQ &amp; Glossary</span><span class="card-meta-note">${escapeHtml(String(faqCount))} Q&amp;As</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel('/faq/'))}">Thermoplastic Fabrication Technical FAQ &amp; Glossary</a></h3>
   <p class="card-excerpt">Direct answers on DVS 2207 extrusion vs. hot-gas welding, UL94 V-0 PPs &amp; FM 4910 PVDF fire codes, DIN/ANSI/JIS flanges, packing Fp, and 25 kV spark QA.</p>
   <div class="card-footer">
@@ -1385,19 +1325,19 @@ function buildFaqHtml(faqsData) {
   const faqItems = faqsData.faqs
     .map((f) => {
       const searchCorpus = `${f.category} ${f.question} ${f.directAnswer} ${f.detail} ${f.standardsCited.join(' ')}`.toLowerCase();
-      const badges = f.standardsCited.map((s) => `<span class="badge badge-neutral">${escapeHtml(s)}</span>`).join(' ');
+      const citedText = f.standardsCited.map((s) => escapeHtml(s)).join(' &middot; ');
       return `<article class="faq-item" id="${escapeHtml(f.id)}" data-faq-item data-category="${escapeHtml(
         f.category
       )}" data-search-text="${escapeHtml(searchCorpus)}">
   <header class="faq-item-header">
     <h3 class="faq-question">${escapeHtml(f.question)}</h3>
-    <span class="badge badge-info">${escapeHtml(f.category)}</span>
+    <span class="faq-cat-label">${escapeHtml(f.category)}</span>
   </header>
   <div class="faq-direct-answer">
     <p style="margin:0;"><strong>Direct Answer:</strong> ${escapeHtml(f.directAnswer)}</p>
   </div>
   ${f.detail ? `<div class="faq-detail"><p style="margin:0;">${escapeHtml(f.detail)}</p></div>` : ''}
-  ${badges ? `<footer class="faq-standards"><span style="color:var(--ink-muted);">Standards Cited:</span> ${badges}</footer>` : ''}
+  ${citedText ? `<footer class="faq-standards"><span class="faq-std-heading">Standards Cited:</span> <span class="mono">${citedText}</span></footer>` : ''}
 </article>`;
     })
     .join('\n');
@@ -1412,7 +1352,7 @@ function buildGlossaryDlHtml(glossaryData) {
       (t) => `<div class="glossary-entry" id="${escapeHtml(t.id)}">
   <dt>
     <span class="glossary-term">${escapeHtml(t.term)}</span>
-    <span>${t.symbol ? `<code>${escapeHtml(t.symbol)}</code> ` : ''}${t.unit ? `<span class="badge badge-neutral">${escapeHtml(t.unit)}</span>` : ''}</span>
+    <span class="mono glossary-meta">${t.symbol ? escapeHtml(t.symbol) : ''}${t.symbol && t.unit ? ' &middot; ' : ''}${t.unit ? escapeHtml(t.unit) : ''}</span>
   </dt>
   <dd>
     <p style="margin:0;">${escapeHtml(t.definition)}</p>
@@ -1444,7 +1384,7 @@ function buildApiEndpointsTableHtml(urlHelpers) {
     .map(
       (e) => `<tr>
   <th scope="row"><code><a href="${escapeHtml(urlHelpers.rel(e.path))}">${escapeHtml(e.path)}</a></code></th>
-  <td><span class="badge badge-neutral">${escapeHtml(e.format)}</span></td>
+  <td class="mono">${escapeHtml(e.format)}</td>
   <td>${escapeHtml(e.purpose)}</td>
 </tr>`
     )
@@ -1479,7 +1419,7 @@ function buildManufacturingFootprintHtml(config) {
     .map(
       (b) =>
         `<li><strong>${escapeHtml(b.city)}, ${escapeHtml(b.province)}</strong>${
-          b.regionRole ? ` <span class="muted">— ${escapeHtml(b.regionRole)}</span>` : ''
+          b.regionRole ? ` <span class="muted">&mdash; ${escapeHtml(b.regionRole)}</span>` : ''
         }</li>`
     )
     .join('\n');
@@ -1488,58 +1428,58 @@ function buildManufacturingFootprintHtml(config) {
     .map(
       (ob) =>
         `<li><strong>${escapeHtml(ob.name || `${ob.city}, Vietnam`)}</strong> (${escapeHtml(ob.address || ob.city)})${
-          ob.regionRole ? ` <span class="muted">— ${escapeHtml(ob.regionRole)}</span>` : ''
+          ob.regionRole ? ` <span class="muted">&mdash; ${escapeHtml(ob.regionRole)}</span>` : ''
         }</li>`
     )
     .join('\n');
 
   const fatItemsHtml = fatCheckpoints.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n');
-  const certBadgesHtml = certs.map((c) => `<span class="badge badge-neutral">${escapeHtml(c)}</span>`).join('\n');
+  const certListText = certs.map((c) => escapeHtml(c)).join(' &middot; ');
 
   return `<div class="footprint-grid">
   <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-info">CORPORATE HQ</span>
-      <span>Founded ${escapeHtml(parent.established)} · ${escapeHtml(parent.heritageLabel)}</span>
+    <div class="card-meta">
+      <span class="card-index">01 &middot; Corporate Headquarters</span>
+      <span class="card-meta-note">Est. ${escapeHtml(parent.established)} &middot; ${escapeHtml(parent.heritageLabel)}</span>
     </div>
-    <h3 class="footprint-card-title">${escapeHtml(parent.name)} — Flagship Head Office &amp; Engineering</h3>
-    <p class="footprint-office-note"><strong>${escapeHtml(hq.role)}</strong></p>
+    <h3 class="footprint-card-title">${escapeHtml(parent.name)} &mdash; Head Office &amp; R&amp;D</h3>
+    <p class="footprint-office-note">${escapeHtml(hq.role)}</p>
     <dl class="footprint-dl geo-meta-dl">
-      <div><dt>Office Address</dt><dd style="font-family:var(--font-sans);font-weight:500;">${escapeHtml(formatFullHqAddress(hq))}</dd></div>
+      <div><dt>Office Address</dt><dd class="dd-sans">${escapeHtml(formatFullHqAddress(hq))}</dd></div>
       <div><dt>Flagship Main Site</dt><dd><a href="${escapeHtml(parent.url)}" rel="nofollow noopener">plastic-xc.com</a> (20 categories / ~90 SKUs)</dd></div>
-      <div><dt>Engineering Desk Email</dt><dd><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a></dd></div>
-      <div><dt>Phone / WhatsApp</dt><dd><a href="tel:${escapeHtml(String(pub.telephone || '').replace(/\s+/g, ''))}">${escapeHtml(pub.telephone)}</a> <span style="font-weight:400;color:var(--ink-muted);">(${escapeHtml(pub.officeHours)})</span></dd></div>
+      <div><dt>Engineering Desk</dt><dd><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a></dd></div>
+      <div><dt>Phone / WhatsApp</dt><dd><a href="tel:${escapeHtml(String(pub.telephone || '').replace(/\s+/g, ''))}">${escapeHtml(pub.telephone)}</a> <span class="muted">(${escapeHtml(pub.officeHours)})</span></dd></div>
     </dl>
   </article>
 
   <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-ok">GLOBAL PRODUCTION NETWORK</span>
-      <span>${escapeHtml(String(net.baseCount || 4))} China Bases · 30+ Factories · ${escapeHtml(String(overseasBranches.length || 2))} Vietnam Branches</span>
+    <div class="card-meta">
+      <span class="card-index">02 &middot; Global Production Network</span>
+      <span class="card-meta-note">${escapeHtml(String(net.baseCount || 4))} China Bases &middot; 30+ Factories &middot; ${escapeHtml(String(overseasBranches.length || 2))} VN Branches</span>
     </div>
     <h3 class="footprint-card-title">${escapeHtml(net.summary)}</h3>
-    <ul class="footprint-bases-list footprint-list">${basesItemsHtml}</ul>
+    <ul class="footprint-list">${basesItemsHtml}</ul>
     ${
       regionalCenters.length > 0
-        ? `<p style="font-size:0.86rem;margin-bottom:0.65rem;color:var(--ink-secondary);"><strong>Domestic Subsidiary Network:</strong> ${escapeHtml(
+        ? `<p class="footprint-subnote"><strong>Domestic Subsidiary Network:</strong> ${escapeHtml(
             net.factoryCountLabel
           )}, including regional support centers in ${escapeHtml(regionalCenters.join(' and '))}.</p>`
         : ''
     }
     ${
       overseasBranches.length > 0
-        ? `<p style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.04em;color:var(--accent-primary);font-weight:700;margin:0.5rem 0 0.35rem;">Overseas Branches in Vietnam (ASEAN Supply Chain &amp; Service)</p>
-    <ul class="footprint-bases-list footprint-list">${overseasItemsHtml}</ul>`
+        ? `<p class="footprint-subhead">Overseas Branches in Vietnam (ASEAN Supply Chain &amp; Service)</p>
+    <ul class="footprint-list">${overseasItemsHtml}</ul>`
         : ''
     }
   </article>
 
   <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-info">IN-HOUSE FABRICATION &amp; FAT</span>
-      <span>DVS 2205 / 2207 · ISO 1940 G6.3</span>
+    <div class="card-meta">
+      <span class="card-index">03 &middot; In-House Fabrication &amp; FAT</span>
+      <span class="card-meta-note mono">DVS 2205 / 2207 &middot; ISO 1940 G6.3</span>
     </div>
-    <h3 class="footprint-card-title">Precision Molding, DN3000 CNC Welding &amp; 25 kV Spark / Hydro FAT</h3>
+    <h3 class="footprint-card-title">Injection Molding, DN3000 CNC Welding &amp; 25 kV Spark FAT</h3>
     <ul class="footprint-list">
       <li><strong>Injection Molding (&lt;450 mm):</strong> ${escapeHtml(cap.injectionMolding)}</li>
       <li><strong>Large Vessel Fabrication:</strong> ${escapeHtml(cap.cncAndWelding)}</li>
@@ -1548,18 +1488,18 @@ function buildManufacturingFootprintHtml(config) {
   </article>
 
   <article class="footprint-card">
-    <div class="footprint-card-header card-meta">
-      <span class="badge badge-ok">DELIVERY &amp; CREDENTIALS</span>
-      <span>${escapeHtml(String(parent.certificationsCount || 11))} Live Certifications</span>
+    <div class="card-meta">
+      <span class="card-index">04 &middot; Delivery &amp; Credentials</span>
+      <span class="card-meta-note">${escapeHtml(String(parent.certificationsCount || 11))} Live Certifications</span>
     </div>
-    <h3 class="footprint-card-title">Verified Export Track Record &amp; Quality Standards</h3>
+    <h3 class="footprint-card-title">Verified Export Track Record &amp; Quality Compliance</h3>
     <dl class="footprint-dl geo-meta-dl">
       <div><dt>Systems Delivered</dt><dd>${escapeHtml(track.systemsDelivered)} (${escapeHtml(track.countriesServed)} countries)</dd></div>
       <div><dt>Standard Lead Time</dt><dd>${escapeHtml(track.standardLeadTime)}</dd></div>
-      <div><dt>Engineering Response</dt><dd>${escapeHtml(track.engineeringResponseSla)} · MOQ ${escapeHtml(track.moq)}</dd></div>
+      <div><dt>Engineering Response</dt><dd>${escapeHtml(track.engineeringResponseSla)} &middot; MOQ ${escapeHtml(track.moq)}</dd></div>
       <div><dt>Mechanical Warranty</dt><dd>${escapeHtml(track.warranty)}</dd></div>
     </dl>
-    <div class="footprint-certs badge-list" style="margin-top:0.75rem;">${certBadgesHtml}</div>
+    <p class="footprint-cert-line"><strong>Live Certifications:</strong> <span class="mono">${certListText}</span></p>
   </article>
 </div>`;
 }
@@ -1572,14 +1512,14 @@ function buildHomeFootprintStripHtml(config) {
   const bases = (net.majorBases || []).map((b) => b.city).join(' · ');
   return `<div class="proof-pillars">
   <div class="proof-pillar">
-    <span class="proof-pillar-kicker">Corporate HQ · Est. ${escapeHtml(parent.established)}</span>
+    <span class="proof-pillar-kicker">Corporate HQ &middot; Est. ${escapeHtml(parent.established)}</span>
     <strong class="proof-pillar-val">Guangming, Shenzhen</strong>
-    <p class="proof-pillar-desc">Office, R&amp;D &amp; international sales HQ (not a factory) · <a href="${escapeHtml(parent.url)}" rel="nofollow noopener">plastic-xc.com</a></p>
+    <p class="proof-pillar-desc">Office, R&amp;D &amp; international sales HQ (not a factory) &middot; <a href="${escapeHtml(parent.url)}" rel="nofollow noopener">plastic-xc.com</a></p>
   </div>
   <div class="proof-pillar">
     <span class="proof-pillar-kicker">China Manufacturing Network</span>
-    <strong class="proof-pillar-val">4 Bases · 30+ Factories</strong>
-    <p class="proof-pillar-desc">${escapeHtml(bases)} &amp; 20+ provinces · Injection molding (&lt;450 mm) &amp; DN3000 CNC welding</p>
+    <strong class="proof-pillar-val">4 Bases &middot; 30+ Factories</strong>
+    <p class="proof-pillar-desc">${escapeHtml(bases)} &amp; 20+ provinces &middot; Injection molding (&lt;450 mm) &amp; DN3000 CNC welding</p>
   </div>
   <div class="proof-pillar">
     <span class="proof-pillar-kicker">ASEAN Overseas Branches</span>
@@ -1588,8 +1528,8 @@ function buildHomeFootprintStripHtml(config) {
   </div>
   <div class="proof-pillar">
     <span class="proof-pillar-kicker">Verified Export QA</span>
-    <strong class="proof-pillar-val">${escapeHtml(track.systemsDelivered)} Systems · ${escapeHtml(String(parent.certificationsCount || 11))} Certs</strong>
-    <p class="proof-pillar-desc">${escapeHtml(track.countriesServed)} countries · CE (×4), ISO 9001/14001, 25 kV spark &amp; 24h hydrostatic FAT</p>
+    <strong class="proof-pillar-val">${escapeHtml(track.systemsDelivered)} Systems &middot; ${escapeHtml(String(parent.certificationsCount || 11))} Certs</strong>
+    <p class="proof-pillar-desc">${escapeHtml(track.countriesServed)} countries &middot; CE (&times;4), ISO 9001/14001, 25 kV spark &amp; 24h hydrostatic FAT</p>
   </div>
 </div>`;
 }
@@ -1598,17 +1538,20 @@ function buildMediaGalleryHtml(config, urlHelpers, { featuredOnly = false } = {}
   const allMedia = Array.isArray(config.verifiedMedia) ? config.verifiedMedia : [];
   const items = featuredOnly ? allMedia.filter((m) => m.featuredOnHome) : allMedia;
   if (items.length === 0) return '';
-  const gridClass = featuredOnly ? 'cinema-grid cinema-grid-3' : 'cinema-grid cinema-grid-4';
+  const gridClass = featuredOnly ? 'photo-grid photo-grid-3' : 'photo-grid photo-grid-4';
   const cards = items
     .map((m, idx) => {
       const imgSrc = urlHelpers.rel(`/assets/media/${m.filename}`);
       const lazyAttr = featuredOnly || idx < 4 ? '' : ' loading="lazy"';
-      return `<figure class="cinema-card" id="${escapeHtml(m.id || slugify(m.filename))}">
-  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}"${lazyAttr} decoding="async">
-  <span class="cinema-tag">${escapeHtml(m.categoryLabel || m.category)}</span>
-  <figcaption class="cinema-overlay">
-    <strong class="cinema-title">${escapeHtml(m.title)}</strong>
-    <p class="cinema-caption">${escapeHtml(m.caption)}</p>
+      const figNum = String(idx + 1).padStart(2, '0');
+      return `<figure class="photo-card" id="${escapeHtml(m.id || slugify(m.filename))}">
+  <div class="photo-frame">
+    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}"${lazyAttr} decoding="async">
+  </div>
+  <figcaption class="photo-caption">
+    <span class="photo-fig-label">Fig. ${figNum} &mdash; ${escapeHtml(m.categoryLabel || m.category)}</span>
+    <strong class="photo-title">${escapeHtml(m.title)}</strong>
+    <p class="photo-desc">${escapeHtml(m.caption)}</p>
   </figcaption>
 </figure>`;
     })
@@ -2504,8 +2447,8 @@ async function build() {
         SITE_NAME: escapeHtml(config.site.name),
         SITE_SHORT_NAME: escapeHtml(config.site.shortName),
         SITE_TAGLINE: escapeHtml(config.site.tagline),
-        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0f5f73'),
-        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#0ea5a4'),
+        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0056A3'),
+        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#003F7A'),
         OG_TYPE: escapeHtml(ogType),
         OG_IMAGE_URL: escapeHtml(ogImageUrl),
         JSON_LD_SCRIPTS: wrapJsonLdScript(jsonLdGraph),
@@ -2700,7 +2643,11 @@ async function build() {
     const keyTakeawaysHtml = a.keyTakeaways.length
       ? `<ul class="takeaways-list">${a.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join('')}</ul>`
       : '';
-    const standardsBadgesHtml = a.standardsCited.map((s) => `<span class="badge badge-neutral">${escapeHtml(s)}</span>`).join(' ');
+    const standardsBadgesHtml = a.standardsCited.length
+      ? `<span class="standards-inline-list"><span class="standards-inline-label">Standards Cited:</span> <span class="mono">${a.standardsCited
+          .map((s) => escapeHtml(s))
+          .join(' &middot; ')}</span></span>`
+      : '';
     const tocHtml = a.toc.length
       ? `<ol class="toc-list">${a.toc
           .map((item) => `<li class="toc-h${item.level}"><a href="#${escapeHtml(item.id)}">${escapeHtml(item.text)}</a></li>`)
@@ -2709,9 +2656,11 @@ async function build() {
     const diagramHeight = a.relatedDiagram && a.relatedDiagram.includes('duct') ? '580' : '600';
     const relatedDiagramHtml = a.relatedDiagram
       ? `<figure class="figure-diagram figure-diagram-wide">
-  <div class="figure-header"><span>Reference Engineering Schematic</span><a href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open Full SVG &rarr;</a></div>
   <div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}" alt="${escapeHtml(a.relatedDiagramCaption || a.title)}" width="960" height="${diagramHeight}"></div>
-  ${a.relatedDiagramCaption ? `<figcaption class="figure-caption">${escapeHtml(a.relatedDiagramCaption)}</figcaption>` : ''}
+  <figcaption class="figure-caption">
+    <span><strong>Fig. 1 &mdash;</strong> ${escapeHtml(a.relatedDiagramCaption || a.title)}</span>
+    <a class="figure-svg-link" href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open Full SVG &rarr;</a>
+  </figcaption>
 </figure>`
       : '';
     const relatedArticlesHtml = buildArticlesGridHtml(

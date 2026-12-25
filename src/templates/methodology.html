@@ -2,20 +2,19 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">Methodology, Equations &amp; Open Data Governance</span>
+        <span class="section-eyebrow">Methodology, Equations &amp; Open Data Governance</span>
         <h1>{{PAGE_HEADING}}</h1>
-        <p class="subhero-answer">{{DIRECT_ANSWER_TEXT}}</p>
         <div class="doc-meta-strip">
-          <span>Maintainer: <strong>{{PUBLISHER_NAME}}</strong></span>
-          <span>Reviewed: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
-          <span>License: <a class="subhero-link" href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+          <span><strong>{{PUBLISHER_NAME}}</strong></span>
+          <span>Reviewed <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
+          <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-hero-primary" href="#factory-evidence-gallery">8-Photo FAT Gallery &darr;</a>
-        <details class="cite-popover cite-popover-dark">
-          <summary class="btn btn-sm btn-hero-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+        <a class="btn btn-sm" href="#factory-evidence-gallery">8-Photo FAT Gallery &darr;</a>
+        <details class="cite-popover">
+          <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy methodology citation or export">
             <span class="cite-menu-heading">Copy Citation</span>
             <div class="cite-btn-row">
@@ -28,7 +27,7 @@
             <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
             <a class="cite-menu-link" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff Metadata &rarr;</a>
             <a class="cite-menu-link" href="{{REPO_URL}}" rel="noopener">GitHub Source Repository &rarr;</a>
-            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
@@ -39,14 +38,18 @@
 
 <section class="section section-compact-top" aria-labelledby="sizing-basis-heading">
   <div class="container">
-    <span class="section-kicker">Deterministic Screening Equations</span>
+    <section class="geo-answer-box geo-answer-compact" aria-label="Methodology direct summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </section>
+
+    <span class="section-eyebrow">Deterministic Screening Equations</span>
     <h2 id="sizing-basis-heading" class="heading-plain">Sheet Expansion, DVS 2207 Welding &amp; Duct Friction Methodology</h2>
 
-    <div class="card-grid-2" style="margin-top:1.25rem;">
+    <div class="swiss-grid-2" style="margin-top:1.25rem;">
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-info">THERMAL EXPANSION</span>
-          <span>DIN 8077 / ISO 11359</span>
+          <span class="card-index">01 &middot; Thermal Expansion</span>
+          <span class="card-meta-note mono">DIN 8077 / ISO 11359</span>
         </div>
         <h3 class="card-title">Sheet Mass &amp; Linear Thermal Growth (&Delta;L)</h3>
         <p class="card-excerpt">
@@ -55,7 +58,7 @@
         </p>
         <pre><code>Mass_kg = (L_m * W_m * t_mm * rho_gcm3) * Qty
 Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="card-scope-note">
           PP-H (<code>&alpha; &approx; 0.15 mm/m&middot;K</code>) expands roughly 12&times; more than carbon steel, requiring axial
           EPDM/PTFE expansion joints or directional expansion loops between fixed anchors and sliding guides.
         </p>
@@ -63,8 +66,8 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
 
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-warn">DVS 2207 WELDING</span>
-          <span>Extrusion &amp; Hot-Gas QA</span>
+          <span class="card-index">02 &middot; DVS 2207 Welding</span>
+          <span class="card-meta-note mono">Extrusion &amp; Hot-Gas QA</span>
         </div>
         <h3 class="card-title">Joint Groove Volume &amp; Rod Consumption</h3>
         <p class="card-excerpt">
@@ -72,7 +75,7 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
           balanced Double-V/X-groove for <code>&ge;15 mm</code>, or double fillet throat <code>a &ge; 0.7s</code>) plus a
           <code>15%</code> purge/cap reinforcement allowance and resin density <code>&rho;</code>.
         </p>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="card-scope-note">
           All structural chemical-containment seams require matched-MFR virgin welding rods (<code>&Delta;MFR &le; 0.3 g/10 min</code>)
           followed by <code>100%</code> <code>25 kV</code> spark testing and 24-hour hydrostatic leak inspection.
         </p>
@@ -80,8 +83,8 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
 
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-ok">DUCT HYDRAULICS</span>
-          <span>DN15&ndash;DN1500 &middot; Dual Units</span>
+          <span class="card-index">03 &middot; Duct Hydraulics</span>
+          <span class="card-meta-note mono">DN15&ndash;DN1500 &middot; Dual Units</span>
         </div>
         <h3 class="card-title">Duct Velocity &amp; Darcy-Weisbach Friction Drop</h3>
         <p class="card-excerpt">
@@ -90,7 +93,7 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
           loss uses smooth-thermoplastic Darcy-Weisbach roughness (<code>&epsilon; &approx; 0.0015&ndash;0.01 mm</code>) across
           <code>m&sup3;/h</code>, <code>CFM</code>, and <code>cumtr/hr</code> inputs.
         </p>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="card-scope-note">
           Optimal corrosive exhaust transport sits at <code>8&ndash;12 m/s</code> (<code>&lt;7 m/s</code> flags acid mist pooling;
           <code>&gt;16 m/s</code> flags acoustic noise &amp; blower kW penalty).
         </p>
@@ -98,15 +101,15 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
 
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-danger">ECOSYSTEM BOUNDARY</span>
-          <span>Zero Duplication Rule</span>
+          <span class="card-index">04 &middot; Ecosystem Boundary</span>
+          <span class="card-meta-note mono">Zero Duplication Rule</span>
         </div>
         <h3 class="card-title">Companion Open-Source &amp; Chemical Resistance Scope</h3>
         <p class="card-excerpt">
           This flagship hub covers thermoplastic fabrication standards, DVS 2207 welding, sheet/fire ratings, DIN/ANSI/JIS flanges,
           duct sizing, packing media <code>F<sub>p</sub></code>, and full-line turnkey export specifications.
         </p>
-        <p style="font-size:0.86rem;margin-bottom:0;">
+        <p class="card-scope-note">
           For chemical-by-chemical corrosion ratings across 143 industrial reagents &times; 8 materials &times; 3 temperature tiers,
           refer directly to companion open-source dataset <code>OpenAbatement/chemresist-db</code>; for packed-tower GPDC mass transfer,
           use <code>OpenAbatement/openabatement</code>.
@@ -116,13 +119,13 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="governance-heading">
+<section class="section section-stone" aria-labelledby="governance-heading">
   <div class="container">
-    <span class="section-kicker">Attribution, Licensing &amp; Scope Boundaries</span>
+    <span class="section-eyebrow">Attribution, Licensing &amp; Scope Boundaries</span>
     <h2 id="governance-heading" class="heading-plain">Registry Governance &amp; Engineering Consultation</h2>
 
-    <div class="card" style="margin-top:1.25rem;">
-      <dl class="geo-meta-dl" style="margin-top:0;padding-top:0;border-top:0;">
+    <div class="governance-sheet">
+      <dl class="geo-meta-dl governance-dl">
         <div>
           <dt>Flagship Portal</dt>
           <dd>{{PUBLISHER_NAME}}</dd>
@@ -137,7 +140,7 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
         </div>
         <div>
           <dt>Last Verification Date</dt>
-          <dd><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
+          <dd class="mono"><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
         </div>
         <div>
           <dt>Public Repository</dt>
@@ -145,7 +148,7 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
         </div>
       </dl>
 
-      <div class="screener-handoff" style="margin-top:1rem;">
+      <div class="article-handoff">
         <div class="screener-handoff-copy">
           <strong>Full-Line OEM Fabrication &amp; BOQ Review</strong>
           <span>This open standards registry is vendor-neutral for engineering screening. For stamped fabrication drawings, DVS 2207 welding procedure specifications, or containerized full-line export quotes, submit your process parameters directly.</span>
@@ -164,10 +167,10 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Verified Publisher Provenance</span>
+        <span class="section-eyebrow">Verified Publisher Provenance</span>
         <h2 id="footprint-heading">Verified Global Manufacturing Footprint</h2>
       </div>
-      <span class="badge badge-ok">Direct OEM &middot; Audited Scope</span>
+      <span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>Direct OEM &middot; Audited Scope</span>
     </div>
     <p class="section-lead">
       Factual corporate and production provenance distinguishing the Shenzhen Guangming R&amp;D and international sales headquarters
@@ -181,35 +184,35 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
   </div>
 </section>
 
-<section id="factory-evidence-gallery" class="section proof-band-dark" aria-labelledby="factory-gallery-heading">
+<section id="factory-evidence-gallery" class="section section-stone" aria-labelledby="factory-gallery-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker section-kicker-dark">In-House Workshop &amp; Hydrostatic FAT Evidence</span>
+        <span class="section-eyebrow">In-House Workshop &amp; Hydrostatic FAT Evidence</span>
         <h2 id="factory-gallery-heading">Extrusion Welding, Fabrication Bays &amp; 24-Hour FAT Gallery</h2>
       </div>
-      <span class="hero-spec-badge">8 Verified Local WebP Photos</span>
+      <span class="mono table-count-label">8 Verified Local WebP Photos</span>
     </div>
-    <p class="section-lead section-lead-dark">
+    <p class="section-lead">
       Direct photographic documentation of PP/PP-H extrusion welding, nozzle gusset seams, heavy-lift vessel rigging, sight-glass QA assembly,
       24-hour hydrostatic FAT testing, and multi-train rooftop exhaust installations.
     </p>
 
-    <div class="cinema-gallery-slot">
+    <div class="photo-gallery-slot">
       {{VERIFIED_MEDIA_GALLERY_HTML}}
     </div>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="meth-companion-heading">
+<section class="section" aria-labelledby="meth-companion-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Ecosystem Separation</span>
+        <span class="section-eyebrow">Ecosystem Separation</span>
         <h2 id="meth-companion-heading">Companion Open-Source Engineering Tools</h2>
       </div>
     </div>
-    <div class="card-grid-2">
+    <div class="swiss-grid-2">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
 
@@ -217,12 +220,12 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
       <details class="machine-drawer">
         <summary class="machine-drawer-summary">
           <span class="machine-drawer-title">Machine-Readable API &amp; AI Crawler Endpoints (llms.txt, JSON, CSV)</span>
-          <span class="machine-drawer-meta">12 Static Endpoints &#9662;</span>
+          <span class="machine-drawer-meta mono">12 Static Endpoints &#9662;</span>
         </summary>
         <div class="machine-drawer-body">
           <div class="machine-drawer-bar">
-            <span class="mono">Zero-auth open engineering datasets mirrored as JSON, RFC 4180 CSV, and Markdown twins.</span>
-            <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt &rarr;</a>
+            <span>Zero-auth open engineering datasets mirrored as JSON, RFC 4180 CSV, and Markdown twins.</span>
+            <a class="btn btn-sm" href="{{BASE_PATH}}/llms.txt">Open llms.txt &rarr;</a>
           </div>
           <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static data endpoints">
             {{API_ENDPOINTS_TABLE_HTML}}
@@ -233,11 +236,11 @@ Delta_L_mm = L_m * alpha_mm_mK * Delta_T_C</code></pre>
   </div>
 </section>
 
-<section id="methodology-glossary" class="section" aria-labelledby="meth-glossary-heading">
+<section id="methodology-glossary" class="section section-stone" aria-labelledby="meth-glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Reference Terminology</span>
+        <span class="section-eyebrow">Reference Terminology</span>
         <h2 id="meth-glossary-heading">Standard Symbols, Units &amp; Fabrication Definitions</h2>
       </div>
     </div>

@@ -1381,131 +1381,188 @@
       })
       .join("");
 
-    const topbarHtml = hasTopbar
-      ? ""
-      : `<div class="screener-topbar">
-          <div>
-            <h2>3-Mode Thermoplastic Fabrication &amp; Duct Engineering Workbench</h2>
-          </div>
-          <span class="badge badge-info">100% Browser-Side · Zero Login</span>
-        </div>`;
-
     mountEl.innerHTML = `
-      ${topbarHtml}
-      <div class="screener-tabs" role="tablist" aria-label="Thermoplastic fabrication calculator modes">
-        ${tabButtonsHtml}
+      <div class="screener-tabbar">
+        <div class="screener-tabs" role="tablist" aria-label="Thermoplastic fabrication calculator modes">
+          ${tabButtonsHtml}
+        </div>
+        <div class="screener-util-actions no-print">
+          <button type="button" class="util-text-btn" id="fc-reset-btn">Reset Defaults</button>
+          <button type="button" class="util-text-btn" data-print-page>Print A4</button>
+        </div>
       </div>
       <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
         <form class="screener-inputs" id="geo-fabrication-form" novalidate aria-label="Thermoplastic fabrication parameters">
           <!-- Mode 1: Sheet Weight & Thermal Expansion -->
           <div id="fc-panel-sheet" class="screener-tabpanel" role="tabpanel" aria-labelledby="fc-tab-sheet" data-fc-panel="sheet">
-            <div class="screener-form-grid">
-              <div class="screener-field screener-field-full">
-                <label for="fc-sheet-mat">Thermoplastic / Composite Material (7 Grades)</label>
-                <select id="fc-sheet-mat" name="material">${materialOptions}</select>
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">01</span> Material &amp; Plate</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field screener-field-full">
+                  <label for="fc-sheet-mat">Thermoplastic / Composite Grade</label>
+                  <select id="fc-sheet-mat" name="material">${materialOptions}</select>
+                </div>
+                <div class="screener-field">
+                  <label for="fc-thickness">Plate Thickness s</label>
+                  <div class="input-with-unit">
+                    <input id="fc-thickness" name="thicknessMm" type="number" min="1" max="60" step="1" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="fc-qty">Sheet Quantity</label>
+                  <div class="input-with-unit">
+                    <input id="fc-qty" name="quantity" type="number" min="1" max="5000" step="1" inputmode="numeric" required>
+                    <span class="input-unit" aria-hidden="true">pcs</span>
+                  </div>
+                </div>
               </div>
-              <div class="screener-field">
-                <label for="fc-length">Sheet / Run Length L (mm)</label>
-                <input id="fc-length" name="lengthMm" type="number" min="100" max="50000" step="10" inputmode="decimal" required>
+            </fieldset>
+
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">02</span> Dimensions &amp; Thermal Duty</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field">
+                  <label for="fc-length">Sheet / Run Length L</label>
+                  <div class="input-with-unit">
+                    <input id="fc-length" name="lengthMm" type="number" min="100" max="50000" step="10" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="fc-width">Sheet Width W</label>
+                  <div class="input-with-unit">
+                    <input id="fc-width" name="widthMm" type="number" min="100" max="10000" step="10" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field screener-field-full">
+                  <label for="fc-dt">Operating ΔT (above 20°C ambient)</label>
+                  <div class="input-with-unit">
+                    <input id="fc-dt" name="deltaTC" type="number" min="1" max="150" step="1" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">°C</span>
+                  </div>
+                </div>
               </div>
-              <div class="screener-field">
-                <label for="fc-width">Sheet Width W (mm)</label>
-                <input id="fc-width" name="widthMm" type="number" min="100" max="10000" step="10" inputmode="decimal" required>
-              </div>
-              <div class="screener-field">
-                <label for="fc-thickness">Sheet Thickness s (mm)</label>
-                <input id="fc-thickness" name="thicknessMm" type="number" min="1" max="60" step="1" inputmode="decimal" required>
-              </div>
-              <div class="screener-field">
-                <label for="fc-qty">Sheet Quantity (pcs)</label>
-                <input id="fc-qty" name="quantity" type="number" min="1" max="5000" step="1" inputmode="numeric" required>
-              </div>
-              <div class="screener-field screener-field-full">
-                <label for="fc-dt">Operating Temperature Delta ΔT (°C, above 20°C ambient)</label>
-                <input id="fc-dt" name="deltaTC" type="number" min="1" max="150" step="1" inputmode="decimal" required>
-              </div>
-            </div>
+            </fieldset>
           </div>
 
           <!-- Mode 2: DVS 2207 Welding & Rod Consumption -->
           <div id="fc-panel-weld" class="screener-tabpanel" role="tabpanel" aria-labelledby="fc-tab-weld" data-fc-panel="weld" hidden>
-            <div class="screener-form-grid">
-              <div class="screener-field screener-field-full">
-                <label for="fc-weld-mat">Base Thermoplastic Material</label>
-                <select id="fc-weld-mat" name="weldMaterial">${materialOptions}</select>
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">01</span> Base Polymer &amp; Joint</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field screener-field-full">
+                  <label for="fc-weld-mat">Base Thermoplastic Material</label>
+                  <select id="fc-weld-mat" name="weldMaterial">${materialOptions}</select>
+                </div>
+                <div class="screener-field screener-field-full">
+                  <label for="fc-joint">DVS 2207 Joint Geometry</label>
+                  <select id="fc-joint" name="jointType">${jointOptions}</select>
+                </div>
               </div>
-              <div class="screener-field">
-                <label for="fc-weld-t">Plate Thickness s (3–30 mm)</label>
-                <input id="fc-weld-t" name="weldThicknessMm" type="number" min="3" max="30" step="1" inputmode="decimal" required>
+            </fieldset>
+
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">02</span> Seam Geometry</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field">
+                  <label for="fc-weld-t">Plate Thickness s</label>
+                  <div class="input-with-unit">
+                    <input id="fc-weld-t" name="weldThicknessMm" type="number" min="3" max="30" step="1" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="fc-weld-len">Total Seam Length</label>
+                  <div class="input-with-unit">
+                    <input id="fc-weld-len" name="weldLengthM" type="number" min="1" max="5000" step="1" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">m</span>
+                  </div>
+                </div>
               </div>
-              <div class="screener-field">
-                <label for="fc-weld-len">Total Weld Seam Length (m)</label>
-                <input id="fc-weld-len" name="weldLengthM" type="number" min="1" max="5000" step="1" inputmode="decimal" required>
-              </div>
-              <div class="screener-field screener-field-full">
-                <label for="fc-joint">DVS 2207 Weld Joint Geometry</label>
-                <select id="fc-joint" name="jointType">${jointOptions}</select>
-              </div>
-            </div>
+            </fieldset>
           </div>
 
           <!-- Mode 3: PP/PVC Duct Velocity & Friction Loss -->
           <div id="fc-panel-duct" class="screener-tabpanel" role="tabpanel" aria-labelledby="fc-tab-duct" data-fc-panel="duct" hidden>
-            <div class="screener-form-grid">
-              <div class="screener-field screener-field-full">
-                <label for="fc-flow">Exhaust Airflow &amp; Unit</label>
-                <div class="screener-input-row">
-                  <input id="fc-flow" name="airflow" type="number" min="100" max="500000" step="100" inputmode="decimal" required>
-                  <select id="fc-unit" name="airflowUnit" aria-label="Airflow unit">
-                    <option value="m3h">m³/h</option>
-                    <option value="cfm">CFM</option>
-                    <option value="cumtrhr">cumtr/hr</option>
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">01</span> Airflow &amp; Duct Geometry</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field screener-field-full">
+                  <label for="fc-flow">Exhaust Airflow &amp; Unit</label>
+                  <div class="screener-input-row">
+                    <input id="fc-flow" name="airflow" type="number" min="100" max="500000" step="100" inputmode="decimal" required>
+                    <select id="fc-unit" name="airflowUnit" aria-label="Airflow unit">
+                      <option value="m3h">m³/h</option>
+                      <option value="cfm">CFM</option>
+                      <option value="cumtrhr">cumtr/hr</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="screener-field screener-field-full">
+                  <label for="fc-shape">Cross-Section Shape</label>
+                  <select id="fc-shape" name="ductShape">
+                    <option value="round">Round Duct (DN150–DN3000)</option>
+                    <option value="rectangular">Rectangular Duct (W × H mm)</option>
                   </select>
                 </div>
+                <div class="screener-field screener-field-full" data-fc-round-fields>
+                  <label for="fc-dn">Nominal Diameter DN</label>
+                  <div class="input-with-unit">
+                    <input id="fc-dn" name="ductDnMm" type="number" min="100" max="3000" step="50" inputmode="numeric" required>
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field" data-fc-rect-fields hidden>
+                  <label for="fc-rw">Width W</label>
+                  <div class="input-with-unit">
+                    <input id="fc-rw" name="rectWidthMm" type="number" min="150" max="3000" step="50" inputmode="numeric">
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field" data-fc-rect-fields hidden>
+                  <label for="fc-rh">Height H</label>
+                  <div class="input-with-unit">
+                    <input id="fc-rh" name="rectHeightMm" type="number" min="150" max="3000" step="50" inputmode="numeric">
+                    <span class="input-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
               </div>
-              <div class="screener-field screener-field-full">
-                <label for="fc-shape">Duct Cross-Section Shape</label>
-                <select id="fc-shape" name="ductShape">
-                  <option value="round">Round Duct (DN150–DN3000)</option>
-                  <option value="rectangular">Rectangular Duct (W × H mm)</option>
-                </select>
+            </fieldset>
+
+            <fieldset class="param-group">
+              <legend class="param-group-title"><span class="mono">02</span> Run Length &amp; Flanges</legend>
+              <div class="screener-form-grid">
+                <div class="screener-field">
+                  <label for="fc-run">Straight Run</label>
+                  <div class="input-with-unit">
+                    <input id="fc-run" name="ductRunM" type="number" min="1" max="500" step="1" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">m</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="fc-flange">Flange Standard</label>
+                  <select id="fc-flange" name="flangeStandard">${flangeOptions}</select>
+                </div>
               </div>
-              <div class="screener-field screener-field-full" data-fc-round-fields>
-                <label for="fc-dn">Round Duct Nominal Diameter DN (mm)</label>
-                <input id="fc-dn" name="ductDnMm" type="number" min="100" max="3000" step="50" inputmode="numeric" required>
-              </div>
-              <div class="screener-field" data-fc-rect-fields hidden>
-                <label for="fc-rw">Rectangular Width W (mm)</label>
-                <input id="fc-rw" name="rectWidthMm" type="number" min="150" max="3000" step="50" inputmode="numeric">
-              </div>
-              <div class="screener-field" data-fc-rect-fields hidden>
-                <label for="fc-rh">Rectangular Height H (mm)</label>
-                <input id="fc-rh" name="rectHeightMm" type="number" min="150" max="3000" step="50" inputmode="numeric">
-              </div>
-              <div class="screener-field">
-                <label for="fc-run">Straight Duct Run (m)</label>
-                <input id="fc-run" name="ductRunM" type="number" min="1" max="500" step="1" inputmode="decimal" required>
-              </div>
-              <div class="screener-field">
-                <label for="fc-flange">Flange Drilling Standard</label>
-                <select id="fc-flange" name="flangeStandard">${flangeOptions}</select>
-              </div>
-            </div>
+            </fieldset>
           </div>
 
-          <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
-            <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">Basis: DVS 2207 · CLTE · Darcy-Weisbach</span>
-            <button type="button" class="btn btn-sm" id="fc-reset-btn">Reset Defaults</button>
-          </div>
+          <p class="rail-basis-note">Basis: <span class="mono">DVS 2207 &middot; DIN 8077 &middot; Darcy-Weisbach</span></p>
         </form>
 
-        <div class="screener-outputs" id="fc-outputs" aria-live="polite">
-          <div class="screener-kpi-grid" id="fc-kpi-grid"></div>
-          <div id="fc-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
-          <div class="screener-alerts" id="fc-alerts"></div>
-          <div class="screener-action-bar">
+        <div class="screener-outputs din-sheet" id="fc-outputs" aria-live="polite">
+          <div class="din-sheet-header">
+            <span class="din-sheet-title">Preliminary Calculation Sheet</span>
+            <span class="mono din-sheet-ref" id="fc-sheet-ref">DVS 2207 &middot; DIN 8077</span>
+          </div>
+          <div class="din-kpi-strip" id="fc-kpi-grid"></div>
+          <div class="din-ledger" id="fc-spec-summary"></div>
+          <div class="din-gates" id="fc-alerts"></div>
+          <div class="screener-action-bar no-print">
             <details class="export-dropdown" id="fc-exports">
-              <summary class="btn btn-sm export-dropdown-summary">Export &amp; Share &#9662;</summary>
+              <summary class="btn btn-sm export-dropdown-summary">Export Spec &#9662;</summary>
               <div class="export-menu" role="group" aria-label="Export fabrication calculations">
                 <button type="button" class="export-menu-item" data-fc-export="markdown">Copy Markdown Brief</button>
                 <button type="button" class="export-menu-item" data-fc-export="csv">Download CSV Spec</button>
@@ -1554,144 +1611,113 @@
       el.hidden = state.ductShape !== "rectangular";
     });
 
+    const sheetRef = mountEl.querySelector("#fc-sheet-ref");
     const kpiGrid = mountEl.querySelector("#fc-kpi-grid");
     const specSummary = mountEl.querySelector("#fc-spec-summary");
     const alertsBox = mountEl.querySelector("#fc-alerts");
     const handoffBox = mountEl.querySelector("#fc-handoff");
 
+    if (sheetRef) {
+      sheetRef.textContent =
+        state.tab === "sheet"
+          ? `${mat.code} · DIN 8077 / ISO 11359`
+          : state.tab === "weld"
+          ? `${mat.code} · DVS 2207-3 / 2207-4`
+          : `${active.flangeMeta.shortLabel} · Darcy-Weisbach`;
+    }
+
     if (kpiGrid) {
       if (state.tab === "sheet") {
-        const thermalBadge =
+        const thermalStatus =
           active.estOperatingTempC > mat.maxContinuousTempC
-            ? `<span class="badge badge-danger" style="margin-left:0.35rem;">OVER LIMIT</span>`
+            ? `<span class="status-inline status-danger"><span class="status-dot" aria-hidden="true"></span>OVER LIMIT</span>`
             : active.estOperatingTempC > mat.recommendedScrubberTempC
-            ? `<span class="badge badge-warn" style="margin-left:0.35rem;">DERATE</span>`
-            : `<span class="badge badge-ok" style="margin-left:0.35rem;">OK</span>`;
+            ? `<span class="status-inline status-warn"><span class="status-dot" aria-hidden="true"></span>DERATE</span>`
+            : `<span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>PASS</span>`;
 
         kpiGrid.innerHTML = `
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Total Sheet Mass (${escapeHtml(mat.code)})</span>
-            <span class="screener-kpi-val">${escapeHtml(formatNumber(active.totalMassKg, 1))} kg</span>
-            <span class="screener-kpi-sub">${escapeHtml(formatNumber(active.totalMassLb, 1))} lb · ${escapeHtml(
-          active.singleMassKg.toFixed(2)
-        )} kg/sheet · ${escapeHtml(active.totalAreaM2.toFixed(2))} m² total</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Total Sheet Mass (${escapeHtml(mat.code)})</span>
+            <span class="din-kpi-val">${escapeHtml(formatNumber(active.totalMassKg, 1))} kg</span>
+            <span class="din-kpi-sub">${escapeHtml(formatNumber(active.totalMassLb, 1))} lb &middot; ${escapeHtml(active.singleMassKg.toFixed(2))} kg/pc</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Linear Thermal Expansion (ΔL = L·α·ΔT)</span>
-            <span class="screener-kpi-val">${escapeHtml(active.deltaLMm.toFixed(2))} mm (${escapeHtml(
-          active.deltaLIn.toFixed(2)
-        )} in)</span>
-            <span class="screener-kpi-sub">${escapeHtml(active.deltaLPer10mMm.toFixed(1))} mm per 10 m run · α = ${escapeHtml(
-          String(mat.clteMmPerMK)
-        )} mm/m·K</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Linear Thermal Expansion (ΔL)</span>
+            <span class="din-kpi-val">${escapeHtml(active.deltaLMm.toFixed(2))} mm</span>
+            <span class="din-kpi-sub">${escapeHtml(active.deltaLIn.toFixed(2))} in &middot; ${escapeHtml(active.deltaLPer10mMm.toFixed(1))} mm / 10 m</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Expansion-Joint Spacing Advisory</span>
-            <span class="screener-kpi-val">Every ~${escapeHtml(active.recommendedJointSpacingM.toFixed(1))} m</span>
-            <span class="screener-kpi-sub">Keeps axial stroke &le;25 mm per EPDM/PTFE compensator or thermal offset loop</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Expansion-Joint Spacing</span>
+            <span class="din-kpi-val">~${escapeHtml(active.recommendedJointSpacingM.toFixed(1))} m</span>
+            <span class="din-kpi-sub">Caps axial stroke &le;25 mm</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Flame &amp; Thermal Rating ${thermalBadge}</span>
-            <span class="screener-kpi-val">${escapeHtml(mat.flameRating)}</span>
-            <span class="screener-kpi-sub">Est. peak ${escapeHtml(
-              formatNumber(active.estOperatingTempC, 0)
-            )}°C vs max ${escapeHtml(String(mat.maxContinuousTempC))}°C (scrubber &le;${escapeHtml(
-          String(mat.recommendedScrubberTempC)
-        )}°C)</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Thermal Ceiling</span>
+            <span class="din-kpi-val">${escapeHtml(formatNumber(active.estOperatingTempC, 0))} °C</span>
+            <span class="din-kpi-sub">${thermalStatus} (max ${escapeHtml(String(mat.maxContinuousTempC))} °C)</span>
           </div>
         `;
       } else if (state.tab === "weld") {
+        const rodStatus = active.isThermosetFrp
+          ? `<span class="status-inline status-warn"><span class="status-dot" aria-hidden="true"></span>FRP LAYUP</span>`
+          : `<span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>DVS 2207</span>`;
+
         kpiGrid.innerHTML = `
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Est. Welding Rod Mass (incl. 15% waste)</span>
-            <span class="screener-kpi-val">${
-              active.isThermosetFrp
-                ? "N/A — Thermoset FRP"
-                : `${escapeHtml(active.grossRodKg.toFixed(2))} kg (${escapeHtml(
-                    active.grossRodLb.toFixed(2)
-                  )} lb)`
-            }</span>
-            <span class="screener-kpi-sub">${
-              active.isThermosetFrp
-                ? "Use resin + glass-mat secondary lay-up"
-                : `${escapeHtml(active.rodKgPerM.toFixed(3))} kg/m gross · ${escapeHtml(
-                    active.netRodKg.toFixed(2)
-                  )} kg net fill`
-            }</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Gross Welding Rod (+15%)</span>
+            <span class="din-kpi-val">${active.isThermosetFrp ? "N/A (FRP)" : `${escapeHtml(active.grossRodKg.toFixed(2))} kg`}</span>
+            <span class="din-kpi-sub">${active.isThermosetFrp ? "Secondary resin lay-up" : `${escapeHtml(active.grossRodLb.toFixed(2))} lb &middot; ${escapeHtml(active.rodKgPerM.toFixed(3))} kg/m`}</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">DVS 2207 Temperature Band (${escapeHtml(mat.code)})</span>
-            <span class="screener-kpi-val">${escapeHtml(mat.extrusionWeldTempC)}</span>
-            <span class="screener-kpi-sub">Hot-gas (WF): ${escapeHtml(
-              mat.hotGasWeldTempC
-            )} · Weld factor f<sub>s</sub> = ${escapeHtml(String(mat.weldFactorFs ?? "See DVS 2207"))}</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">DVS 2207 Temperature Band</span>
+            <span class="din-kpi-val">${escapeHtml(mat.extrusionWeldTempC)}</span>
+            <span class="din-kpi-sub">Hot-gas WF: ${escapeHtml(mat.hotGasWeldTempC)}</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Recommended Welding Process</span>
-            <span class="screener-kpi-val" style="font-size:0.9rem;">${escapeHtml(
-              active.recommendedMethod
-            )}</span>
-            <span class="screener-kpi-sub">${escapeHtml(active.rodSpec)}</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Weld Factor f<sub>s</sub></span>
+            <span class="din-kpi-val">${escapeHtml(String(mat.weldFactorFs ?? "Layup"))}</span>
+            <span class="din-kpi-sub">${rodStatus}</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Joint Geometry Basis</span>
-            <span class="screener-kpi-val">${escapeHtml(active.joint.shortLabel)} · ${escapeHtml(
-          String(active.thicknessMm)
-        )} mm</span>
-            <span class="screener-kpi-sub">${escapeHtml(active.joint.geometryNote)}</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Joint Bevel Geometry</span>
+            <span class="din-kpi-val">${escapeHtml(active.joint.shortLabel)}</span>
+            <span class="din-kpi-sub">Plate s = ${escapeHtml(String(active.thicknessMm))} mm</span>
           </div>
         `;
       } else {
-        const velBadge =
+        const velStatus =
           active.velocityMs > 16
-            ? `<span class="badge badge-danger" style="margin-left:0.35rem;">HIGH &gt;16 m/s</span>`
+            ? `<span class="status-inline status-danger"><span class="status-dot" aria-hidden="true"></span>HIGH &gt;16 m/s</span>`
             : active.velocityMs < 7
-            ? `<span class="badge badge-warn" style="margin-left:0.35rem;">LOW &lt;7 m/s</span>`
-            : `<span class="badge badge-ok" style="margin-left:0.35rem;">OPTIMAL 7–16</span>`;
+            ? `<span class="status-inline status-warn"><span class="status-dot" aria-hidden="true"></span>LOW &lt;7 m/s</span>`
+            : `<span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span>OPTIMAL</span>`;
+        const shipStatusClass =
+          active.shippingBadgeClass === "badge-danger"
+            ? "status-danger"
+            : active.shippingBadgeClass === "badge-warn"
+            ? "status-warn"
+            : "status-ok";
 
         kpiGrid.innerHTML = `
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Normalized Airflow &amp; Duct Size</span>
-            <span class="screener-kpi-val">${escapeHtml(formatNumber(active.flowM3h, 0))} m³/h</span>
-            <span class="screener-kpi-sub">${escapeHtml(formatNumber(active.flowCfm, 0))} CFM · ${escapeHtml(
-          active.sizeLabel
-        )}</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Normalized Airflow</span>
+            <span class="din-kpi-val">${escapeHtml(formatNumber(active.flowM3h, 0))} m³/h</span>
+            <span class="din-kpi-sub">${escapeHtml(formatNumber(active.flowCfm, 0))} CFM &middot; ${escapeHtml(active.sizeLabel)}</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Duct Velocity ${velBadge}</span>
-            <span class="screener-kpi-val">${escapeHtml(active.velocityMs.toFixed(2))} m/s</span>
-            <span class="screener-kpi-sub">${escapeHtml(
-              formatNumber(active.velocityFpm, 0)
-            )} FPM · Optimal 8–12 m/s (~DN${escapeHtml(formatNumber(active.idealDiaMm, 0))})</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Transport Velocity</span>
+            <span class="din-kpi-val">${escapeHtml(active.velocityMs.toFixed(2))} m/s</span>
+            <span class="din-kpi-sub">${velStatus} (${escapeHtml(formatNumber(active.velocityFpm, 0))} FPM)</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">Darcy-Weisbach Friction Loss</span>
-            <span class="screener-kpi-val">${escapeHtml(active.dpPerMeterPa.toFixed(2))} Pa/m (${escapeHtml(
-          active.dpPerMeterMmWc.toFixed(2)
-        )} mm WC/m)</span>
-            <span class="screener-kpi-sub">${escapeHtml(
-              String(state.ductRunM)
-            )} m straight run: <strong>${escapeHtml(
-          formatNumber(active.totalDpPa, 0)
-        )} Pa</strong> (${escapeHtml(active.totalDpMmWc.toFixed(1))} mm WC / ${escapeHtml(
-          active.totalDpInWg.toFixed(2)
-        )} in. WG)</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">Darcy-Weisbach Friction Loss</span>
+            <span class="din-kpi-val">${escapeHtml(active.dpPerMeterPa.toFixed(2))} Pa/m</span>
+            <span class="din-kpi-sub">${escapeHtml(String(state.ductRunM))} m run: ${escapeHtml(formatNumber(active.totalDpPa, 0))} Pa</span>
           </div>
-
-          <div class="screener-kpi-card">
-            <span class="screener-kpi-label">40HQ Container Nesting &amp; Logistics</span>
-            <span class="screener-kpi-val"><span class="badge ${escapeHtml(
-              active.shippingBadgeClass
-            )}">${escapeHtml(active.shippingHeadline)}</span></span>
-            <span class="screener-kpi-sub">${escapeHtml(active.shippingDetail)}</span>
+          <div class="din-kpi-cell">
+            <span class="din-kpi-label">40HQ Logistics Envelope</span>
+            <span class="din-kpi-val din-kpi-val-sm"><span class="status-inline ${shipStatusClass}"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(active.shippingHeadline)}</span></span>
+            <span class="din-kpi-sub">Ideal DN: ~DN${escapeHtml(formatNumber(active.idealDiaMm, 0))}</span>
           </div>
         `;
       }
@@ -1700,45 +1726,42 @@
     if (specSummary) {
       if (state.tab === "sheet") {
         specSummary.innerHTML = `
-          <span class="callout-title">Material Verification &amp; Corrosion Boundary — ${escapeHtml(
-            mat.code
-          )}</span>
-          <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-            <strong>Key Limitation:</strong> ${escapeHtml(mat.keyLimitation || "Verify chemical & thermal stress limits.")}<br>
-            <strong>Typical Full-Line Uses:</strong> ${escapeHtml(mat.typicalEquipment || "Scrubbers, tanks, hoods, ducts, fans")}
-          </p>
-          <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;">
-            <strong>Chemical Corrosion Verification (143 Chemicals × 8 Materials):</strong>
-            Cross-check fluid concentration &amp; temperature compatibility in
-            <a href="${escapeHtml(
-              mat.chemResistDbRef || CHEMRESIST_DB_URL
-            )}" target="_blank" rel="noopener noreferrer">OpenAbatement/chemresist-db</a> before locking resin selection.
-          </p>
+          <table class="din-ledger-table">
+            <thead><tr><th>Parameter</th><th class="col-num">Calculated Value</th><th>Code / Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Total Plate Area &amp; Density</td><td data-num>${escapeHtml(active.totalAreaM2.toFixed(2))} m² &middot; ${escapeHtml(String(mat.densityGcm3))} g/cm³</td><td>DIN 8077 / ISO 1183</td></tr>
+              <tr><td>CLTE Coefficient (&alpha;)</td><td data-num>${escapeHtml(String(mat.clteMmPerMK))} mm/m·K</td><td>ISO 11359-2</td></tr>
+              <tr><td>Flame &amp; Cleanroom Rating</td><td data-num>${escapeHtml(mat.flameRating)}</td><td>UL94 / DIN 4102 / FM 4910</td></tr>
+              <tr><td>Scrubber Wet Service Limit</td><td data-num>&le; ${escapeHtml(String(mat.recommendedScrubberTempC))} °C</td><td>Continuous wet structural duty</td></tr>
+              <tr><td>Key Engineering Limitation</td><td colspan="2">${escapeHtml(mat.keyLimitation || "Verify chemical & thermal stress limits.")} <a href="${escapeHtml(mat.chemResistDbRef || CHEMRESIST_DB_URL)}" target="_blank" rel="noopener noreferrer">ChemResistDB &rarr;</a></td></tr>
+            </tbody>
+          </table>
         `;
       } else if (state.tab === "weld") {
         specSummary.innerHTML = `
-          <span class="callout-title">DVS 2207 &amp; 25 kV Spark-Test QA Checklist — ${escapeHtml(
-            mat.code
-          )}</span>
-          <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-            <strong>Spark / Leak QA Gate:</strong> ${escapeHtml(active.sparkTestQa)}
-          </p>
-          <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;">
-            <strong>Mandatory Shop Checks:</strong> Verify matching virgin resin MFR batch certificate (ΔMFR &le; 0.3 g/10 min) for plate &amp; rod, scrape oxide layer immediately before welding, record extrusion preheat/mass temperatures, and hold 24h hydrostatic FAT.
-          </p>
+          <table class="din-ledger-table">
+            <thead><tr><th>Parameter</th><th class="col-num">Specification</th><th>Code / Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Recommended Process</td><td data-num>${escapeHtml(active.recommendedMethod)}</td><td>DVS 2207-3 / 2207-4</td></tr>
+              <tr><td>Welding Rod Spec &amp; Net Fill</td><td data-num>${active.isThermosetFrp ? "Secondary lay-up" : `${escapeHtml(active.netRodKg.toFixed(2))} kg net`}</td><td>${escapeHtml(active.rodSpec)}</td></tr>
+              <tr><td>Joint Groove Preparation</td><td colspan="2">${escapeHtml(active.joint.geometryNote)}</td></tr>
+              <tr><td>Spark / Leak QA Gate</td><td colspan="2">${escapeHtml(active.sparkTestQa)}</td></tr>
+              <tr><td>Mandatory Shop Controls</td><td colspan="2">Matched virgin MFR (&Delta;MFR &le; 0.3 g/10 min), oxide scraping &lt;30 min, 24h hydrostatic FAT</td></tr>
+            </tbody>
+          </table>
         `;
       } else {
         specSummary.innerHTML = `
-          <span class="callout-title">Flange Drilling &amp; Fabrication Breakpoint (${escapeHtml(
-            active.flangeMeta.shortLabel
-          )})</span>
-          <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-            <strong>Matched Flange:</strong> ${escapeHtml(active.flangeSpecText)}<br>
-            <strong>XICHENG Fabrication Method:</strong> ${escapeHtml(active.fabricationMethod)}
-          </p>
-          <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;">
-            <strong>Note:</strong> Straight-run friction loss excludes elbows, transitions, motorized dampers, and hood entry losses (add ~30–60% fitting allowance before sizing FRP blower static pressure).
-          </p>
+          <table class="din-ledger-table">
+            <thead><tr><th>Parameter</th><th class="col-num">Calculated Value</th><th>Code / Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Friction Loss (Metric / Imperial)</td><td data-num>${escapeHtml(active.dpPerMeterMmWc.toFixed(2))} mm WC/m</td><td>Total: ${escapeHtml(active.totalDpMmWc.toFixed(1))} mm WC / ${escapeHtml(active.totalDpInWg.toFixed(2))} in. WG</td></tr>
+              <tr><td>Matched Flange (${escapeHtml(active.flangeMeta.shortLabel)})</td><td colspan="2">${escapeHtml(active.flangeSpecText)}</td></tr>
+              <tr><td>Fabrication Breakpoint</td><td colspan="2">${escapeHtml(active.fabricationMethod)}</td></tr>
+              <tr><td>40HQ Shipping Guidance</td><td colspan="2">${escapeHtml(active.shippingDetail)}</td></tr>
+              <tr><td>System Fitting Allowance</td><td colspan="2">Straight-run loss only; add 30–60% fitting &Delta;P before sizing centrifugal blower</td></tr>
+            </tbody>
+          </table>
         `;
       }
     }
@@ -1746,26 +1769,24 @@
     if (alertsBox) {
       if (!active.alerts.length) {
         alertsBox.innerHTML = `
-          <div class="callout callout-ok">
-            <span class="callout-title">Screening Clear — Within Conservative Engineering Envelope</span>
-            <p style="font-size: 0.875rem;">No thermal, welding-geometry, velocity, or containerization red flags triggered for these inputs. Verify chemical compatibility in <a href="${escapeHtml(
-              CHEMRESIST_DB_URL
-            )}" target="_blank" rel="noopener noreferrer">ChemResistDB</a> and confirm project-specific structural loads per DVS 2205 / DVS 2207.</p>
+          <div class="din-gate-row din-gate-ok">
+            <span class="status-inline status-ok"><span class="status-dot" aria-hidden="true"></span><strong>Screening Clear</strong></span>
+            <span>All parameters sit within conservative DVS 2207 / DIN limits. Confirm reagent compatibility in <a href="${escapeHtml(CHEMRESIST_DB_URL)}" target="_blank" rel="noopener noreferrer">ChemResistDB</a>.</span>
           </div>
         `;
       } else {
         alertsBox.innerHTML = active.alerts
           .map((alert) => {
-            const cls =
+            const sev =
               alert.severity === "danger"
-                ? "callout-danger"
+                ? { row: "din-gate-danger", dot: "status-danger" }
                 : alert.severity === "warn"
-                ? "callout-warn"
-                : "callout-info";
+                ? { row: "din-gate-warn", dot: "status-warn" }
+                : { row: "din-gate-info", dot: "status-info" };
             return `
-              <div class="callout ${cls}">
-                <span class="callout-title">${escapeHtml(alert.title)}</span>
-                <p style="font-size: 0.875rem;">${escapeHtml(alert.detail)}</p>
+              <div class="din-gate-row ${sev.row}">
+                <span class="status-inline ${sev.dot}"><span class="status-dot" aria-hidden="true"></span><strong>${escapeHtml(alert.title)}</strong></span>
+                <span>${escapeHtml(alert.detail)}</span>
               </div>
             `;
           })
@@ -1780,21 +1801,20 @@
       );
       const compactFullLink =
         mode === "compact"
-          ? `<a class="btn btn-sm" href="${escapeHtml(
+          ? `<a class="relay-text-link" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Full Tables &amp; Flanges &rarr;</a>`
+            )}">Full Standards &amp; Flanges &rarr;</a>`
           : "";
 
       handoffBox.innerHTML = `
         <div class="screener-handoff-copy">
-          <strong>Need stamped DVS 2207 drawings or container-bundled BOQ?</strong>
-          <span>Transfers your calculated duty parameters directly into the XICHENG engineering RFQ form on <code>${escapeHtml(domainLabel)}</code>.</span>
+          <span>Transfers your calculated duty parameters directly into the XICHENG engineering RFQ form on <strong>${escapeHtml(domainLabel)}</strong>.</span>
         </div>
         <div class="screener-handoff-cta">
           ${compactFullLink}
           <a class="btn btn-primary" href="${escapeHtml(
             rfqHandoffUrl
-          )}" target="_blank" rel="noopener">Request Flagship Quote &rarr; ${escapeHtml(domainLabel)}</a>
+          )}" target="_blank" rel="noopener">Request Engineering Review &rarr;</a>
         </div>
       `;
     }
@@ -2436,15 +2456,13 @@
   // =========================================================================
 
   function initPrintButtons() {
-    const btns = document.querySelectorAll("[data-print-page]");
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        try {
-          window.print();
-        } catch {
-          // Ignore print errors
-        }
-      });
+    document.addEventListener("click", (evt) => {
+      if (!evt.target || !evt.target.closest("[data-print-page]")) return;
+      try {
+        window.print();
+      } catch {
+        // Ignore print errors
+      }
     });
   }
 

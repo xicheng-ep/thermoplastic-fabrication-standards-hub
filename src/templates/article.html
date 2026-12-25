@@ -2,21 +2,20 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
+        <span class="section-eyebrow">{{ARTICLE_CATEGORY}}</span>
         <h1>{{ARTICLE_TITLE}}</h1>
-        <p class="subhero-answer">{{ARTICLE_SUBTITLE}}</p>
         <div class="doc-meta-strip">
-          <span>Published: <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
-          <span>Updated: <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
-          <span>Read Time: <strong>{{ARTICLE_READING_TIME}}</strong></span>
-          <span>Doc ID: <code class="code-dark">{{ARTICLE_SLUG}}</code></span>
+          <span>Published <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
+          <span>Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
+          <span>{{ARTICLE_READING_TIME}}</span>
+          <span class="mono">{{ARTICLE_SLUG}}</span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-hero-primary" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Fabrication Calculator</a>
-        <details class="cite-popover cite-popover-dark">
-          <summary class="btn btn-sm btn-hero-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+        <a class="btn btn-primary btn-sm" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Fabrication Calculator</a>
+        <details class="cite-popover">
+          <summary class="btn btn-sm btn-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-menu" role="group" aria-label="Copy article citation or export">
             <span class="cite-menu-heading">Copy Article Citation</span>
             <div class="cite-btn-row">
@@ -27,7 +26,7 @@
             </div>
             <hr class="cite-menu-divider">
             <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
-            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
       </div>
@@ -38,19 +37,17 @@
 <div class="container article-shell">
   <div class="article-layout">
     <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
+      <p class="article-subtitle">{{ARTICLE_SUBTITLE}}</p>
+
       <section class="geo-answer-box" aria-label="Direct technical answer">
-        <div class="geo-answer-label">
-          <span>Direct Technical Answer</span>
-          <span class="badge badge-info">Fabrication Reference</span>
-        </div>
-        <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        <div class="badge-list" style="margin-top:0.85rem;">
+        <p class="geo-answer-text"><strong>Direct Technical Answer:</strong> {{DIRECT_ANSWER_TEXT}}</p>
+        <div class="standards-inline-wrap">
           {{STANDARDS_CITED_BADGES_HTML}}
         </div>
       </section>
 
-      <section class="callout callout-info" aria-label="Key engineering takeaways">
-        <span class="callout-title">Key Engineering Takeaways</span>
+      <section class="takeaways-block" aria-label="Key engineering takeaways">
+        <h2 class="takeaways-heading">Key Engineering Takeaways</h2>
         <div class="takeaways-slot">
           {{KEY_TAKEAWAYS_HTML}}
         </div>
@@ -64,57 +61,57 @@
         {{ARTICLE_BODY_HTML}}
       </div>
 
-      <aside class="screener-handoff article-handoff" aria-label="Full-line OEM fabrication review handoff">
+      <aside class="article-handoff" aria-label="Full-line OEM fabrication review handoff">
         <div class="screener-handoff-copy">
           <strong>Need Stamped Fabrication Drawings, DVS 2207 WPS, or Full-Line BOQ Sizing?</strong>
           <span>
-            Run preliminary sheet expansion, welding rod, or duct velocity checks in our
+            Screen plate expansion, welding rod mass, or duct velocity in our
             <a href="{{BASE_PATH}}/standards/#geo-fabrication-screener">3-Mode Fabrication Calculator</a>,
-            or submit your BOQ/drawings for direct OEM engineering review.
+            or submit drawings directly for OEM engineering review.
           </span>
         </div>
         <div class="screener-handoff-cta">
           <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
-            Request Flagship Quote &rarr;
+            Request Engineering Review &rarr;
           </a>
         </div>
       </aside>
     </article>
 
     <aside class="doc-sidebar" aria-label="Document navigation and control panel">
-      <div class="sidebar-card">
+      <div class="sidebar-group">
         <p class="sidebar-title">On This Page</p>
         <nav class="toc-nav" aria-label="Table of contents">
           {{TOC_HTML}}
         </nav>
       </div>
 
-      <div class="sidebar-card">
+      <div class="sidebar-group">
         <p class="sidebar-title">Data &amp; AI Companion</p>
-        <ul class="toc-list mono" style="font-size:0.78rem;">
+        <ul class="toc-list mono">
           <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a></li>
-          <li><a href="{{BASE_PATH}}/standards/#geo-fabrication-screener">3-Mode Fabrication Calculator</a></li>
-          <li><a href="{{BASE_PATH}}/api/materials.json">materials.json API</a></li>
-          <li><a href="{{BASE_PATH}}/api/standards.json">standards.json API</a></li>
-          <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Dataset</a></li>
-          <li><a href="{{BASE_PATH}}/llms.txt">Registry llms.txt</a></li>
+          <li><a href="{{BASE_PATH}}/standards/#geo-fabrication-screener">3-Mode Calculator</a></li>
+          <li><a href="{{BASE_PATH}}/api/materials.json">materials.json</a></li>
+          <li><a href="{{BASE_PATH}}/api/standards.json">standards.json</a></li>
+          <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv</a></li>
+          <li><a href="{{BASE_PATH}}/llms.txt">llms.txt</a></li>
         </ul>
       </div>
 
-      <div class="sidebar-card">
+      <div class="sidebar-group">
         <p class="sidebar-title">Document Control</p>
-        <dl class="geo-meta-dl" style="grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;">
+        <dl class="sidebar-dl">
           <div>
             <dt>Document Slug</dt>
-            <dd>{{ARTICLE_SLUG}}</dd>
+            <dd class="mono">{{ARTICLE_SLUG}}</dd>
           </div>
           <div>
             <dt>Last Modified</dt>
-            <dd><time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></dd>
+            <dd class="mono"><time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></dd>
           </div>
           <div>
             <dt>Canonical URL</dt>
-            <dd style="word-break:break-all;font-size:0.74rem;font-weight:500;">{{CANONICAL_URL}}</dd>
+            <dd class="mono sidebar-url">{{CANONICAL_URL}}</dd>
           </div>
         </dl>
       </div>
@@ -122,16 +119,16 @@
   </div>
 </div>
 
-<section class="section section-surface" aria-labelledby="related-articles-heading">
+<section class="section section-stone" aria-labelledby="related-articles-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Continue Reading</span>
+        <span class="section-eyebrow">Continue Reading</span>
         <h2 id="related-articles-heading">Related Thermoplastic Engineering Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/#engineering-guides">All Guides &rarr;</a>
+      <a class="section-link" href="{{BASE_PATH}}/#engineering-guides">All Guides &rarr;</a>
     </div>
-    <div class="card-grid-2">
+    <div class="swiss-grid-2">
       {{RELATED_ARTICLES_HTML}}
     </div>
   </div>

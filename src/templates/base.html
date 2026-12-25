@@ -9,6 +9,7 @@
   <meta name="robots" content="{{ROBOTS_META}}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
+  <link rel="preload" href="{{BASE_PATH}}/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/webp" href="{{BASE_PATH}}/assets/media/xicheng-logo.webp">
   <link rel="canonical" href="{{CANONICAL_URL}}">
   <link rel="alternate" type="text/markdown" title="Markdown version for AI agents and engineering tools" href="{{MARKDOWN_ALT_URL}}">
@@ -28,7 +29,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-secondary: {{ACCENT_SECONDARY}}; }</style>
+  <style>:root { --brand-primary: {{ACCENT_COLOR}}; --brand-hover: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}">
@@ -37,7 +38,8 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
-        <span class="brand-mark brand-mark-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async" fetchpriority="high"></span>
+        <span class="brand-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async" fetchpriority="high"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">XICHENG EP</span>
           <span class="brand-sub">Fabrication Standards</span>
@@ -81,33 +83,32 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-brand-lockup">
-            <span class="footer-logo-badge"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="30" height="30" decoding="async"></span>
+            <span class="footer-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async"></span>
+            <span class="footer-brand-divider" aria-hidden="true"></span>
             <span class="footer-brand-name">{{PARENT_ORG_NAME}}</span>
           </div>
-          <p class="footer-heading">Technical Registry &amp; Attribution</p>
           <p class="footer-desc">
-            <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
-            (Flagship engineering portal of <strong>{{PARENT_ORG_NAME}}</strong>).
-            Published as an open-access thermoplastic fabrication reference under
+            <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>.
+            Open-access thermoplastic fabrication reference under
             <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
           <p class="footer-notice">
-            Notice: Material properties, DVS 2207 welding ranges, and duct friction calculations are provided for preliminary
-            EPC engineering screening only. Confirm final wall thickness, fire codes, and resin compatibility against project specifications.
+            Material properties, DVS 2207 welding parameters, and duct friction calculations are provided for preliminary
+            EPC engineering screening. Confirm final wall thickness, fire codes, and resin compatibility against project specifications.
           </p>
         </div>
 
         <div>
-          <p class="footer-heading">Machine-Readable Endpoints</p>
+          <p class="footer-heading">Machine-Readable Index</p>
           <ul class="footer-list mono footer-mono-list">
-            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Index)</a></li>
-            <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
+            <li><a href="{{LLMS_TXT_URL}}">llms.txt</a></li>
+            <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
             <li><a href="{{BASE_PATH}}/api/materials.json">api/materials.json</a></li>
             <li><a href="{{BASE_PATH}}/api/benchmarks.csv">api/benchmarks.csv</a></li>
             <li><a href="{{BASE_PATH}}/api/site-manifest.json">api/site-manifest.json</a></li>
             <li><a href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a></li>
-            <li><a href="{{RSS_URL}}">feed.xml (RSS 2.0)</a></li>
+            <li><a href="{{RSS_URL}}">feed.xml</a></li>
             <li><a href="{{BASE_PATH}}/sitemap.xml">sitemap.xml</a></li>
           </ul>
         </div>
@@ -118,7 +119,7 @@
             {{COMPANION_TOOLS_HTML}}
           </ul>
           <p class="footer-repo-link">
-            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+            <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository &rarr;</a>
           </p>
         </div>
 
@@ -132,7 +133,7 @@
 
       <div class="footer-bottom">
         <span>Maintained by {{PUBLISHER_NAME}} &middot; {{PARENT_ORG_NAME}} &middot; License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        <span>Last Updated: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; Mode: {{DEPLOY_MODE}}</span>
+        <span class="mono">Updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; {{DEPLOY_MODE}}</span>
       </div>
     </div>
   </footer>
