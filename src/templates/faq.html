@@ -1,57 +1,49 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">Thermoplastic Fabrication Q&amp;A &amp; Terminology Registry</span>
+        <span class="hero-kicker">Thermoplastic Fabrication Q&amp;A &amp; Terminology</span>
         <h1>{{PAGE_HEADING}}</h1>
+        <p class="subhero-answer">{{DIRECT_ANSWER_TEXT}}</p>
         <div class="doc-meta-strip">
           <span>Indexed Answers: <strong>{{FAQ_COUNT}} Entries</strong></span>
-          <span>Format: <strong>Direct-Answer + DVS/DIN/ANSI/FM Citations + Glossary</strong></span>
+          <span>Citations: <strong>DVS 2207 &middot; DIN &middot; ANSI &middot; UL94 V-0 &middot; FM 4910</strong></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/faqs.json">faqs.json</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json</a>
+        <a class="btn btn-sm btn-hero-primary" href="#glossary">Jump to Glossary &darr;</a>
+        <details class="cite-popover cite-popover-dark">
+          <summary class="btn btn-sm btn-hero-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-menu" role="group" aria-label="Copy FAQ citation or export">
+            <span class="cite-menu-heading">Copy FAQ Citation</span>
+            <div class="cite-btn-row">
+              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+            </div>
+            <hr class="cite-menu-divider">
+            <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
+            <a class="cite-menu-link" href="{{BASE_PATH}}/api/faqs.json">Raw faqs.json API &rarr;</a>
+            <a class="cite-menu-link" href="{{BASE_PATH}}/api/glossary.json">Raw glossary.json API &rarr;</a>
+            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+          </div>
+        </details>
+        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;">
-  <section class="geo-answer-box" aria-label="Direct FAQ registry summary">
-    <div class="geo-answer-label">
-      <span>Direct Engineering Summary</span>
-      <span class="badge badge-info">{{FAQ_COUNT}} Verified Q&amp;As</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-  </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite FAQ:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
-</div>
-
-<section class="section" aria-labelledby="faq-registry-heading">
+<section class="section section-compact-top" aria-labelledby="faq-registry-heading">
   <div class="container">
     <div class="section-header">
       <div>
         <span class="section-kicker">Searchable Engineering Q&amp;A</span>
         <h2 id="faq-registry-heading">Frequently Asked Thermoplastic Fabrication &amp; Duct Questions</h2>
       </div>
-      <span class="mono" style="font-size:0.82rem;color:var(--ink-muted);" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
+      <span class="mono table-count-label" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
     </div>
 
     <div class="faq-controls no-print">

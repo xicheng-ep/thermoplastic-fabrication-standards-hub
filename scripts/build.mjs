@@ -1039,9 +1039,9 @@ function buildCompanionToolsListHtml(config) {
   return (config.companionTools || [])
     .map(
       (tool) =>
-        `<li><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a> <span class="muted">(${escapeHtml(
+        `<li><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a> <span class="footer-meta">&mdash; ${escapeHtml(
           tool.role
-        )})</span></li>`
+        )}</span></li>`
     )
     .join('\n');
 }
@@ -1049,13 +1049,13 @@ function buildCompanionToolsListHtml(config) {
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
     .map(
-      (tool) => `<article class="card">
+      (tool) => `<article class="card card-is-linked">
   <div class="card-meta"><span class="badge badge-info">${escapeHtml(tool.role)}</span><span>Open Source</span></div>
-  <h3 class="card-title"><a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(tool.url)}" rel="noopener noreferrer">${escapeHtml(tool.name)}</a></h3>
   <p class="card-excerpt">${escapeHtml(tool.description)}</p>
-  <p style="font-size:0.84rem;color:var(--ink-muted);margin:0;">${escapeHtml(tool.scopeNote)}</p>
+  <p class="card-scope-note">${escapeHtml(tool.scopeNote)}</p>
   <div class="card-footer">
-    <a href="${escapeHtml(tool.url)}" rel="noopener noreferrer">Open Repository &rarr;</a>
+    <span class="card-cta-label">Open Repository &rarr;</span>
   </div>
 </article>`
     )
@@ -1065,9 +1065,9 @@ function buildCompanionToolsCardsHtml(config) {
 function buildStatsSummaryHtml(materialsData, benchmarksData, articles, faqsData) {
   const stats = [
     { value: String(materialsData.materials.length), label: 'Corrosion-Resistant Materials' },
-    { value: `${materialsData.flangeStandards.length} DNs / 3 Stds`, label: 'DIN · ANSI · JIS Flanges' },
+    { value: `${materialsData.flangeStandards.length} DNs · 3 Stds`, label: 'DIN · ANSI · JIS Flanges' },
     { value: String(benchmarksData.benchmarks.length), label: 'Full-Line OEM Benchmarks' },
-    { value: `${articles.length} Guides / ${faqsData.faqs.length} FAQs`, label: 'DVS 2207 & Duct Library' },
+    { value: `${articles.length} Guides · ${faqsData.faqs.length} FAQs`, label: 'DVS 2207 & Duct Library' },
   ];
   return `<div class="kpi-strip">${stats
     .map(
@@ -1077,6 +1077,44 @@ function buildStatsSummaryHtml(materialsData, benchmarksData, articles, faqsData
         )}</span></div>`
     )
     .join('')}</div>`;
+}
+
+function buildMaterialsSummaryTableHtml(materialsData, tableId = 'materials-preview-table') {
+  const rows = materialsData.materials
+    .map((m) => {
+      const isFlameRated = /V-0|B1|4910/i.test(m.flameRating);
+      const flameBadge = isFlameRated
+        ? `<span class="badge badge-ok">${escapeHtml(m.flameRating)}</span>`
+        : escapeHtml(m.flameRating);
+      return `<tr data-material="${escapeHtml(m.code)}">
+  <th scope="row">
+    <strong>${escapeHtml(m.code)}</strong>
+    <div class="cell-sub">${escapeHtml(m.name)}</div>
+  </th>
+  <td data-num>${escapeHtml(m.densityGcm3)} g/cm³</td>
+  <td data-num>${escapeHtml(m.maxContinuousTempC)} °C<div class="cell-sub">Wet: ${escapeHtml(m.recommendedScrubberTempC)} °C</div></td>
+  <td data-num>${escapeHtml(m.clteMmPerMK)} mm/m·K</td>
+  <td>${flameBadge}</td>
+  <td data-num>${escapeHtml(formatTempBand(m.extrusionWeldTempC))}<div class="cell-sub">f<sub>s</sub>: ${m.weldFactorFs !== null ? escapeHtml(m.weldFactorFs) : 'Layup'}</div></td>
+</tr>`;
+    })
+    .join('\n');
+
+  return `<table id="${escapeHtml(tableId)}" class="spec-table materials-table materials-summary-table">
+  <thead>
+    <tr>
+      <th scope="col">Material Code &amp; Resin</th>
+      <th scope="col">Density</th>
+      <th scope="col">Max Temp</th>
+      <th scope="col">CLTE (&alpha;)</th>
+      <th scope="col">Flame Rating</th>
+      <th scope="col">DVS 2207 Weld</th>
+    </tr>
+  </thead>
+  <tbody>
+${rows}
+  </tbody>
+</table>`;
 }
 
 function buildMaterialsMatrixTableHtml(materialsData, tableId = 'materials-matrix-table') {
@@ -1262,22 +1300,71 @@ ${rows}
 </table>`;
 }
 
-function buildArticlesGridHtml(articles, urlHelpers) {
-  return articles
-    .map(
-      (a) => `<article class="card card-is-linked">
+function buildBenchmarksCompactTableHtml(benchmarksData, tableId = 'benchmarks-table') {
+  const rows = benchmarksData.benchmarks
+    .map((b) => {
+      const massNum = parseNumericSafe(b.estimatedMassKg);
+      const massDisplay =
+        massNum !== null ? `${massNum.toLocaleString('en-US')} kg` : String(b.estimatedMassKg || '');
+      const tempDisplay = b.operatingTempC !== '' ? `${b.operatingTempC} °C` : '';
+      const searchCorpus = `${b.id} ${b.title} ${b.category} ${b.materialCode} ${b.governingStandard} ${b.dimensionsSpec} ${b.weldMethodAndQa} ${b.flangeOrMediaSpec} ${b.shippingClass} ${b.keyEngineeringNote}`;
+      return `<tr id="${escapeHtml(b.id)}" data-search="${escapeHtml(searchCorpus)}">
+  <th scope="row">
+    <strong>${escapeHtml(b.title)}</strong>
+    <div class="cell-sub">${escapeHtml(b.category)} · ${escapeHtml(b.governingStandard)}</div>
+  </th>
+  <td><span class="badge badge-info">${escapeHtml(b.materialCode)}</span></td>
+  <td>${escapeHtml(b.dimensionsSpec)}</td>
+  <td data-num>${escapeHtml(tempDisplay)}${tempDisplay && massDisplay ? `<div class="cell-sub">${escapeHtml(massDisplay)}</div>` : escapeHtml(massDisplay)}</td>
+  <td>${escapeHtml(b.weldMethodAndQa)}</td>
+  <td>${escapeHtml(b.shippingClass)}</td>
+</tr>`;
+    })
+    .join('\n');
+
+  return `<table id="${escapeHtml(tableId)}" class="spec-table benchmarks-table benchmarks-compact-table">
+  <thead>
+    <tr>
+      <th scope="col">OEM / Turnkey Package</th>
+      <th scope="col">Material</th>
+      <th scope="col">Envelope &amp; Scope</th>
+      <th scope="col">Temp / Mass</th>
+      <th scope="col">Weld &amp; QA Gate</th>
+      <th scope="col">40HQ Logistics</th>
+    </tr>
+  </thead>
+  <tbody>
+${rows}
+  </tbody>
+</table>`;
+}
+
+function buildArticlesGridHtml(articles, urlHelpers, { includeFaqCompanion = false, faqCount = 18 } = {}) {
+  const cards = articles.map(
+    (a) => `<article class="card card-is-linked">
   <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span><span><time datetime="${escapeHtml(
-        a.dateModified
-      )}">${escapeHtml(a.dateModified)}</time> · ${escapeHtml(a.readingTime)}</span></div>
+      a.dateModified
+    )}">${escapeHtml(a.dateModified)}</time> · ${escapeHtml(a.readingTime)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
   <p class="card-excerpt">${escapeHtml(a.description || a.directAnswer)}</p>
   <div class="card-footer">
-    <span>Read Engineering Guide &rarr;</span>
-    <a class="card-secondary-action badge badge-neutral" href="${escapeHtml(urlHelpers.rel(a.mdRelPath))}" type="text/markdown">.md Twin</a>
+    <span class="card-cta-label">Read Engineering Guide &rarr;</span>
   </div>
 </article>`
-    )
-    .join('\n');
+  );
+
+  if (includeFaqCompanion) {
+    cards.push(`<article class="card card-is-linked card-companion-faq">
+  <div class="card-meta"><span class="badge badge-teal">FAQ &amp; GLOSSARY</span><span>${escapeHtml(String(faqCount))} Verified Q&amp;As</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel('/faq/'))}">Thermoplastic Fabrication Technical FAQ &amp; Glossary</a></h3>
+  <p class="card-excerpt">Direct answers on DVS 2207 extrusion vs. hot-gas welding, UL94 V-0 PPs &amp; FM 4910 PVDF fire codes, DIN/ANSI/JIS flanges, packing Fp, and 25 kV spark QA.</p>
+  <div class="card-footer">
+    <span class="card-cta-label">Explore FAQ &amp; Glossary &rarr;</span>
+  </div>
+</article>`);
+  }
+
+  return cards.join('\n');
 }
 
 function buildFaqHtml(faqsData) {
@@ -1477,24 +1564,51 @@ function buildManufacturingFootprintHtml(config) {
 </div>`;
 }
 
+function buildHomeFootprintStripHtml(config) {
+  const pub = config.publisher;
+  const parent = pub.parentOrganization;
+  const net = parent.manufacturingNetwork || {};
+  const track = parent.trackRecord || {};
+  const bases = (net.majorBases || []).map((b) => b.city).join(' · ');
+  return `<div class="proof-pillars">
+  <div class="proof-pillar">
+    <span class="proof-pillar-kicker">Corporate HQ · Est. ${escapeHtml(parent.established)}</span>
+    <strong class="proof-pillar-val">Guangming, Shenzhen</strong>
+    <p class="proof-pillar-desc">Office, R&amp;D &amp; international sales HQ (not a factory) · <a href="${escapeHtml(parent.url)}" rel="nofollow noopener">plastic-xc.com</a></p>
+  </div>
+  <div class="proof-pillar">
+    <span class="proof-pillar-kicker">China Manufacturing Network</span>
+    <strong class="proof-pillar-val">4 Bases · 30+ Factories</strong>
+    <p class="proof-pillar-desc">${escapeHtml(bases)} &amp; 20+ provinces · Injection molding (&lt;450 mm) &amp; DN3000 CNC welding</p>
+  </div>
+  <div class="proof-pillar">
+    <span class="proof-pillar-kicker">ASEAN Overseas Branches</span>
+    <strong class="proof-pillar-val">2 Vietnam Branches</strong>
+    <p class="proof-pillar-desc">Bac Giang (Noi Hoang Ind. Complex, est. 2023) &amp; Ho Chi Minh City service hub</p>
+  </div>
+  <div class="proof-pillar">
+    <span class="proof-pillar-kicker">Verified Export QA</span>
+    <strong class="proof-pillar-val">${escapeHtml(track.systemsDelivered)} Systems · ${escapeHtml(String(parent.certificationsCount || 11))} Certs</strong>
+    <p class="proof-pillar-desc">${escapeHtml(track.countriesServed)} countries · CE (×4), ISO 9001/14001, 25 kV spark &amp; 24h hydrostatic FAT</p>
+  </div>
+</div>`;
+}
+
 function buildMediaGalleryHtml(config, urlHelpers, { featuredOnly = false } = {}) {
   const allMedia = Array.isArray(config.verifiedMedia) ? config.verifiedMedia : [];
   const items = featuredOnly ? allMedia.filter((m) => m.featuredOnHome) : allMedia;
   if (items.length === 0) return '';
-  const gridClass = featuredOnly ? 'media-gallery-grid media-gallery-preview' : 'media-gallery-grid';
+  const gridClass = featuredOnly ? 'cinema-grid cinema-grid-3' : 'cinema-grid cinema-grid-4';
   const cards = items
-    .map((m) => {
+    .map((m, idx) => {
       const imgSrc = urlHelpers.rel(`/assets/media/${m.filename}`);
-      return `<figure class="media-card" id="${escapeHtml(m.id || slugify(m.filename))}">
-  <div class="media-frame media-thumb">
-    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" loading="lazy" decoding="async">
-  </div>
-  <figcaption class="media-caption">
-    <div class="media-meta media-caption-head">
-      <span class="badge badge-neutral">${escapeHtml(m.categoryLabel || m.category)}</span>
-      <strong class="media-title">${escapeHtml(m.title)}</strong>
-    </div>
-    <p class="media-desc">${escapeHtml(m.caption)}</p>
+      const lazyAttr = featuredOnly || idx < 4 ? '' : ' loading="lazy"';
+      return `<figure class="cinema-card" id="${escapeHtml(m.id || slugify(m.filename))}">
+  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}"${lazyAttr} decoding="async">
+  <span class="cinema-tag">${escapeHtml(m.categoryLabel || m.category)}</span>
+  <figcaption class="cinema-overlay">
+    <strong class="cinema-title">${escapeHtml(m.title)}</strong>
+    <p class="cinema-caption">${escapeHtml(m.caption)}</p>
   </figcaption>
 </figure>`;
     })
@@ -2325,16 +2439,21 @@ async function build() {
   const companionToolsCardsHtml = buildCompanionToolsCardsHtml(config);
   const statsSummaryHtml = buildStatsSummaryHtml(materialsData, benchmarksData, articles, faqsData);
   const materialsMatrixHtml = buildMaterialsMatrixTableHtml(materialsData, 'materials-matrix-table');
-  const materialsPreviewHtml = buildMaterialsMatrixTableHtml(materialsData, 'materials-preview-table');
+  const materialsPreviewHtml = buildMaterialsSummaryTableHtml(materialsData, 'materials-preview-table');
   const materialsDetailCardsHtml = buildMaterialsDetailCardsHtml(materialsData);
   const flangeStandardsTableHtml = buildFlangeStandardsTableHtml(materialsData, 'flange-standards-table');
   const packingMediaTableHtml = buildPackingMediaTableHtml(materialsData, 'packing-media-table');
   const benchmarksTableHtml = buildBenchmarksTableHtml(benchmarksData, 'benchmarks-table');
-  const articlesGridHtml = buildArticlesGridHtml(articles, urlHelpers);
+  const benchmarksCompactTableHtml = buildBenchmarksCompactTableHtml(benchmarksData, 'benchmarks-table');
+  const homeArticlesGridHtml = buildArticlesGridHtml(articles, urlHelpers, {
+    includeFaqCompanion: true,
+    faqCount: faqsData.faqs.length,
+  });
   const { categoryButtons: faqCategoriesHtml, faqItems: faqListHtml } = buildFaqHtml(faqsData);
   const glossaryDlHtml = buildGlossaryDlHtml(glossaryData);
   const apiEndpointsTableHtml = buildApiEndpointsTableHtml(urlHelpers);
   const manufacturingFootprintHtml = buildManufacturingFootprintHtml(config);
+  const homeFootprintStripHtml = buildHomeFootprintStripHtml(config);
   const verifiedMediaGalleryHtml = buildMediaGalleryHtml(config, urlHelpers, { featuredOnly: false });
   const homeMediaPreviewHtml = buildMediaGalleryHtml(config, urlHelpers, { featuredOnly: true });
   const diagramWeldUrl = urlHelpers.rel('/assets/diagrams/dvs2207-weld-joint-geometry.svg');
@@ -2379,7 +2498,8 @@ async function build() {
         SITE_NAME: escapeHtml(config.site.name),
         SITE_SHORT_NAME: escapeHtml(config.site.shortName),
         SITE_TAGLINE: escapeHtml(config.site.tagline),
-        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#1e3a5f'),
+        ACCENT_COLOR: escapeHtml(config.site.theme?.accentColor || '#0f5f73'),
+        ACCENT_SECONDARY: escapeHtml(config.site.theme?.accentSecondary || '#0ea5a4'),
         OG_TYPE: escapeHtml(ogType),
         OG_IMAGE_URL: escapeHtml(ogImageUrl),
         JSON_LD_SCRIPTS: wrapJsonLdScript(jsonLdGraph),
@@ -2440,12 +2560,12 @@ async function build() {
         CANONICAL_URL: escapeHtml(canonicalUrl),
         STATS_SUMMARY_HTML: statsSummaryHtml,
         SCREENER_PREVIEW_FALLBACK_HTML: materialsPreviewHtml,
-        ARTICLES_GRID_HTML: articlesGridHtml,
-        BENCHMARKS_TABLE_HTML: benchmarksTableHtml,
+        ARTICLES_GRID_HTML: homeArticlesGridHtml,
+        BENCHMARKS_TABLE_HTML: benchmarksCompactTableHtml,
         DIAGRAM_WELD_URL: escapeHtml(diagramWeldUrl),
         DIAGRAM_DUCT_URL: escapeHtml(diagramDuctUrl),
         HOME_MEDIA_PREVIEW_HTML: homeMediaPreviewHtml,
-        MANUFACTURING_FOOTPRINT_HTML: manufacturingFootprintHtml,
+        MANUFACTURING_FOOTPRINT_HTML: homeFootprintStripHtml,
         COMPANION_TOOLS_CARDS_HTML: companionToolsCardsHtml,
         API_ENDPOINTS_TABLE_HTML: apiEndpointsTableHtml,
       },
@@ -2580,10 +2700,11 @@ async function build() {
           .map((item) => `<li class="toc-h${item.level}"><a href="#${escapeHtml(item.id)}">${escapeHtml(item.text)}</a></li>`)
           .join('')}</ol>`
       : '';
+    const diagramHeight = a.relatedDiagram && a.relatedDiagram.includes('duct') ? '580' : '600';
     const relatedDiagramHtml = a.relatedDiagram
-      ? `<figure class="figure-diagram">
+      ? `<figure class="figure-diagram figure-diagram-wide">
   <div class="figure-header"><span>Reference Engineering Schematic</span><a href="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}">Open Full SVG &rarr;</a></div>
-  <div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}" alt="${escapeHtml(a.relatedDiagramCaption || a.title)}" loading="lazy"></div>
+  <div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(a.relatedDiagram))}" alt="${escapeHtml(a.relatedDiagramCaption || a.title)}" width="960" height="${diagramHeight}"></div>
   ${a.relatedDiagramCaption ? `<figcaption class="figure-caption">${escapeHtml(a.relatedDiagramCaption)}</figcaption>` : ''}
 </figure>`
       : '';

@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; }</style>
+  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-secondary: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}">
@@ -38,8 +38,8 @@
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
         <span class="brand-mark" aria-hidden="true">DVS</span>
         <span class="brand-text">
-          <span class="brand-name">{{SITE_SHORT_NAME}}</span>
-          <span class="brand-sub">{{SITE_TAGLINE}}</span>
+          <span class="brand-name">XICHENG EP</span>
+          <span class="brand-sub">Fabrication Standards</span>
         </span>
       </a>
 
@@ -50,21 +50,18 @@
       </nav>
 
       <div class="header-actions">
-        <a class="llms-badge" href="{{LLMS_TXT_URL}}" title="Machine-readable AI index (llmstxt.org)">
-          <span class="llms-dot" aria-hidden="true"></span>
-          <span>llms.txt</span>
-          <span class="llms-label-ext">AI Index</span>
-        </a>
+        <a class="btn btn-primary btn-sm header-cta" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Open Calculator</a>
 
         <details class="mobile-nav-details">
-          <summary class="mobile-nav-summary" aria-label="Open navigation menu">Menu</summary>
+          <summary class="mobile-nav-summary" aria-label="Open navigation menu">&#9776; Menu</summary>
           <div class="mobile-nav-panel" role="navigation" aria-label="Mobile navigation">
             <ul class="nav-list">
               {{NAV_LINKS_HTML}}
             </ul>
-            <hr style="margin:0.4rem 0;">
+            <a class="btn btn-primary mobile-drawer-cta" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Launch 3-Mode Calculator</a>
+            <hr class="mobile-drawer-divider">
             <a href="{{LLMS_TXT_URL}}">Machine-Readable llms.txt</a>
-            <a href="{{BASE_PATH}}/llms-full.txt">Full Knowledge Base (llms-full.txt)</a>
+            <a href="{{BASE_PATH}}/llms-full.txt">Full Corpus (llms-full.txt)</a>
             <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
           </div>
         </details>
@@ -81,15 +78,15 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <div>
+        <div class="footer-brand-col">
           <p class="footer-heading">Technical Registry &amp; Attribution</p>
           <p class="footer-desc">
-            <strong>{{SITE_NAME}}</strong> — Maintained by <strong>{{PUBLISHER_NAME}}</strong>
+            <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
             (Flagship engineering portal of <strong>{{PARENT_ORG_NAME}}</strong>).
             Published as an open-access thermoplastic fabrication reference under
             <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
-          <p class="footer-desc" style="font-size:0.8rem;">
+          <p class="footer-notice">
             Notice: Material properties, DVS 2207 welding ranges, and duct friction calculations are provided for preliminary
             EPC engineering screening only. Confirm final wall thickness, fire codes, and resin compatibility against project specifications.
           </p>
@@ -97,7 +94,7 @@
 
         <div>
           <p class="footer-heading">Machine-Readable Endpoints</p>
-          <ul class="footer-list mono" style="font-size:0.8rem;">
+          <ul class="footer-list mono footer-mono-list">
             <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Index)</a></li>
             <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
@@ -115,8 +112,8 @@
           <ul class="footer-list">
             {{COMPANION_TOOLS_HTML}}
           </ul>
-          <p style="margin-top:0.75rem;">
-            <a class="mono" style="font-size:0.8rem;" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+          <p class="footer-repo-link">
+            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
           </p>
         </div>
 
@@ -129,8 +126,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Maintained by {{PUBLISHER_NAME}} · {{PARENT_ORG_NAME}} · License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        <span>Last Updated: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> · Mode: {{DEPLOY_MODE}}</span>
+        <span>Maintained by {{PUBLISHER_NAME}} &middot; {{PARENT_ORG_NAME}} &middot; License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+        <span>Last Updated: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time> &middot; Mode: {{DEPLOY_MODE}}</span>
       </div>
     </div>
   </footer>

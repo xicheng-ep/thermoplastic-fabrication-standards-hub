@@ -1,59 +1,65 @@
-<section class="registry-hero" aria-labelledby="home-hero-title">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <span class="section-kicker">{{HERO_EYEBROW}}</span>
-        <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
-        <p class="section-lead">{{HERO_SUBTITLE}}</p>
+<div class="hero-stage">
+  <section class="hero-cinema" aria-labelledby="home-hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">XICHENG EP &middot; FLAGSHIP FABRICATION STANDARDS</span>
+          <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
 
-        <section class="geo-answer-box" aria-label="Direct engineering summary">
-          <div class="geo-answer-label">
-            <span>Direct Engineering Summary</span>
-            <span class="badge badge-info">DVS 2207 · DIN · FM 4910</span>
+          <section class="geo-answer-box geo-answer-dark" aria-label="Direct engineering summary">
+            <div class="geo-answer-label">
+              <span>Direct Engineering Summary</span>
+              <span class="hero-spec-badge">DVS 2207 &middot; DIN &middot; FM 4910</span>
+            </div>
+            <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+          </section>
+
+          <div class="hero-cta-row no-print">
+            <a class="btn btn-hero-primary" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Launch 3-Mode Calculator</a>
+            <a class="btn btn-hero-ghost" href="#geo-fabrication-screener">Browse Material Matrix</a>
+            <details class="cite-popover cite-popover-dark">
+              <summary class="btn btn-hero-ghost btn-sm cite-popover-summary">Cite &amp; Export &#9662;</summary>
+              <div class="cite-popover-menu" role="group" aria-label="Copy citation or export page">
+                <span class="cite-menu-heading">Copy Citation</span>
+                <div class="cite-btn-row">
+                  <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+                  <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+                  <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+                  <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+                </div>
+                <hr class="cite-menu-divider">
+                <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
+                <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+              </div>
+            </details>
+            <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
           </div>
-          <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        </section>
-
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Launch 3-Mode Fabrication Calculator</a>
-          <a class="btn" href="#engineering-guides">Browse Fabrication Guides</a>
-          <a class="btn btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown (.md)</a>
         </div>
+
+        <aside class="hero-visual" aria-label="In-house thermoplastic extrusion welding workshop proof">
+          <figure class="hero-proof-card">
+            <img src="{{BASE_PATH}}/assets/media/thermoplastic-extrusion-welding-workshop.webp" alt="Workshop fabrication of a ribbed PP-H chemical process vessel showing continuous thermoplastic welding rod spool and reinforced external stiffeners" width="1200" height="900" fetchpriority="high" decoding="async">
+            <span class="cinema-tag">DVS 2207 &middot; EXTRUSION WELDING</span>
+            <figcaption class="cinema-overlay">
+              <strong class="cinema-title">Direct OEM Thermoplastic Fabrication &amp; 25 kV Spark QA</strong>
+              <p class="cinema-caption">CNC plate routing &amp; extrusion welding up to DN3000 mm &middot; Injection-molded fittings &lt;450 mm &middot; 24h hydrostatic FAT</p>
+            </figcaption>
+          </figure>
+          <div class="hero-guardrail-pills" aria-label="Key thermoplastic fabrication guardrails">
+            <span class="guardrail-pill"><strong>MFR Match</strong> &Delta;MFR &le; 0.3 g/10 min</span>
+            <span class="guardrail-pill"><strong>PP-H CLTE</strong> &alpha; = 0.15 mm/m&middot;K</span>
+            <span class="guardrail-pill"><strong>Fire Codes</strong> UL94 V-0 &middot; FM 4910</span>
+          </div>
+        </aside>
       </div>
-
-      <aside class="hero-metrics" aria-label="Registry quantitative coverage">
-        <div class="stats-summary-slot">
-          {{STATS_SUMMARY_HTML}}
-        </div>
-
-        <div class="callout callout-warn" style="margin-top:1rem;margin-bottom:0;">
-          <span class="callout-title">Core Fabrication Guardrails</span>
-          <ul style="margin:0;padding-left:1.15rem;font-size:0.86rem;">
-            <li><strong>DVS 2207 Welding:</strong> Match sheet &amp; rod MFR (&Delta;MFR &le;0.3 g/10 min); bevel 60&deg; V-groove &amp; double-V &ge;15&nbsp;mm; fillet throat <code>a &ge; 0.7s</code>.</li>
-            <li><strong>Thermal Growth:</strong> PP-H expands ~<code>0.15 mm/m&middot;K</code> (12&times; steel) &mdash; install EPDM/PTFE expansion joints &amp; sliding guides.</li>
-            <li><strong>Ducts &amp; Fire Codes:</strong> Keep transport velocity <code>8–12 m/s</code>; use <code>UL94 V-0</code> PPs or <code>FM 4910</code> PVDF in cleanrooms; <code>&lt;450 mm</code> injection-molded fittings.</li>
-          </ul>
-        </div>
-      </aside>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="container" style="padding-top:1.25rem;">
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable controls">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Registry:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+  <section class="hero-kpi-band" aria-label="Registry quantitative coverage">
+    <div class="container">
+      {{STATS_SUMMARY_HTML}}
     </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
+  </section>
 </div>
 
 <section class="section" aria-labelledby="home-screener-heading">
@@ -61,18 +67,18 @@
     <section id="geo-fabrication-screener" class="screener-section" data-screener-mode="compact" aria-labelledby="home-screener-heading">
       <div class="screener-topbar">
         <div>
-          <span class="section-kicker">Interactive Zero-Backend 3-Mode Workbench</span>
+          <span class="section-kicker">Interactive 3-Mode Engineering Workbench</span>
           <h2 id="home-screener-heading">Sheet Expansion, DVS 2207 Welding &amp; Duct Sizing Calculator</h2>
         </div>
-        <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Open Full Material &amp; Flange Registry &rarr;</a>
+        <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-fabrication-screener">Full Standards &amp; Flanges &rarr;</a>
       </div>
 
       <div class="screener-interactive-mount" data-screener-root></div>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
-        <div class="section-header" style="margin-bottom:0.75rem;">
-          <h3 style="margin:0;">7-Material Thermoplastic Property Matrix (Static HTML Fallback)</h3>
-          <a class="mono" style="font-size:0.8rem;" href="{{BASE_PATH}}/standards/">Full Materials, DIN/ANSI/JIS Flanges &amp; Packing Fp Tables &rarr;</a>
+        <div class="section-header section-header-tight">
+          <h3 class="sub-heading">Thermoplastic Fabrication Standards Matrix</h3>
+          <a class="mono table-ext-link" href="{{BASE_PATH}}/standards/">Full 10-Column Properties, Flanges &amp; Packing Fp &rarr;</a>
         </div>
         <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare all 7 engineering materials &rarr;</p>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Seven-material thermoplastic fabrication standards summary">
@@ -87,12 +93,12 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Full-Line Engineering Reference Articles</span>
+        <span class="section-kicker">Full-Line Engineering Reference Library</span>
         <h2 id="guides-heading">Thermoplastic Fabrication, Ducting &amp; Turnkey Sourcing Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/faq/">Technical FAQ &amp; Glossary &rarr;</a>
+      <a class="btn btn-sm" href="{{BASE_PATH}}/faq/">Browse All 18 FAQs &rarr;</a>
     </div>
-    <div class="card-grid">
+    <div class="card-grid-3">
       {{ARTICLES_GRID_HTML}}
     </div>
   </div>
@@ -105,13 +111,16 @@
         <span class="section-kicker">Representative Full-Line OEM Envelopes</span>
         <h2 id="benchmarks-heading">Industrial Fabrication &amp; Turnkey Export Benchmarks</h2>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV Dataset</a>
+      <div class="section-header-actions">
+        <a class="btn btn-sm" href="{{BASE_PATH}}/standards/#standards-benchmarks">Full 10-Column Table &rarr;</a>
+        <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+      </div>
     </div>
 
     <div class="table-filter-bar no-print">
       <label for="filter-home-benchmarks" class="sr-only">Filter industrial fabrication benchmark scenarios</label>
       <input id="filter-home-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by material (PP-H, PPs, PVDF), duct DN, damper, packing, or standard..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">Fabrication Scenarios</span>
+      <span class="mono table-count-label" data-table-count="benchmarks-table">12 Fabrication Scenarios</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect material, mass, welding QA &amp; 40HQ logistics &rarr;</p>
@@ -125,64 +134,61 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Machine-Readable Semantic CAD SVGs</span>
-        <h2 id="schematics-heading">Reference DVS 2207 Weld &amp; Ventilation Duct Schematics</h2>
+        <span class="section-kicker">Reference Technical Drawings</span>
+        <h2 id="schematics-heading">DVS 2207 Weld Joint Profiles &amp; Exhaust Duct Schematics</h2>
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Calculation Methodology &rarr;</a>
     </div>
 
-    <div class="card-grid-2">
-      <figure class="figure-diagram">
+    <div class="diagrams-stack">
+      <figure class="figure-diagram figure-diagram-wide">
         <div class="figure-header">
           <span>FIG 1. DVS 2207 Weld Joint Geometries &amp; 25 kV Spark QA</span>
           <a href="{{DIAGRAM_WELD_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_WELD_URL}}" alt="DVS 2207 thermoplastic weld joint schematic illustrating 60-degree Single-V butt welds for 3 to 12 mm sheet, Double-V X-groove welds for plates 15 mm and above, T-joint double fillet welds with throat thickness at least 0.7 times plate thickness, and 25 kV spark-test inspection" loading="lazy" width="960" height="560">
+          <img src="{{DIAGRAM_WELD_URL}}" alt="DVS 2207 thermoplastic weld joint schematic illustrating 60-degree Single-V butt welds for 3 to 12 mm sheet, Double-V X-groove welds for plates 15 mm and above, T-joint double fillet welds with throat thickness at least 0.7 times plate thickness, and 25 kV spark-test inspection" width="960" height="600">
         </div>
         <figcaption class="figure-caption">
           Extrusion and hot-gas welding bevel profiles per <code>DVS 2207</code>, showing root penetration beads, fillet throat criterion (<code>a &ge; 0.7s</code>), MFR matching, and <code>25 kV</code> spark-test seam verification.
         </figcaption>
       </figure>
 
-      <figure class="figure-diagram">
+      <figure class="figure-diagram figure-diagram-wide">
         <div class="figure-header">
           <span>FIG 2. PP/PPs Exhaust Duct Assembly, Flanges &amp; Expansion Joint</span>
           <a href="{{DIAGRAM_DUCT_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_DUCT_URL}}" alt="PP and PPs industrial exhaust duct assembly schematic showing DN15 to DN1500 rectangular-to-round transition, DIN PN10, ANSI 150, and JIS 10K flange bolt-circle detail, EPDM and PTFE thermal expansion joint absorbing delta-L thermal growth, motorized volume damper, and fixed anchor versus sliding guide support hangers" loading="lazy" width="960" height="540">
+          <img src="{{DIAGRAM_DUCT_URL}}" alt="PP and PPs industrial exhaust duct assembly schematic showing DN15 to DN1500 rectangular-to-round transition, DIN PN10, ANSI 150, and JIS 10K flange bolt-circle detail, EPDM and PTFE thermal expansion joint absorbing delta-L thermal growth, motorized volume damper, and fixed anchor versus sliding guide support hangers" width="960" height="580">
         </div>
         <figcaption class="figure-caption">
-          Corrosion-resistant duct layout (<code>DN15–DN1500</code>) integrating bolted flange standards, axial <code>EPDM/PTFE</code> expansion bellows for <code>&Delta;L = L &times; &alpha; &times; &Delta;T</code>, motorized balancing dampers, and <code>1.5–2.5 m</code> hanger spacing.
+          Corrosion-resistant duct layout (<code>DN15&ndash;DN1500</code>) integrating bolted flange standards, axial <code>EPDM/PTFE</code> expansion bellows for <code>&Delta;L = L &times; &alpha; &times; &Delta;T</code>, motorized balancing dampers, and <code>1.5&ndash;2.5 m</code> hanger spacing.
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section id="manufacturing-evidence" class="section" aria-labelledby="home-provenance-heading">
+<section id="manufacturing-evidence" class="section proof-band-dark" aria-labelledby="home-provenance-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Verified Global OEM Provenance</span>
-        <h2 id="home-provenance-heading">Direct In-House Fabrication, Welding &amp; FAT Evidence</h2>
+        <span class="section-kicker section-kicker-dark">Verified Global OEM Provenance</span>
+        <h2 id="home-provenance-heading">Direct In-House Fabrication, Extrusion Welding &amp; FAT Evidence</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 8-Photo FAT Gallery &rarr;</a>
+      <a class="btn btn-sm btn-hero-ghost" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 8-Photo FAT Gallery &rarr;</a>
     </div>
-    <p class="section-lead">
-      Engineering specifications in this flagship hub are backed by in-house injection molding (&lt;450&nbsp;mm fittings), CNC &amp; DVS 2205/2207 extrusion
-      welding up to DN3000&nbsp;mm, and 24-hour hydrostatic Factory Acceptance Testing across 4 major China production bases, 30+ domestic subsidiary
-      factories, and 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City).
+    <p class="section-lead section-lead-dark">
+      Every engineering standard in this flagship hub is backed by in-house injection molding (&lt;450&nbsp;mm fittings), CNC &amp; DVS 2205/2207 extrusion
+      welding up to DN3000&nbsp;mm, and 24-hour hydrostatic Factory Acceptance Testing across 4 China production bases, 30+ domestic factories, and 2 Vietnam branches.
     </p>
 
-    <div class="media-gallery-slot media-gallery-preview">
+    <div class="cinema-gallery-slot">
       {{HOME_MEDIA_PREVIEW_HTML}}
     </div>
 
-    <div class="footprint-slot footprint-compact">
-      {{MANUFACTURING_FOOTPRINT_HTML}}
-    </div>
+    {{MANUFACTURING_FOOTPRINT_HTML}}
   </div>
 </section>
 
@@ -197,20 +203,23 @@
     <div class="card-grid-2">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
-  </div>
-</section>
 
-<section id="machine-readable-api" class="section" aria-labelledby="api-heading">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="section-kicker">Static Agent &amp; RAG Endpoints</span>
-        <h2 id="api-heading">Machine-Readable Data Files &amp; Markdown Twins</h2>
-      </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms-full.txt">Read llms-full.txt</a>
-    </div>
-    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Static machine-readable API endpoints">
-      {{API_ENDPOINTS_TABLE_HTML}}
+    <div id="machine-readable-api" class="machine-drawer-wrap">
+      <details class="machine-drawer">
+        <summary class="machine-drawer-summary">
+          <span class="machine-drawer-title">Machine-Readable Data &amp; AI Agent Index (llms.txt, JSON, CSV, Markdown)</span>
+          <span class="machine-drawer-meta">12 Static Endpoints &#9662;</span>
+        </summary>
+        <div class="machine-drawer-body">
+          <div class="machine-drawer-bar">
+            <span class="mono">Open-access static datasets &amp; Markdown twins for engineering scripts and LLM retrieval.</span>
+            <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms-full.txt">Open llms-full.txt &rarr;</a>
+          </div>
+          <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Static machine-readable API endpoints">
+            {{API_ENDPOINTS_TABLE_HTML}}
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>

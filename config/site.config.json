@@ -22,8 +22,8 @@
     "publishedDate": "2026-12-25",
     "lastUpdated": "2026-12-25",
     "theme": {
-      "accentColor": "#1e3a5f",
-      "accentSecondary": "#0f766e"
+      "accentColor": "#0f5f73",
+      "accentSecondary": "#0ea5a4"
     }
   },
   "publisher": {
@@ -274,7 +274,7 @@
   ],
   "navigation": [
     { "id": "home", "label": "Overview", "path": "/" },
-    { "id": "standards", "label": "Material & Fabrication Standards", "path": "/standards/" },
+    { "id": "standards", "label": "Material Standards", "path": "/standards/" },
     { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
     { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
   ],

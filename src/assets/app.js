@@ -1503,13 +1503,18 @@
           <div class="screener-kpi-grid" id="fc-kpi-grid"></div>
           <div id="fc-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
           <div class="screener-alerts" id="fc-alerts"></div>
-          <div class="screener-exports" id="fc-exports" role="group" aria-label="Export fabrication calculations">
-            <button type="button" class="btn btn-sm" data-fc-export="markdown">Copy Markdown Brief</button>
-            <button type="button" class="btn btn-sm" data-fc-export="csv">Download CSV</button>
-            <button type="button" class="btn btn-sm" data-fc-export="json">Download JSON</button>
-            <button type="button" class="btn btn-teal btn-sm" data-fc-export="hash">Copy Shareable #hash URL</button>
+          <div class="screener-action-bar">
+            <details class="export-dropdown" id="fc-exports">
+              <summary class="btn btn-sm export-dropdown-summary">Export &amp; Share &#9662;</summary>
+              <div class="export-menu" role="group" aria-label="Export fabrication calculations">
+                <button type="button" class="export-menu-item" data-fc-export="markdown">Copy Markdown Brief</button>
+                <button type="button" class="export-menu-item" data-fc-export="csv">Download CSV Spec</button>
+                <button type="button" class="export-menu-item" data-fc-export="json">Download JSON Spec</button>
+                <button type="button" class="export-menu-item" data-fc-export="hash">Copy Shareable #hash URL</button>
+              </div>
+            </details>
+            <div class="screener-handoff" id="fc-handoff"></div>
           </div>
-          <div class="screener-handoff" id="fc-handoff"></div>
         </div>
       </div>
     `;
@@ -1777,21 +1782,19 @@
         mode === "compact"
           ? `<a class="btn btn-sm" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Open Full Standards &amp; Flange Tables →</a>`
+            )}">Full Tables &amp; Flanges &rarr;</a>`
           : "";
 
       handoffBox.innerHTML = `
-        <p>
-          <strong>Need full-line OEM fabrication drawings or a container-bundled BOQ?</strong>
-          Transparent engineering handoff to flagship <code>${escapeHtml(
-            domainLabel
-          )}</code> with these parameters prefilled via clean <code>#hash</code> state (zero tracking cookies, zero query pollution).
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <div class="screener-handoff-copy">
+          <strong>Need stamped DVS 2207 drawings or container-bundled BOQ?</strong>
+          <span>Prefills parameters via clean <code>#hash</code> state to <code>${escapeHtml(domainLabel)}</code> (zero query cookies).</span>
+        </div>
+        <div class="screener-handoff-cta">
           ${compactFullLink}
           <a class="btn btn-primary" href="${escapeHtml(
             rfqHandoffUrl
-          )}" target="_blank" rel="noopener">Request Full-Line OEM Quote →</a>
+          )}" target="_blank" rel="noopener">Request Flagship Quote &rarr; ${escapeHtml(domainLabel)}</a>
         </div>
       `;
     }
@@ -2429,7 +2432,7 @@
   }
 
   // =========================================================================
-  // 5. Optional Print Helper ([data-print-page])
+  // 5. Optional Print Helper ([data-print-page]) & Popover Auto-Dismiss
   // =========================================================================
 
   function initPrintButtons() {
@@ -2441,6 +2444,24 @@
         } catch {
           // Ignore print errors
         }
+      });
+    });
+  }
+
+  function initPopoverDismiss() {
+    const selector = "details.export-dropdown[open], details.cite-popover[open], details.mobile-nav-details[open]";
+    document.addEventListener("click", (evt) => {
+      const openPopovers = document.querySelectorAll(selector);
+      openPopovers.forEach((el) => {
+        if (!el.contains(evt.target)) {
+          el.open = false;
+        }
+      });
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key !== "Escape") return;
+      document.querySelectorAll(selector).forEach((el) => {
+        el.open = false;
       });
     });
   }
@@ -2472,6 +2493,12 @@
 
     try {
       initPrintButtons();
+    } catch {
+      // Fail silently
+    }
+
+    try {
+      initPopoverDismiss();
     } catch {
       // Fail silently
     }

@@ -1,56 +1,42 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">Thermoplastic Fabrication, Flanges &amp; Packing Standards Registry</span>
+        <span class="hero-kicker">Thermoplastic Materials, Flanges &amp; Packing Registry</span>
         <h1>{{PAGE_HEADING}}</h1>
+        <p class="subhero-answer">{{DIRECT_ANSWER_TEXT}}</p>
         <div class="doc-meta-strip">
-          <span>Materials: <strong>7 Industrial Polymers &amp; Composites</strong></span>
-          <span>Frameworks: <strong>DVS 2207 · DIN 8077/8078 · EN 1092-1 · ANSI B16.5 · JIS 10K · UL94 V-0 · FM 4910</strong></span>
-          <span>Last Verified: <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
+          <span><strong>7 Materials</strong> (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE)</span>
+          <span><strong>DVS 2207 &middot; DIN EN 1092-1 &middot; ANSI B16.5 &middot; JIS 10K</strong></span>
+          <span>Verified: <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/materials.json">materials.json</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv</a>
+        <a class="btn btn-sm btn-hero-primary" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+        <details class="cite-popover cite-popover-dark">
+          <summary class="btn btn-sm btn-hero-ghost cite-popover-summary">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-menu" role="group" aria-label="Copy dataset citation or export">
+            <span class="cite-menu-heading">Copy Dataset Citation</span>
+            <div class="cite-btn-row">
+              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+            </div>
+            <hr class="cite-menu-divider">
+            <a class="cite-menu-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown Twin (.md) &rarr;</a>
+            <a class="cite-menu-link" href="{{BASE_PATH}}/api/materials.json">Raw materials.json API &rarr;</a>
+            <button type="button" class="cite-menu-link cite-menu-btn" data-print-page>Print A4 Engineering PDF</button>
+          </div>
+        </details>
+        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;">
-  <section class="geo-answer-box" aria-label="Direct fabrication standards summary">
-    <div class="geo-answer-label">
-      <span>Direct Engineering Standards Summary</span>
-      <span class="badge badge-info">Verified {{LAST_VERIFIED}}</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-  </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and export toolbar">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Dataset:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
-
-  <div class="callout callout-info" role="note">
-    <span class="callout-title">Engineering Basis &amp; Companion Chemical-Resistance Scope Notice</span>
-    <p>{{STANDARDS_DISCLAIMER}}</p>
-  </div>
-</div>
-
-<section class="section" aria-labelledby="screener-heading">
+<section class="section section-compact-top" aria-labelledby="screener-heading">
   <div class="container">
     <section id="geo-fabrication-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
       <div class="screener-topbar">
@@ -58,16 +44,16 @@
           <span class="section-kicker">Zero-Backend 3-Mode Engineering Workbench</span>
           <h2 id="screener-heading">Sheet Expansion (&Delta;L), DVS 2207 Welding &amp; Duct Friction Calculator</h2>
         </div>
-        <span class="badge badge-info">100% Client-Side · Zero Login · Shareable #hash URL</span>
+        <span class="badge badge-info">Client-Side &middot; Shareable #hash State</span>
       </div>
 
       <div class="screener-interactive-mount" data-screener-root></div>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
-        <div class="section-header" style="margin-bottom:0.75rem;">
+        <div class="section-header section-header-tight">
           <div>
-            <span class="section-kicker">Complete Static Material Matrix (100% Crawler &amp; Print Readable)</span>
-            <h3 id="materials-matrix-heading" style="margin:0;">7-Material Thermoplastic &amp; FRP Fabrication Properties Table</h3>
+            <span class="section-kicker">Complete Reference Dataset</span>
+            <h3 id="materials-matrix-heading" class="sub-heading">7-Material Thermoplastic &amp; FRP Fabrication Standards Matrix</h3>
           </div>
           <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
         </div>
@@ -75,13 +61,17 @@
         <div class="table-filter-bar no-print">
           <label for="filter-materials-matrix" class="sr-only">Filter 7-material thermoplastic fabrication table</label>
           <input id="filter-materials-matrix" type="search" class="table-search-input" data-table-filter="materials-matrix-table" placeholder="Filter by material (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), flame rating, or weld temp..." autocomplete="off">
-          <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="materials-matrix-table">7 Engineering Materials</span>
+          <span class="mono table-count-label" data-table-count="materials-matrix-table">7 Engineering Materials</span>
         </div>
 
         <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect density, CLTE &alpha;, flame rating &amp; DVS 2207 temps &rarr;</p>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Seven-material thermoplastic fabrication properties matrix">
           {{MATERIALS_MATRIX_TABLE_HTML}}
         </div>
+
+        <p class="standards-scope-note" role="note">
+          <strong>Engineering Scope Basis:</strong> {{STANDARDS_DISCLAIMER}}
+        </p>
       </div>
     </section>
   </div>
@@ -90,23 +80,23 @@
 <section class="section section-surface" aria-labelledby="fab-redflags-heading">
   <div class="container">
     <span class="section-kicker">Mandatory Fabrication &amp; Procurement Gates</span>
-    <h2 id="fab-redflags-heading" style="margin-top:0;border:0;padding:0;">Critical Thermoplastic Welding, Expansion &amp; Fire-Code Guardrails</h2>
+    <h2 id="fab-redflags-heading" class="heading-plain">Critical Thermoplastic Welding, Expansion &amp; Fire-Code Guardrails</h2>
 
-    <div class="card-grid" style="margin-top:1.25rem;">
+    <div class="card-grid-3" style="margin-top:1.25rem;">
       <div class="callout callout-danger" style="margin:0;">
-        <span class="callout-title">Gate 1 · Resin MFR &amp; Chemical Compatibility</span>
+        <span class="callout-title">Gate 1 &middot; Resin MFR &amp; Chemical Compatibility</span>
         <p><strong>Same-Resin MFR Rule:</strong> Extrusion welding rod and parent sheet MUST share polymer family and melt flow rate class (<code>&Delta;MFR &le; 0.3 g/10 min</code>); never weld regrind/mixed scrap.</p>
         <p><strong>HF &amp; Oxidizers:</strong> Glass-fiber FRP fails under HF attack; cross-check 143 chemicals &times; 8 materials in companion <code>OpenAbatement/chemresist-db</code>.</p>
       </div>
 
       <div class="callout callout-warn" style="margin:0;">
-        <span class="callout-title">Gate 2 · Thermal Expansion (&Delta;L) &amp; Softening</span>
+        <span class="callout-title">Gate 2 &middot; Thermal Expansion (&Delta;L) &amp; Softening</span>
         <p><strong>12&times; Steel Expansion:</strong> PP-H (<code>&alpha; &approx; 0.15 mm/m&middot;K</code>) expands <code>60 mm</code> over a <code>10 m</code> run at <code>&Delta;T = 40&deg;C</code>; always place EPDM/PTFE expansion joints between fixed anchors and sliding guides.</p>
         <p><strong>Thermal Ceiling:</strong> Standard PVC-U derates above <code>55&deg;C</code>; unsupported PP scrubber shells derate above <code>60&deg;C</code> continuous duty.</p>
       </div>
 
       <div class="callout callout-info" style="margin:0;">
-        <span class="callout-title">Gate 3 · Cleanroom Fire &amp; Static-Dissipative Codes</span>
+        <span class="callout-title">Gate 3 &middot; Cleanroom Fire &amp; Static-Dissipative Codes</span>
         <p>Semiconductor, battery, and indoor cleanroom ducts require flame-retardant <code>PPs (UL94 V-0 / DIN 4102 B1)</code>, cleanroom <code>PVDF (FM 4910)</code>, or grounded electrically conductive <code>PPs-el</code> in ATEX explosive solvent zones.</p>
       </div>
     </div>
@@ -122,7 +112,7 @@
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Equations &amp; QA Basis &rarr;</a>
     </div>
-    <div class="card-grid">
+    <div class="card-grid-3">
       {{MATERIALS_DETAIL_CARDS_HTML}}
     </div>
   </div>
@@ -132,8 +122,8 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">International Bolt-Circle Crosswalk (DN50–DN1200)</span>
-        <h2 id="flanges-heading">DIN EN 1092-1 PN10 · ANSI B16.5 Class 150 · JIS 10K Flanges</h2>
+        <span class="section-kicker">International Bolt-Circle Crosswalk (DN50&ndash;DN1200)</span>
+        <h2 id="flanges-heading">DIN EN 1092-1 PN10 &middot; ANSI B16.5 Class 150 &middot; JIS 10K Flanges</h2>
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Flange JSON Data</a>
     </div>
@@ -141,7 +131,7 @@
     <div class="table-filter-bar no-print">
       <label for="filter-flange-standards" class="sr-only">Filter DIN, ANSI, and JIS flange dimensions</label>
       <input id="filter-flange-standards" type="search" class="table-search-input" data-table-filter="flange-standards-table" placeholder="Filter by DN size (DN100, DN500, DN1000), inch size, or gasket..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="flange-standards-table">DN Flange Crosswalk</span>
+      <span class="mono table-count-label" data-table-count="flange-standards-table">DN Flange Crosswalk</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare DIN PN10, ANSI 150 &amp; JIS 10K OD/BCD/bolts &rarr;</p>
@@ -163,7 +153,7 @@
     <div class="table-filter-bar no-print">
       <label for="filter-packing-media" class="sr-only">Filter scrubber packing media table</label>
       <input id="filter-packing-media" type="search" class="table-search-input" data-table-filter="packing-media-table" placeholder="Filter by media (Pall Ring, Tellerette, Tri-Pack, Cascade) or material..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="packing-media-table">Packing Media Specs</span>
+      <span class="mono table-count-label" data-table-count="packing-media-table">Packing Media Specs</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare packing factor Fp, specific area &amp; void fraction &rarr;</p>
@@ -177,30 +167,30 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Visual CAD &amp; Fabrication Reference</span>
+        <span class="section-kicker">Reference Technical Drawings</span>
         <h2 id="standards-diagrams-heading">DVS 2207 Weld Profiles &amp; Duct Expansion Loop Schematics</h2>
       </div>
     </div>
 
-    <div class="card-grid-2">
-      <figure class="figure-diagram">
+    <div class="diagrams-stack">
+      <figure class="figure-diagram figure-diagram-wide">
         <div class="figure-header">
           <span>FIG 1. DVS 2207 Thermoplastic Weld Joint Geometries</span>
-          <a href="{{DIAGRAM_WELD_URL}}">Open SVG &rarr;</a>
+          <a href="{{DIAGRAM_WELD_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_WELD_URL}}" alt="DVS 2207 weld joint profiles showing 60-degree single-V, double-V X-groove for 15 mm and thicker plates, fillet weld throat a at least 0.7s, and 25 kV spark test" loading="lazy" width="960" height="560">
+          <img src="{{DIAGRAM_WELD_URL}}" alt="DVS 2207 weld joint profiles showing 60-degree single-V, double-V X-groove for 15 mm and thicker plates, fillet weld throat a at least 0.7s, and 25 kV spark test" width="960" height="600">
         </div>
         <figcaption class="figure-caption">Single-V, Double-V/X-groove, and double-fillet geometries with 25 kV spark-test QA.</figcaption>
       </figure>
 
-      <figure class="figure-diagram">
+      <figure class="figure-diagram figure-diagram-wide">
         <div class="figure-header">
           <span>FIG 2. PP/PPs Exhaust Duct Assembly &amp; Thermal Expansion Loop</span>
-          <a href="{{DIAGRAM_DUCT_URL}}">Open SVG &rarr;</a>
+          <a href="{{DIAGRAM_DUCT_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_DUCT_URL}}" alt="PP and PPs exhaust duct assembly showing concentric transition, DIN ANSI JIS flange bolt circle, EPDM PTFE expansion joint, motorized damper, and support hangers" loading="lazy" width="960" height="540">
+          <img src="{{DIAGRAM_DUCT_URL}}" alt="PP and PPs exhaust duct assembly showing concentric transition, DIN ANSI JIS flange bolt circle, EPDM PTFE expansion joint, motorized damper, and support hangers" width="960" height="580">
         </div>
         <figcaption class="figure-caption">Duct transition, bolted flange standards, expansion bellows, and support hanger spacing.</figcaption>
       </figure>
@@ -221,7 +211,7 @@
     <div class="table-filter-bar no-print">
       <label for="filter-standards-benchmarks" class="sr-only">Filter applied OEM fabrication benchmarks</label>
       <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter benchmark scenarios by category, material, standard, or shipping class..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">Applied Scenarios</span>
+      <span class="mono table-count-label" data-table-count="benchmarks-table">Applied Scenarios</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare all fabrication benchmark columns &rarr;</p>
