@@ -73,7 +73,7 @@
   --status-danger: #b91c1c;
 
   /* Layout & Swiss Geometry */
-  --container-max: 1360px;
+  --container-max: 1440px;
   --prose-max: 70ch;
   --header-height: 68px;
   --radius-sharp: 2px;
@@ -360,7 +360,7 @@ hr {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 2.8vw, 2.25rem);
+  padding-inline: clamp(1.25rem, 3vw, 2.75rem);
 }
 
 .container > * {
@@ -1078,16 +1078,16 @@ hr {
 }
 
 /* ==========================================================================
-   7. Full-Bleed Edge-to-Edge Editorial Hero + Seamless Stone 4-KPI Strip
+   7. Borderless Cinematic Full-Bleed Industrial Hero + Seamless 4-KPI Strip
    ========================================================================== */
 
 .hero-editorial {
   position: relative;
   overflow: hidden;
-  min-block-size: clamp(480px, 60vh, 620px);
+  min-block-size: clamp(500px, 62vh, 640px);
   display: flex;
   align-items: center;
-  background: #e8eef4;
+  background: #0f1c2e;
   border-bottom: 1px solid var(--border-std);
   padding: 0;
 }
@@ -1098,37 +1098,62 @@ hr {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: center 50%;
   z-index: 0;
   display: block;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 22, 38, 0.84) 0%,
+    rgba(11, 22, 38, 0.62) 38%,
+    rgba(11, 22, 38, 0.16) 72%,
+    rgba(11, 22, 38, 0.04) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
 }
 
-.hero-panel {
-  max-width: 560px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-left: 3px solid var(--brand-primary);
-  border-radius: var(--radius-sharp);
-  padding: clamp(1.6rem, 2.5vw, 2.25rem);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
-.hero-panel h1 {
-  font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+.hero-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.785rem;
   font-weight: 600;
-  line-height: 1.14;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.65rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.15rem, 3.1vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
-  margin-bottom: var(--space-3);
+  color: #ffffff;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+  margin-bottom: var(--space-4);
 }
 
 .hero-answer-inline {
@@ -1136,48 +1161,64 @@ hr {
   border-left: 0;
   padding: 0;
   margin-block: 0;
+  max-width: 54ch;
 }
 
 .hero-answer-inline .geo-answer-text {
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   line-height: 1.56;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: var(--space-5);
+  gap: 0.75rem;
+  margin-top: var(--space-6);
 }
 
-.hero-panel .cite-popover-menu {
+.btn-hero-primary {
+  background: #0066be;
+  border-color: #0066be;
+  color: #ffffff;
+}
+
+.btn-hero-primary:hover {
+  background: #00529b;
+  border-color: #00529b;
+  color: #ffffff;
+}
+
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-hero-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.36);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+}
+
+.hero-copy .cite-popover-menu {
   top: auto;
-  bottom: calc(100% + 0.4rem);
+  bottom: calc(100% + 0.45rem);
   left: 0;
   right: auto;
-}
-
-.hero-caption-plaque {
-  position: absolute;
-  right: clamp(1rem, 2.5vw, 2rem);
-  bottom: 1rem;
-  z-index: 2;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(207, 215, 224, 0.92);
-  border-radius: var(--radius-sharp);
-}
-
-@media (max-width: 1023px) {
-  .hero-caption-plaque {
-    display: none;
-  }
 }
 
 @media (max-width: 860px) {
@@ -1189,27 +1230,66 @@ hr {
     background: var(--bg-canvas);
     overflow: visible;
   }
+  .hero-scrim {
+    display: none;
+  }
   .hero-bg-img {
     position: static;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: 62% center;
+    object-position: center 50%;
   }
   .hero-inner {
     padding-block: 0;
   }
-  .hero-panel {
+  .hero-copy {
     max-width: 100%;
     background: var(--bg-canvas);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     border: 0;
     border-top: 3px solid var(--brand-primary);
-    border-radius: 0;
-    box-shadow: none;
-    padding: 1.25rem 0 1.5rem;
+    padding: 1.35rem 0 1.65rem;
+  }
+  .hero-eyebrow {
+    color: var(--brand-primary);
+  }
+  .hero-copy h1 {
+    color: var(--ink-primary);
+    text-shadow: none;
+  }
+  .hero-answer-inline .geo-answer-text {
+    color: var(--ink-secondary);
+  }
+  .btn-hero-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--ink-inverse);
+  }
+  .btn-hero-primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: var(--ink-inverse);
+  }
+  .btn-hero-outline {
+    background: var(--bg-canvas);
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+  .btn-hero-outline:hover {
+    background: var(--bg-stone);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+  .btn-hero-ghost {
+    background: transparent;
+    border-color: var(--border-std);
+    color: var(--ink-secondary);
+  }
+  .btn-hero-ghost:hover {
+    background: var(--bg-stone);
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
   }
 }
 
@@ -3215,7 +3295,7 @@ hr {
   }
 
   .hero-bg-img,
-  .hero-caption-plaque,
+  .hero-scrim,
   .site-header,
   .mobile-nav-details,
   .subhero-actions,
@@ -3248,6 +3328,7 @@ hr {
   }
 
   .editorial-subhero,
+  .hero-editorial,
   .section-stone,
   .hero-kpi-band,
   .screener-section,
@@ -3256,6 +3337,16 @@ hr {
     border: 0;
     padding-inline: 0;
     background: #ffffff !important;
+  }
+
+  .hero-editorial {
+    min-block-size: auto !important;
+  }
+
+  .hero-eyebrow,
+  .hero-copy h1,
+  .hero-answer-inline .geo-answer-text {
+    color: #000000 !important;
   }
 
   .din-kpi-strip {
